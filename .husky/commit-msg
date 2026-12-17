@@ -1,0 +1,2 @@
+# Each commit message is held to the convention the pull request title is.
+npx --no -- commitlint --edit "$1" --verbose

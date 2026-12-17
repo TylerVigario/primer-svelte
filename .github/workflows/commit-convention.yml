@@ -1,0 +1,86 @@
+name: Commit convention
+
+# Both ends of the convention, against one config (.commitlintrc.mjs).
+#
+#   Validate PR title   pull_request.  A gate: it can block the merge.
+#   Lint main           push.          A report: the commit already exists.
+#
+# Why both, when squash merging makes the title the commit: the merge dialog
+# pre-fills the subject from the title but does not bind it, and the merge API
+# takes a subject of its own. The second job is the only one that sees what
+# actually landed.
+#
+# Lint main must never become a required check: it cannot report on a pull
+# request, so every pull request would wait on it for ever.
+
+on:
+  pull_request:
+    # `edited` runs it again when the title changes, so a fixed title turns the
+    # check green without a new commit.
+    types: [opened, edited, synchronize, reopened]
+  push:
+    branches: [main]
+
+permissions:
+  # The title is read from the event payload, not the API.
+  contents: read
+
+env:
+  HUSKY: 0
+
+jobs:
+  validate:
+    name: Validate PR title
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Run commitlint on the PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        # printf, not echo: a title starting with -n or -e is taken by echo as
+        # a flag, and commitlint would judge a shortened string.
+        run: printf '%s\n' "$TITLE" | npx --no-install commitlint --verbose
+
+  main:
+    name: Lint main
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          # The range below needs the history.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Lint every subject that landed
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+        run: |
+          set -euo pipefail
+          # The range means nothing on a branch's first push (an all-zero
+          # before), when before is gone, or when before is no longer an
+          # ancestor of after (a force-push). In each, lint the head commit.
+          if [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+             || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
+             || ! git merge-base --is-ancestor "$BEFORE" "$AFTER" 2>/dev/null; then
+            echo "no reachable range; linting the head commit only"
+            npx --no-install commitlint --last --verbose
+          else
+            npx --no-install commitlint --from "$BEFORE" --to "$AFTER" --verbose
+          fi

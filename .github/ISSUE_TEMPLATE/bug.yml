@@ -1,0 +1,31 @@
+name: A component misbehaves
+description: A component that renders, behaves or reads to assistive technology unlike Primer, or breaks.
+labels: [bug]
+body:
+  - type: input
+    id: component
+    attributes:
+      label: The component
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      description: The smallest markup or steps that show it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+      description: Where Primer React behaves differently, say how.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: This package, svelte, @sveltejs/kit, and the browser.
+    validations:
+      required: true

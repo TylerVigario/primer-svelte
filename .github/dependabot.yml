@@ -1,0 +1,43 @@
+# Dependency updates, for the npm packages the library builds and tests with,
+# and the actions the workflows pin.
+#
+# A new version waits a week before it is proposed, and a major two: most
+# compromised releases are found and pulled within days, and a major is the
+# bump most likely to need reading. .npmrc holds installs to the same week.
+# Security updates are not held. GitHub Actions refuses the per-major key, and
+# one refused key fails this whole file, so its entry carries the week alone.
+#
+# Grouped for minor and patch only, so a major arrives on its own and can be
+# refused on its own.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      development:
+        dependency-type: development
+        update-types: [minor, patch]
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    commit-message:
+      # A devDependency changes what the library is built and tested with, not
+      # what a consumer installs: a chore, which releases nothing. A change to
+      # the svelte peer range is a fix or a feature, and is written by hand.
+      prefix: chore
+      prefix-development: chore
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']
+        update-types: [minor, patch]
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci

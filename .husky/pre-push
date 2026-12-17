@@ -1,0 +1,8 @@
+# CI's checks that need nothing running: lint, types, unit tests and the
+# package build, by the jobs' own commands. The component tests need a browser,
+# and the audit and the lockfile check reach outside services, so those wait
+# for the pull request. A red check there should be news, not something this
+# machine could have found first.
+#
+# Bypass once with --no-verify. Not as a habit.
+npm run ci

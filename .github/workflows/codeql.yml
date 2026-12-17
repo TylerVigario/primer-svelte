@@ -1,0 +1,63 @@
+name: CodeQL
+
+# Static analysis of the library and of the workflows.
+#
+#   javascript-typescript   the components and their TypeScript, which run in
+#                           every consumer's pages.
+#   actions                 the workflows, which run holding this repository's
+#                           token. commit-convention.yml reads the pull request
+#                           title and must only ever hand it to a shell through
+#                           env.
+#
+# Its findings gate the merge: main-protection's code_scanning rule refuses a
+# pull request that brings an error, or a security finding of medium or higher.
+# The rule reads the analysis, so these jobs are not required checks.
+
+on:
+  # No paths filter anywhere: an analysis CodeQL skipped reads as missing, and a
+  # pull request would wait on it.
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly, because the queries change and unchanged code is read again
+    # against them. GitHub turns off a public repository's schedules after 60
+    # days without activity; turn this back on from the Actions tab if so.
+    - cron: '41 6 * * 2'
+  workflow_dispatch:
+
+concurrency:
+  group: codeql-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze ${{ matrix.language }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      # The SARIF upload needs it.
+      security-events: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, javascript-typescript]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialise CodeQL
+        uses: github/codeql-action/init@v4.39.6
+        with:
+          languages: ${{ matrix.language }}
+          # Both read the source; neither needs a build.
+          build-mode: none
+          queries: security-extended
+      - name: Analyse
+        uses: github/codeql-action/analyze@v4.39.6
+        with:
+          category: /language:${{ matrix.language }}

@@ -1,0 +1,23 @@
+name: A component or change to propose
+description: A Primer component to port, or a change to one already here.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: The component or change
+    validations:
+      required: true
+  - type: textarea
+    id: primer
+    attributes:
+      label: Where Primer has it
+      description: The Primer React component or documentation page it follows, linked.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What it is for
+    validations:
+      required: false

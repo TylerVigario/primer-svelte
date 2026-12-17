@@ -1,0 +1,61 @@
+# Contributing
+
+A few things up front:
+
+- This is a small project with one maintainer.
+- It is [AGPL-3.0-or-later](LICENSE). By submitting a contribution you agree to
+  license it under the same terms: no CLA, no copyright assignment.
+- There is no chat. The conversation lives in issues and pull requests.
+
+## What it takes
+
+A component ported from Primer React follows Primer: its props, its behaviour,
+its keyboard handling and its accessibility, written as Svelte 5 with runes. A
+change that departs from Primer says why, in the pull request.
+
+## Reporting a bug
+
+Open an [issue](https://github.com/TylerVigario/primer-svelte/issues/new/choose)
+with the component, what you did, what you expected and what happened, and the
+versions involved. A security problem goes through [SECURITY.md](SECURITY.md)
+instead.
+
+## Getting it running
+
+```bash
+git clone https://github.com/TylerVigario/primer-svelte.git
+cd primer-svelte
+npm ci
+npm run ci
+```
+
+`npm ci` sets up two git hooks. `commit-msg` checks each message against the
+convention below. `pre-push` runs `npm run ci`: lint, types, unit tests and the
+package build, the checks CI runs that need nothing else running. The component
+tests need Chromium: `npx playwright install chromium`, then
+`npm run test:browser`.
+
+## Shaping a change
+
+- **A pull request title is a Conventional Commit.** It is checked, and with
+  squash merging it becomes the commit on `main`, the changelog line and the
+  version step. `feat` and `fix` carry meaning; `!` marks a breaking change on
+  any type.
+- **A component comes with its tests.** A behaviour with no test can be broken
+  later without anything noticing.
+- **Every workflow is recorded in `.github/workflows/actions.lock`**, which holds
+  the commit each action resolves to. A workflow added or changed is locked in
+  the same commit with GitHub's `gh actions-lock` extension. The repository
+  refuses to start a workflow the lockfile does not record, and the
+  `Lockfile verifies` check names what is missing.
+- **A dependency's new version waits a week.** `.npmrc` sets
+  `min-release-age=7`, so npm installs nothing published more recently, and
+  Dependabot proposes nothing younger (a major waits two weeks). Security
+  updates are not held. A version needed sooner is named in
+  `--min-release-age-exclude` for that one install.
+- **No dependency runs an install script unless `package.json` allows it.**
+  `.npmrc` sets `strict-allow-scripts`, and `allowScripts` names each package
+  with one, `true` to run it and `false` to skip it. `npm approve-scripts` and
+  `npm deny-scripts` write it.
+- **Releases are not made by pull request.** The release workflow records the
+  version and the changelog.

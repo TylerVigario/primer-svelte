@@ -1,0 +1,155 @@
+name: CI
+
+# Public repository, so minutes are free: one job per assertion, each its own
+# required check, so a red check names what broke.
+#
+#   Lint                  prettier and eslint, by `npm run lint`.
+#   Types check           svelte-check over the library and its showcase.
+#   Unit tests            vitest's server project: plain TypeScript, in Node.
+#   Component tests       vitest's client project: components rendered in
+#                         Chromium, through Playwright.
+#   Package builds        the showcase builds, svelte-package writes dist with
+#                         its type definitions, and publint checks the package
+#                         a consumer would install. The release builds it the
+#                         same way.
+#   Dependencies audit    every known vulnerability in the lockfile, whatever
+#                         its severity, unless audit-ci.jsonc sets it aside with
+#                         a reason and a date.
+#   Lockfile verifies     every workflow is recorded in actions.lock, and each
+#                         locked commit still verifies upstream.
+#
+# Install scripts: .npmrc sets strict-allow-scripts, so `npm ci` stops on any
+# dependency with an install script that package.json's allowScripts does not
+# name. Every job that installs is that check.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # The release calls this as its gate: nothing is published that a merge
+  # would refuse.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The hooks are for a working tree, not for CI.
+  HUSKY: 0
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    # A hung job fails here rather than holding its check for six hours.
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  check:
+    name: Types check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  unit:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+
+  browser:
+    name: Component tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The browser the locked Playwright version was built against, with the
+      # system libraries it needs.
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: npm run test:browser
+
+  build:
+    name: Package builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+
+  audit:
+    name: Dependencies audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+      # audit-ci reads the lockfile alone, so nothing is installed and no
+      # dependency's install script runs ahead of the audit. It comes through
+      # npx at an exact version for the same reason.
+      - run: npx --yes audit-ci@7.1.1 --config ./audit-ci.jsonc
+
+  lockfile:
+    name: Lockfile verifies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      # Installed at an exact version, from an immutable release, so the
+      # version alone fixes the bytes.
+      - name: Install the lock tool
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+      - name: Verify the lockfile
+        run: gh actions-lock --verify
