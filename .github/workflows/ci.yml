@@ -120,6 +120,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Packed as the release packs it, with the build already done.
+      - run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
 
   audit:
     name: Dependencies audit
