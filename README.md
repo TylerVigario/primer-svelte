@@ -20,6 +20,16 @@ npm install @tylervigario/primer-svelte
 
 It needs Svelte 5 and Node 24 or later.
 
+## Releases
+
+A release is a version on npm, published by the Release workflow from a tarball
+it builds and packs once. The same tarball and its attestation are the assets of
+the GitHub release `v<version>`, and the tag names the commit that records that
+version in `package.json` and its entry in `CHANGELOG.md`. The version comes from
+the commits since the last tag: `feat` bumps the minor version, `fix` the patch,
+and before 1.0 a breaking change bumps the minor as well. Tags are create-once,
+so the commit a version names today is the one it names for ever.
+
 ## Licence
 
 [AGPL-3.0-or-later](LICENSE). If you change it and serve it over a network, the
