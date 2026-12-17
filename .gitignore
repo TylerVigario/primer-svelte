@@ -26,3 +26,6 @@ vite.config.ts.timestamp-*
 
 # npm pack
 *.tgz
+
+# Octicons, written on install by scripts/octicons.ts
+/src/lib/octicons/__generated__
