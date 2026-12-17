@@ -22,6 +22,11 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 14
+    ignore:
+      # Node's types follow the Node the package is built and tested on, 24
+      # (.nvmrc). A newer major describes APIs that Node 24 does not have.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     commit-message:
       # A devDependency changes what the library is built and tested with, not
       # what a consumer installs: a chore, which releases nothing. A change to
