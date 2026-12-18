@@ -20,6 +20,41 @@ npm install @tylervigario/primer-svelte
 
 It needs Svelte 5 and Node 24 or later.
 
+## Base styles
+
+Primer's components are drawn in the colours, sizes and type of
+[`@primer/primitives`](https://primer.style/foundations/primitives/getting-started),
+which this package depends on. As Primer React asks, an app imports the themes it
+uses and puts `BaseStyles` at its root:
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script>
+	import '@primer/primitives/dist/css/functional/themes/light.css';
+	import '@primer/primitives/dist/css/functional/themes/dark.css';
+	import '@primer/primitives/dist/css/primitives.css';
+	import { BaseStyles } from '@tylervigario/primer-svelte';
+
+	let { children } = $props();
+</script>
+
+<BaseStyles>{@render children()}</BaseStyles>
+```
+
+and names the colour mode and its themes on the `<html>` element:
+
+```html
+<!-- src/app.html -->
+<html lang="en" data-color-mode="auto" data-light-theme="light" data-dark-theme="dark"></html>
+```
+
+`BaseStyles` sets Primer's text, link and focus styles inside it, and Primer's
+page-wide rules (`box-sizing`, the body's margin, inputs' colour scheme) once it
+is on the page. `--BaseStyles-fontFamily` and `--BaseStyles-lineHeight` change
+the type. `color` sets `--BaseStyles-fgColor` in a `style` attribute, as
+Primer's does; under a Content Security Policy that refuses inline styles, set
+that property from a stylesheet instead.
+
 ## Octicons
 
 GitHub's icons, one component each, named and drawn as
