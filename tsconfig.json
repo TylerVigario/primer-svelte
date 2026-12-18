@@ -8,6 +8,7 @@
 		"src",
 		"scripts",
 		"vite.config.ts",
+		"vitest-setup.ts",
 		"prettier.config.js",
 		"eslint.config.js",
 		".commitlintrc.mjs"

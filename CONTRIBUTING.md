@@ -48,6 +48,10 @@ tests need Chromium: `npx playwright install chromium`, then
   any type.
 - **A component comes with its tests.** A behaviour with no test can be broken
   later without anything noticing.
+- **A test fails if it writes a console error or warning.** Svelte reports a
+  misuse at runtime through `console.warn`, so `vitest-setup.ts` fails any
+  test that calls `console.error` or `console.warn`, in both the browser and
+  the server tests.
 - **Every workflow is recorded in `.github/workflows/actions.lock`**, which holds
   the commit each action resolves to. A workflow added or changed is locked in
   the same commit with GitHub's `gh actions-lock` extension. The repository
