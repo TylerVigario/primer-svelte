@@ -2,6 +2,9 @@
 # last tag; .github/workflows/release.yml runs it.
 
 [changelog]
+# The first release is the project arriving, not a list of changes to something
+# that did not exist yet, so it reads as one line. Every release after it lists
+# what changed since the one before.
 header = "# Changelog\n\n"
 body = """
 {% if version %}\
@@ -11,6 +14,9 @@ body = """
 ## [Unreleased]
 
 {% endif %}\
+{% if version and not previous.version %}\
+Initial release.
+{% else %}\
 {% for group, commits in commits | group_by(attribute="group") %}\
 ### {{ group | striptags | trim }}
 
@@ -18,6 +24,7 @@ body = """
 * {% if commit.scope %}**{{ commit.scope }}:** {% endif %}{% if commit.breaking %}[**breaking**] {% endif %}{{ commit.message | upper_first }}
 {% endfor %}
 {% endfor %}\
+{% endif %}\
 """
 trim = true
 render_always = true
