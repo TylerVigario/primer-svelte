@@ -52,6 +52,9 @@ tests need Chromium: `npx playwright install chromium`, then
   misuse at runtime through `console.warn`, so `vitest-setup.ts` fails any
   test that calls `console.error` or `console.warn`, in both the browser and
   the server tests.
+- **Component tests run at 1280 by 720,** inside Primer's regular viewport
+  range. A test of narrow or wide behaviour sets its own size with
+  `page.viewport()`.
 - **Every workflow is recorded in `.github/workflows/actions.lock`**, which holds
   the commit each action resolves to. A workflow added or changed is locked in
   the same commit with GitHub's `gh actions-lock` extension. The repository
