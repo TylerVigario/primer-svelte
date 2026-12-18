@@ -99,6 +99,9 @@
 	"peerDependencies": {
 		"svelte": "^5.16.0"
 	},
+	"dependencies": {
+		"@primer/primitives": "10.x || 11.x"
+	},
 	"allowScripts": {
 		"fsevents": false
 	}
