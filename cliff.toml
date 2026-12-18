@@ -33,7 +33,11 @@ protect_breaking_commits = true
 filter_commits = true
 topo_order = false
 sort_commits = "oldest"
-tag_pattern = "v[0-9].*"
+# Only a version tag counts as a release, and the whole name has to be one: git-cliff
+# matches anywhere in a name unless anchored. A tag can never be deleted here
+# (.github/rulesets/tags.json), so a stray `nightly-v9` or `v0.2.0-rc.1` read as a
+# release would stop or steer every release after it.
+tag_pattern = '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
 # The squash body is empty, so what a change means is in its pull request. The
 # `(#n)` the forge appends to every squash subject becomes the link to it.
 commit_preprocessors = [

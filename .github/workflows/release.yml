@@ -19,7 +19,9 @@ name: Release
 #            and writes the changelog. The commits decide the step unless the run
 #            names one: a squash that landed under the wrong type cannot be retyped,
 #            and leaving 0.x is a decision no commit carries, since before 1.0 a
-#            break moves the minor. It also finds a release left half-done.
+#            break moves the minor. The version is refused unless it is plain
+#            MAJOR.MINOR.PATCH and not older than main's (scripts/release-version.ts).
+#            It also finds a release left half-done.
 #   gate     ci.yml, called: nothing is released that a merge would refuse.
 #   build    no credential. Builds and packs the tarball from the gated commit with
 #            the record written in, and computes the tree that record commit will
@@ -161,6 +163,14 @@ jobs:
           # that tag, whatever step was asked for.
           next=$(npx --no-install git-cliff --config cliff.toml --bumped-version --bump "$BUMP" 2>/dev/null)
           [ -n "$next" ] || { echo "::error::git-cliff derived no version"; exit 1; }
+          # Checked before it names anything, because npm never takes a version twice:
+          # MAJOR.MINOR.PATCH and nothing else, and not older than the one main records.
+          recorded=$(jq -r .version package.json)
+          if ! version=$(node scripts/release-version.ts "$next" "$recorded" 2> "$RUNNER_TEMP/why"); then
+            echo "::error::$(cat "$RUNNER_TEMP/why")"
+            exit 1
+          fi
+          next="v$version"
           if git ls-remote --exit-code --tags origin "refs/tags/$next" > /dev/null; then
             if gh release view "$next" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
               echo "mode=none" >> "$GITHUB_OUTPUT"

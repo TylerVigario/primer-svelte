@@ -16,9 +16,10 @@ describe('Octicons', () => {
 
 	it('draws on the server', () => {
 		const { body } = render(octicons.CheckIcon, { props: { size: 24, 'aria-label': 'Done' } });
-		expect(body).toMatch(/<svg [^>]*class="octicon octicon-check"/);
+		expect(body).toMatch(/<svg [^>]*class="octicon octicon-check[ "]/);
 		expect(body).toMatch(/ role="img"/);
 		expect(body).toMatch(/ viewBox="0 0 24 24"/);
+		expect(body).not.toMatch(/ style=/);
 	});
 
 	it("draws paths with SVG's attribute names", () => {
