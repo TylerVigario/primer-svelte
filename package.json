@@ -1,6 +1,6 @@
 {
 	"name": "@tylervigario/primer-svelte",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"description": "Svelte 5 components ported from GitHub's Primer design system",
 	"keywords": [
 		"svelte",
