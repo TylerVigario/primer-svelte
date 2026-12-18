@@ -13,6 +13,11 @@ A component ported from Primer React follows Primer: its props, its behaviour,
 its keyboard handling and its accessibility, written as Svelte 5 with runes. A
 change that departs from Primer says why, in the pull request.
 
+A ported file opens with a comment that names the package and version it was
+ported from, the upstream files, what it leaves out and where it departs from
+Primer. When Primer releases, that comment is where a port is compared with its
+source.
+
 ## Reporting a bug
 
 Open an [issue](https://github.com/TylerVigario/primer-svelte/issues/new/choose)
