@@ -97,7 +97,7 @@
 		"vitest-browser-svelte": "^3.1.0"
 	},
 	"peerDependencies": {
-		"svelte": "^5.0.0"
+		"svelte": "^5.16.0"
 	},
 	"allowScripts": {
 		"fsevents": false
