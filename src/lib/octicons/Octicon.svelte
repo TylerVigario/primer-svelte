@@ -1,4 +1,20 @@
 <!--
+	Ported from @primer/octicons-react 19.43.1 (MIT, see LICENSE-OCTICONS):
+	lib/octicons_react/src/renderOcticon.tsx, in github.com/primer/octicons.
+
+	It leaves out nothing.
+
+	It departs from Primer where a Content Security Policy or Svelte needs it to:
+	- verticalAlign is set by the stylesheet below, not by a style attribute, which a Content
+	  Security Policy may refuse. So it takes the five values the stylesheet sets, the five that
+	  Primer's OcticonProps names, rather than any CSS value.
+	- Svelte adds its scoping class to the svg, beside octicon and octicon-<name>.
+	- ref is a bindable prop, where React forwards a ref, and class and tabindex take their HTML
+	  names.
+	- An icon passes its drawings as lists of attributes, which this draws as paths, where a React
+	  icon passes ready-made elements.
+-->
+<!--
 	@component
 	Draws an Octicon, as @primer/octicons-react's renderOcticon does. Each icon component, written
 	by scripts/octicons.ts, passes its name and its drawings.

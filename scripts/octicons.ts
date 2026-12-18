@@ -2,6 +2,19 @@
 // in @primer/octicons, as @primer/octicons-react's script/build.ts does for React. npm runs it on
 // install (`prepare`), so the components follow whichever @primer/octicons is installed, and the
 // folder is not committed.
+//
+// Ported from @primer/octicons-react 19.43.1 (MIT, see LICENSE-OCTICONS):
+// lib/octicons_react/script/build.ts, in github.com/primer/octicons.
+//
+// It leaves out:
+// - the CommonJS and UMD builds; Svelte components are imported as ES modules.
+// - an import path for each icon (@primer/octicons-react/AlertIcon). Icons come from the
+//   package's octicons entry, and a bundler drops the ones a page doesn't import.
+// - each icon's displayName, which only React's developer tools read.
+// - the OcticonProps type, which no icon in @primer/octicons-react takes.
+//
+// It departs from Primer in writing Svelte components that pass their drawings to Octicon.svelte,
+// where build.ts writes React components that call renderOcticon.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
