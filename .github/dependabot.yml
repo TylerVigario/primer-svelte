@@ -27,6 +27,11 @@ updates:
       # (.nvmrc). A newer major describes APIs that Node 24 does not have.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # TypeScript 7 cannot be installed here: typescript-eslint and
+      # @sveltejs/package accept nothing past 6 (#11). This comes off when they
+      # do.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       # A devDependency changes what the library is built and tested with, not
       # what a consumer installs: a chore, which releases nothing. A change to
