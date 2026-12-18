@@ -54,6 +54,11 @@ word, and a new job not listed here leaves protection reading as complete while
 covering less. To change one: relax the rule, merge the change, tighten it
 again, and read the rules endpoint back.
 
+Each is pinned to the GitHub Actions app, `integration_id` 15368, the app that
+posts every job's check. Without the pin, a check of the same name posted by
+anything else that can write checks, such as another installed App or a token,
+would count as the job passing when the job never ran.
+
 `Lint main` is not required. It runs on push and cannot report on a pull
 request, so requiring it would leave every pull request waiting.
 
