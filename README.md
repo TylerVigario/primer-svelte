@@ -38,6 +38,10 @@ An icon is hidden from screen readers unless it is given `aria-label` or
 (32) or `large` (64), and each size is drawn from Octicons' nearest drawing.
 `bind:ref` gives the `<svg>`.
 
+An icon sets no `style` attribute: `verticalAlign` is applied by the
+component's stylesheet. So icons keep their alignment under a Content Security
+Policy that refuses inline styles.
+
 ## Releases
 
 A release is a version on npm, published by the Release workflow from a tarball

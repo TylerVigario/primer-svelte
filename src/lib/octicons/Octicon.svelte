@@ -30,7 +30,6 @@
 		size = 16,
 		verticalAlign = 'text-bottom',
 		title,
-		style,
 		ref = $bindable(null),
 		...rest
 	}: IconProps & { name: string; drawings: Drawings } = $props();
@@ -62,10 +61,34 @@
 	{fill}
 	display="inline-block"
 	overflow="visible"
-	style="vertical-align: {verticalAlign};{style ? ` ${style}` : ''}"
+	data-vertical-align={verticalAlign}
 >
 	{#if title}<title>{title}</title>{/if}
 	{#each drawing.paths as path, index (index)}
 		<path {...path} />
 	{/each}
 </svg>
+
+<style>
+	/*
+	 * Primer React sets vertical-align in a style attribute. A Content Security Policy that admits
+	 * no inline styles refuses that attribute, and the icon loses its alignment. vertical-align
+	 * isn't one of SVG's presentation attributes, as display and overflow are, so it is set here,
+	 * in the component's stylesheet, for each value verticalAlign takes.
+	 */
+	svg[data-vertical-align='middle'] {
+		vertical-align: middle;
+	}
+	svg[data-vertical-align='text-bottom'] {
+		vertical-align: text-bottom;
+	}
+	svg[data-vertical-align='text-top'] {
+		vertical-align: text-top;
+	}
+	svg[data-vertical-align='top'] {
+		vertical-align: top;
+	}
+	svg[data-vertical-align='unset'] {
+		vertical-align: unset;
+	}
+</style>
