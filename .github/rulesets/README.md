@@ -1,10 +1,10 @@
 # Rulesets
 
-Two payloads protect this repository's default branch: `main.json` and
-`main-history.json`. Two more, for tags, are added with the first release. They
-are committed because a ruleset is applied state that lives only on GitHub: it
-vanishes silently on a recreate, rename or fork, and nothing in a clone shows it
-is gone.
+Four payloads protect this repository: `main.json` and `main-history.json` its
+default branch, `tags.json` every tag, and `version-tags.json` the tags that name
+a version. They are committed because a ruleset is applied state that lives
+only on GitHub: it vanishes silently on a recreate, rename or fork, and nothing
+in a clone shows it is gone.
 
 The file is the source of truth. Apply it; do not configure by hand:
 
@@ -65,9 +65,15 @@ passed.
 security finding of medium or higher. It reads the analysis, not a job, which is
 why the CodeQL jobs are not contexts above.
 
-**`bypass_actors`: none yet.** One App, the release's, is listed here once it is
-installed, and only that App: never a role, which every automation acting for
-the owner would inherit.
+**`bypass_actors`: one App.** Never a role, which every automation acting for the
+owner would inherit. The App is the release's, `primer-svelte-release` (App ID
+6270611), installed on this repository alone, because a release records its
+version and changelog on `main` and nothing else may write it. Its reach is its
+own permissions: contents read and write, and no workflows scope, so the actor
+that can write the branch cannot change what runs on it. It is listed here and
+on `version-tag-protection`, and nowhere else. A bypass naming an actor GitHub
+cannot resolve fails the whole payload, so an App is listed only once it is
+installed.
 
 ## `main-history.json`, `main-history-protection`
 
@@ -79,6 +85,35 @@ reaches every rule in the ruleset that lists it. No bypass actor, ever.
 **`required_linear_history`.** Merge methods are settings, and one API call
 brings merge commits back without touching a ruleset. This holds the shape
 against that.
+
+## `tags.json`, `tag-protection`
+
+A tag names the commit a version was published from. A tag that moved would
+point a reader at code that version never contained, and whoever already holds
+the version would never be told.
+
+**`deletion`, `non_fast_forward`, `update`.** `update` is the one that matters:
+moving a tag to a later commit is a fast-forward, which the other two allow.
+With all three, a tag name is accepted once and refused after that, tags made
+before the ruleset included.
+
+**No bypass actor.** The release creates tags and never moves them, so it needs
+nothing this ruleset withholds. An actor listed here could move or delete any
+tag.
+
+**`refs/tags/**/*`.** Every tag. A ruleset matches a ref as a path and `*` stops
+at a slash, so `refs/tags/v*` would leave a tag with a slash in its name free
+to move. `**/*` matches at every depth, the top one included.
+
+## `version-tags.json`, `version-tag-protection`
+
+Only the release names a version. **`creation`** on `refs/tags/v*` and
+`refs/tags/v*/**/*`, with the release's App its one bypass actor, so a version
+tag made by anyone else is refused while other tags stay open to create. Each
+pattern covers what the other misses: `v*` alone leaves `v9/x`, and `v*/**/*`
+alone leaves `v9.0.0`. The release reads its last version from these tags, so a
+tag it did not make would steer the next release, and under `tag-protection` it
+could never be removed.
 
 ## The Actions policy, `workflow-lockfile`
 
