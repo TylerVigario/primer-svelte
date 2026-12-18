@@ -1,4 +1,6 @@
 // @primer/octicons-react's own tests (src/__tests__/octicon.tsx and aliases.tsx), case by case.
+// Where Primer's have a style attribute, these have data-vertical-align and the stylesheet's
+// alignment, and Svelte's scoping class joins the icon's classes (Octicon.svelte says why).
 import { page } from 'vitest/browser';
 import { afterEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -17,6 +19,11 @@ import {
 	type IconProps
 } from './index.js';
 
+// An icon's classes, less the one Svelte scopes its stylesheet with.
+function classes(svg: Element) {
+	return Array.from(svg.classList).filter((name) => !name.startsWith('svelte-'));
+}
+
 async function draw(icon: Icon, props: IconProps = {}) {
 	const { container } = await render(icon, props);
 	const svg = container.querySelector('svg');
@@ -27,19 +34,21 @@ async function draw(icon: Icon, props: IconProps = {}) {
 describe('An icon component', () => {
 	it("draws what Primer's snapshot has", async () => {
 		const svg = await draw(AlertIcon);
-		expect(Object.fromEntries(Array.from(svg.attributes, (a) => [a.name, a.value]))).toEqual({
+		const attributes = Object.fromEntries(Array.from(svg.attributes, (a) => [a.name, a.value]));
+		expect({ ...attributes, class: classes(svg).join(' ') }).toEqual({
 			'aria-hidden': 'true',
 			class: 'octicon octicon-alert',
 			'data-component': 'Octicon',
+			'data-vertical-align': 'text-bottom',
 			display: 'inline-block',
 			fill: 'currentColor',
 			focusable: 'false',
 			height: '16',
 			overflow: 'visible',
-			style: 'vertical-align: text-bottom;',
 			viewBox: '0 0 16 16',
 			width: '16'
 		});
+		expect(svg).toHaveStyle({ verticalAlign: 'text-bottom' });
 		expect(Array.from(svg.children, (child) => child.outerHTML)).toEqual([
 			'<path d="M6.457 1.047c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0 1 14.082 15H1.918a1.75 1.75 0 0 1-1.543-2.575Zm1.763.707a.25.25 0 0 0-.44 0L1.698 13.132a.25.25 0 0 0 .22.368h12.164a.25.25 0 0 0 .22-.368Zm.53 3.996v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 11a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path>'
 		]);
@@ -111,18 +120,33 @@ describe('An icon component', () => {
 	});
 
 	it('respects the class prop', async () => {
-		const svg = await draw(AlertIcon, { class: 'foo' });
-		expect(svg).toHaveAttribute('class', 'octicon octicon-alert foo');
+		expect(classes(await draw(AlertIcon, { class: 'foo' }))).toEqual([
+			'octicon',
+			'octicon-alert',
+			'foo'
+		]);
 	});
 
 	it('respects the fill prop', async () => {
 		expect(await draw(AlertIcon, { fill: '#f00' })).toHaveAttribute('fill', '#f00');
 	});
 
-	it('respects the verticalAlign prop', async () => {
-		expect(await draw(AlertIcon, { verticalAlign: 'middle' })).toHaveStyle({
-			verticalAlign: 'middle'
-		});
+	it.each([
+		['middle', 'middle'],
+		['text-bottom', 'text-bottom'],
+		['text-top', 'text-top'],
+		['top', 'top'],
+		['unset', 'baseline']
+	] as const)('respects verticalAlign="%s"', async (verticalAlign, computed) => {
+		expect(await draw(AlertIcon, { verticalAlign })).toHaveStyle({ verticalAlign: computed });
+	});
+
+	it('sets no style attribute, which a Content Security Policy may refuse', async () => {
+		expect(await draw(AlertIcon, { verticalAlign: 'middle' })).not.toHaveAttribute('style');
+	});
+
+	it('passes on a style it is given', async () => {
+		expect(await draw(AlertIcon, { style: 'color: red' })).toHaveStyle({ color: 'rgb(255, 0, 0)' });
 	});
 
 	it('supports additional props on the outermost element', async () => {
