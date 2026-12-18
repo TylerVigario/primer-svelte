@@ -37,16 +37,17 @@ request title never sees them.
 
 **`required_status_checks`**, one context per assertion:
 
-| context              | from                    | asserts                                                                         |
-| -------------------- | ----------------------- | ------------------------------------------------------------------------------- |
-| `Validate PR title`  | `commit-convention.yml` | the title parses as a Conventional Commit                                       |
-| `Lint`               | `ci.yml`                | prettier and eslint pass                                                        |
-| `Types check`        | `ci.yml`                | svelte-check finds no errors                                                    |
-| `Unit tests`         | `ci.yml`                | vitest's server project passes                                                  |
-| `Component tests`    | `ci.yml`                | vitest's client project passes, in Chromium                                     |
-| `Package builds`     | `ci.yml`                | the showcase builds, svelte-package writes `dist`, and publint passes           |
-| `Dependencies audit` | `ci.yml`                | no known vulnerability in the lockfile that `audit-ci.jsonc` does not set aside |
-| `Lockfile verifies`  | `ci.yml`                | every workflow is in `actions.lock`, and each locked commit verifies            |
+| context               | from                    | asserts                                                                          |
+| --------------------- | ----------------------- | -------------------------------------------------------------------------------- |
+| `Validate PR title`   | `commit-convention.yml` | the title parses as a Conventional Commit                                        |
+| `Lint`                | `ci.yml`                | prettier and eslint pass                                                         |
+| `Types check`         | `ci.yml`                | svelte-check finds no errors                                                     |
+| `Unit tests`          | `ci.yml`                | vitest's server project passes                                                   |
+| `Component tests`     | `ci.yml`                | vitest's client project passes, in Chromium                                      |
+| `Package builds`      | `ci.yml`                | the showcase builds, svelte-package writes `dist`, and publint passes            |
+| `Oldest Svelte works` | `ci.yml`                | on the range's lowest Svelte, the packed package type-checks, builds and renders |
+| `Dependencies audit`  | `ci.yml`                | no known vulnerability in the lockfile that `audit-ci.jsonc` does not set aside  |
+| `Lockfile verifies`   | `ci.yml`                | every workflow is in `actions.lock`, and each locked commit verifies             |
 
 These are job names, from each job's `name:`. A context that never reports does
 not error; the branch just waits. Renaming a job turns its gate off without a

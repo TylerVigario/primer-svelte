@@ -55,6 +55,11 @@ tests need Chromium: `npx playwright install chromium`, then
 - **Component tests run at 1280 by 720,** inside Primer's regular viewport
   range. A test of narrow or wide behaviour sets its own size with
   `page.viewport()`.
+- **The package is tested on the oldest Svelte it accepts.**
+  `fixtures/oldest-svelte` is an app on the lowest version in the `svelte` peer
+  range, which installs the packed package as an app installs it from npm. Its
+  README says what it checks and how to run it. Raising the range raises what it
+  is tested on.
 - **Every workflow is recorded in `.github/workflows/actions.lock`**, which holds
   the commit each action resolves to. A workflow added or changed is locked in
   the same commit with GitHub's `gh actions-lock` extension. The repository

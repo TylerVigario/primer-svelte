@@ -12,6 +12,10 @@ name: CI
 #                         its type definitions, and publint checks the package
 #                         a consumer would install. The release builds it the
 #                         same way.
+#   Oldest Svelte works   an app on the lowest Svelte the package's range accepts,
+#                         with today's Vite and plugin, installs the packed
+#                         package, then type-checks, builds and renders it
+#                         (fixtures/oldest-svelte).
 #   Dependencies audit    every known vulnerability in the lockfile, whatever
 #                         its severity, unless audit-ci.jsonc sets it aside with
 #                         a reason and a date.
@@ -122,6 +126,46 @@ jobs:
       - run: npm run build
       # Packed as the release packs it, with the build already done.
       - run: npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+
+  oldest-svelte:
+    name: Oldest Svelte works
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: fixtures/oldest-svelte
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            fixtures/oldest-svelte/package-lock.json
+      # Packed as the release packs it.
+      - name: Pack the package
+        working-directory: .
+        run: |
+          npm ci
+          npm run prepack
+          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP"
+      - name: Install the fixture's tooling
+        run: npm ci
+      # The lowest version the range accepts, read from the package itself. Without
+      # scripts, as an install from the registry runs none: for a local tarball, npm
+      # counts the package's own `prepare` as an install script, and allowScripts
+      # matches a tarball only by its path.
+      - name: Install the package, on its oldest Svelte
+        run: |
+          range=$(node -p "require('../../package.json').peerDependencies.svelte")
+          npm install --no-save --ignore-scripts \
+            "$RUNNER_TEMP"/tylervigario-primer-svelte-*.tgz "svelte@${range#^}"
+      - run: npm run check
+      - run: npm run build
+      - run: npm run verify
 
   audit:
     name: Dependencies audit
