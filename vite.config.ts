@@ -20,6 +20,7 @@ export default defineConfig({
 	],
 	test: {
 		expect: { requireAssertions: true },
+		setupFiles: ['./vitest-setup.ts'],
 		projects: [
 			{
 				extends: './vite.config.ts',
