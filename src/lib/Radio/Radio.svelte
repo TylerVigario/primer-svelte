@@ -1,0 +1,123 @@
+<!--
+	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER): packages/react/src/Radio/Radio.tsx
+	and Radio.module.css, with the styles it shares with Checkbox from
+	packages/react/src/Checkbox/shared.module.css, in github.com/primer/react, and the focusOutline
+	mixin from packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is
+	used.
+
+	It leaves out a ref to the input.
+
+	It departs from Primer only in that:
+	- its classes are Input and Radio, where Primer's CSS modules give them hashed names, and Svelte
+	  adds its scoping class, which makes each rule one class more specific.
+	- it warns of a missing name in the browser, where Primer also warns on the server.
+-->
+<!--
+	@component
+	An accessible, native radio component for selecting one option from a list.
+-->
+<script lang="ts">
+	import { getRadioGroupContext } from '../RadioGroup/RadioGroupContext.js';
+	import type { RadioProps } from './types.js';
+
+	let {
+		checked,
+		disabled,
+		name: nameProp,
+		onchange,
+		required,
+		value,
+		class: className,
+		'aria-hidden': ariaHidden = false,
+		...rest
+	}: RadioProps = $props();
+
+	const radioGroupContext = getRadioGroupContext();
+	const name = $derived(nameProp || radioGroupContext?.name);
+
+	const handleOnChange: RadioProps['onchange'] = (event) => {
+		radioGroupContext?.onchange?.(event);
+		onchange?.(event);
+	};
+
+	$effect.pre(() => {
+		if (!name && !ariaHidden) {
+			console.warn(
+				'A radio input must have a `name` attribute. Pass `name` as a prop directly to each Radio, or nest them in a `RadioGroup` component with a `name` prop'
+			);
+		}
+	});
+</script>
+
+<input
+	type="radio"
+	{value}
+	{name}
+	{disabled}
+	{checked}
+	aria-checked={checked ? 'true' : 'false'}
+	{required}
+	onchange={handleOnChange}
+	class={[className, 'Input', 'Radio']}
+	{...rest}
+	data-component="Radio"
+/>
+
+<style>
+	/* Checkbox/shared.module.css */
+	.Input {
+		position: relative;
+		display: grid;
+		width: var(--base-size-16);
+		height: var(--base-size-16);
+		margin: 0;
+
+		/* 2px to center align with label (20px line-height) */
+		margin-top: var(--base-size-2);
+		cursor: pointer;
+		background-color: var(--bgColor-default);
+		border-color: var(--control-borderColor-emphasis);
+		border-style: solid;
+		border-width: var(--borderWidth-thin);
+		appearance: none;
+		place-content: center;
+
+		&:disabled {
+			background-color: var(--control-bgColor-disabled);
+			border-color: var(--control-borderColor-disabled);
+		}
+	}
+
+	/* Radio.module.css */
+	.Radio {
+		border-radius: var(--borderRadius-full, 100vh);
+		transition:
+			background-color,
+			border-color 80ms cubic-bezier(0.33, 1, 0.68, 1); /* checked -> unchecked - add 120ms delay to fully see animation-out */
+
+		&:where(:checked) {
+			background-color: var(--control-checked-fgColor-rest);
+
+			/* using bgColor here to avoid a border change in dark high contrast */
+			border-color: var(--control-checked-bgColor-rest);
+			border-width: var(--borderWidth-thicker);
+
+			&:disabled {
+				cursor: not-allowed;
+				background-color: var(--control-checked-fgColor-disabled);
+				border-color: var(--control-checked-bgColor-disabled);
+			}
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--focus-outline-color, var(--focus-outlineColor));
+			outline-offset: 2px;
+			box-shadow: none;
+		}
+
+		@media (forced-colors: active) {
+			background-color: canvastext;
+			border-color: canvastext;
+		}
+	}
+</style>
