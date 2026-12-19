@@ -123,6 +123,8 @@ describe("BaseStyles' links", () => {
 		await draw({ children: html('<a href="#plain">Plain</a>') });
 		const link = page.getByRole('link', { name: 'Plain' });
 		const style = getComputedStyle(link.element());
+		// An earlier test can leave the pointer where the link is drawn.
+		await userEvent.unhover(link);
 		expect(style.color).toBe('rgb(9, 105, 218)');
 		expect(style.textDecorationLine).toBe('none');
 		await userEvent.hover(link);
