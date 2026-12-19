@@ -1,5 +1,5 @@
-// Primer has no tests of VisuallyHidden; these check its stylesheet in Chromium, and that it shows
-// what it holds once a key press moves focus into it.
+// Primer has no tests of VisuallyHidden; these check its stylesheet in Chromium and WebKit, and
+// that it shows what it holds once a key press moves focus into it.
 import { createRawSnippet } from 'svelte';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it } from 'vitest';
