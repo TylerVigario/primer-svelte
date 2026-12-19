@@ -27,6 +27,10 @@ vite.config.ts.timestamp-*
 # npm pack
 *.tgz
 
+# A failed component test's screenshot and trace
+/.vitest
+__traces__
+
 # The oldest-Svelte fixture's build
 /fixtures/oldest-svelte/build
 

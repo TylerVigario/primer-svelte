@@ -106,9 +106,21 @@ jobs:
           cache: npm
       - run: npm ci
       # The browsers the locked Playwright version was built against, with the
-      # system libraries they need.
-      - run: npx --no-install playwright install --with-deps chromium webkit
+      # system libraries they need. Chromium as its headless shell only: the
+      # tests never open a window.
+      - run: npx --no-install playwright install --with-deps --only-shell chromium webkit
       - run: npm run test:browser
+      # A failed test's screenshot and Playwright trace, in both browsers.
+      # A trace opens at https://trace.playwright.dev.
+      - name: Keep what the failed tests left
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: component-test-failures-${{ github.run_attempt }}
+          path: .vitest/
+          # .vitest is a hidden directory, which the action skips unless told.
+          include-hidden-files: true
+          retention-days: 7
 
   build:
     name: Package builds
