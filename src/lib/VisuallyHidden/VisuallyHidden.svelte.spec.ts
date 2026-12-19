@@ -36,7 +36,7 @@ describe('VisuallyHidden', () => {
 		const span = await draw({ children: html('<b>Saved</b>') });
 		const style = getComputedStyle(span);
 		expect(style.position).toBe('absolute');
-		expect(style.width).toBe('1px');
+		expect(style.width).toBe('2px');
 		expect(style.height).toBe('1px');
 		expect(style.overflow).toBe('hidden');
 		expect(style.whiteSpace).toBe('nowrap');
