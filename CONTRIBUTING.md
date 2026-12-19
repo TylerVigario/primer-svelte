@@ -39,9 +39,11 @@ convention below. `pre-push` runs `npm run ci`: lint, types, unit tests and the
 package build, the checks CI runs that need nothing else running. The component
 tests need Chromium and WebKit: `npx playwright install chromium webkit`, then
 `npm run test:browser`. On Linux, Playwright builds WebKit for Debian and Ubuntu,
-where `npx playwright install-deps webkit` adds the libraries it needs.
-On another distribution, `npm run test:browser -- --browser=chromium` runs
-Chromium alone.
+where `npx playwright install-deps webkit` adds the libraries it needs. On
+another distribution, `npm run test:browser -- --browser=chromium` runs Chromium
+alone. A failed component test leaves a screenshot in `.vitest/`. In CI it
+leaves a Playwright trace there too, and the job keeps both as an artifact;
+locally, `--browser.trace=retain-on-failure` adds the trace.
 
 ## Shaping a change
 
