@@ -27,5 +27,8 @@ vite.config.ts.timestamp-*
 # npm pack
 *.tgz
 
+# The oldest-Svelte fixture's build
+/fixtures/oldest-svelte/build
+
 # Octicons, written on install by scripts/octicons.ts
 /src/lib/octicons/__generated__

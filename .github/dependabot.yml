@@ -39,6 +39,24 @@ updates:
       prefix: chore
       prefix-development: chore
 
+  # The oldest-Svelte fixture's tooling, kept current, since the app is tested on
+  # today's Vite and plugin. Its Svelte comes from the package's range at test
+  # time, so the version in its lockfile is never the one tested. A major of the
+  # plugin that drops the range's lowest Svelte fails the fixture: that is the
+  # time to decide whether the range rises.
+  - package-ecosystem: npm
+    directory: /fixtures/oldest-svelte
+    schedule:
+      interval: weekly
+    groups:
+      fixture:
+        update-types: [minor, patch]
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    commit-message:
+      prefix: chore
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
