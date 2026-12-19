@@ -7,7 +7,7 @@ name: CI
 #   Types check           svelte-check over the library and its showcase.
 #   Unit tests            vitest's server project: plain TypeScript, in Node.
 #   Component tests       vitest's client project: components rendered in
-#                         Chromium, through Playwright.
+#                         Chromium and WebKit, through Playwright.
 #   Package builds        the showcase builds, svelte-package writes dist with
 #                         its type definitions, and publint checks the package
 #                         a consumer would install. The release builds it the
@@ -105,9 +105,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      # The browser the locked Playwright version was built against, with the
-      # system libraries it needs.
-      - run: npx --no-install playwright install --with-deps chromium
+      # The browsers the locked Playwright version was built against, with the
+      # system libraries they need.
+      - run: npx --no-install playwright install --with-deps chromium webkit
       - run: npm run test:browser
 
   build:

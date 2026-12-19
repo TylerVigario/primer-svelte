@@ -43,7 +43,7 @@ request title never sees them.
 | `Lint`                | `ci.yml`                | prettier and eslint pass                                                         |
 | `Types check`         | `ci.yml`                | svelte-check finds no errors                                                     |
 | `Unit tests`          | `ci.yml`                | vitest's server project passes                                                   |
-| `Component tests`     | `ci.yml`                | vitest's client project passes, in Chromium                                      |
+| `Component tests`     | `ci.yml`                | vitest's client project passes, in Chromium and WebKit                           |
 | `Package builds`      | `ci.yml`                | the showcase builds, svelte-package writes `dist`, and publint passes            |
 | `Oldest Svelte works` | `ci.yml`                | on the range's lowest Svelte, the packed package type-checks, builds and renders |
 | `Dependencies audit`  | `ci.yml`                | no known vulnerability in the lockfile that `audit-ci.jsonc` does not set aside  |
