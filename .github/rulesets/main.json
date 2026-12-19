@@ -41,6 +41,7 @@
 					{ "context": "Unit tests", "integration_id": 15368 },
 					{ "context": "Component tests", "integration_id": 15368 },
 					{ "context": "Package builds", "integration_id": 15368 },
+					{ "context": "Oldest Svelte works", "integration_id": 15368 },
 					{ "context": "Dependencies audit", "integration_id": 15368 },
 					{ "context": "Lockfile verifies", "integration_id": 15368 }
 				]

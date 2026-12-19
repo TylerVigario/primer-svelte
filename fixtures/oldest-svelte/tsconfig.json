@@ -1,0 +1,15 @@
+{
+	"compilerOptions": {
+		"target": "es2023",
+		"module": "esnext",
+		"moduleResolution": "bundler",
+		"strict": true,
+		"noEmit": true,
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true,
+		// The package's type definitions are checked too, against the installed Svelte's types.
+		"skipLibCheck": false,
+		"types": ["vite/client"]
+	},
+	"include": ["src"]
+}
