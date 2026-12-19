@@ -103,8 +103,15 @@ describe('Spinner', () => {
 		const delay = parseFloat(svg.style.animationDelay);
 		expect(delay).toBeLessThanOrEqual(0);
 		expect(delay).toBeGreaterThan(-1000);
-		const sinceBefore = (((-delay - (before % 1000)) % 1000) + 1000) % 1000;
-		expect(sinceBefore).toBeLessThanOrEqual(after - before);
+		// How far into a turn it starts, less how far the clock was before it was drawn: from 0 up to
+		// the time it took to draw. The difference is taken across the turn's end, so a clock past it
+		// counts from 0 again. Chromium keeps the delay to 0.001ms, so either end may be off by that.
+		const rounding = 0.001;
+		let sinceBefore = (-delay - (before % 1000)) % 1000;
+		if (sinceBefore < -500) sinceBefore += 1000;
+		if (sinceBefore > 500) sinceBefore -= 1000;
+		expect(sinceBefore).toBeGreaterThanOrEqual(-rounding);
+		expect(sinceBefore).toBeLessThanOrEqual(after - before + rounding);
 		// And the style it is given stays.
 		expect(svg).toHaveStyle({ color: 'rgb(255, 0, 0)' });
 	});
