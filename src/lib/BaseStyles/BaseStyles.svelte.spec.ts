@@ -76,7 +76,8 @@ describe('BaseStyles', () => {
 
 	it("draws text in Primer's type and its default colour", async () => {
 		const root = getComputedStyle(await draw());
-		expect(root.fontFamily).toMatch(/^"Mona Sans VF", -apple-system/);
+		// Chromium quotes a family name that has spaces; WebKit does not.
+		expect(root.fontFamily.replaceAll('"', '')).toMatch(/^Mona Sans VF, -apple-system/);
 		expect(parseFloat(root.lineHeight) / parseFloat(root.fontSize)).toBe(1.5);
 		expect(root.color).toBe('rgb(31, 35, 40)');
 	});

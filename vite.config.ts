@@ -33,7 +33,11 @@ export default defineConfig({
 						// Vitest's own default, 414 by 896, is a phone, in Primer's narrow range. A test
 						// of narrow or wide behaviour sets its own size with page.viewport().
 						viewport: { width: 1280, height: 720 },
-						instances: [{ browser: 'chromium', headless: true }]
+						// Chromium, and WebKit for Safari's engine.
+						instances: [
+							{ browser: 'chromium', headless: true },
+							{ browser: 'webkit', headless: true }
+						]
 					},
 					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
 					exclude: ['src/lib/server/**']

@@ -105,7 +105,7 @@ package beside this licence. The icons are drawn from GitHub's MIT-licensed
 npm ci
 npm run dev           # the showcase, src/routes
 npm run ci            # lint, types, unit tests and the package build
-npm run test:browser  # component tests in Chromium (npx playwright install chromium first)
+npm run test:browser  # component tests in Chromium and WebKit (see CONTRIBUTING.md)
 ```
 
 The library is `src/lib`; `src/lib/index.ts` is what the package exports.
