@@ -8,17 +8,18 @@ There is no maintained Svelte port of Primer; this is one. It follows Primer
 React's components, their behaviour and their accessibility, and takes its
 styling from [`@primer/primitives`](https://github.com/primer/primitives).
 
-**Status:** in development. Nothing is published yet.
+**Status:** in development. Until 1.0, a minor release may break what an app
+uses (see [Releases](#releases)).
 
 ## Installing
 
-Once published, from npm:
+From npm:
 
 ```bash
 npm install @tylervigario/primer-svelte
 ```
 
-It needs Svelte 5 and Node 24 or later.
+It needs Svelte 5.46.4 or later, and Node 24 or later.
 
 ## Base styles
 
