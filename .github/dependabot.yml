@@ -35,7 +35,7 @@ updates:
     commit-message:
       # A devDependency changes what the library is built and tested with, not
       # what a consumer installs: a chore, which releases nothing. A change to
-      # the svelte peer range is a fix or a feature, and is written by hand.
+      # the svelte peer range is a build change, and is written by hand.
       prefix: chore
       prefix-development: chore
 
