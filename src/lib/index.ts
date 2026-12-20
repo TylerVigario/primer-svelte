@@ -8,5 +8,7 @@ export { default as Radio } from './Radio/Radio.svelte';
 export type { RadioProps } from './Radio/types.js';
 export { default as Spinner } from './Spinner/Spinner.svelte';
 export type { SpinnerProps } from './Spinner/types.js';
+export { default as Text } from './Text/Text.svelte';
+export type { TextProps } from './Text/types.js';
 export { default as VisuallyHidden } from './VisuallyHidden/VisuallyHidden.svelte';
 export type { VisuallyHiddenProps } from './VisuallyHidden/types.js';
