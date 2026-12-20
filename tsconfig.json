@@ -2,6 +2,10 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
+		// The scripts run on Node's own type stripping, which takes only syntax it can
+		// erase: no enums, no parameter properties. Svelte holds a component's script
+		// to the same.
+		"erasableSyntaxOnly": true,
 		"types": ["$app/types", "node"]
 	},
 	"include": [
