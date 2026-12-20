@@ -39,8 +39,8 @@ export default defineConfig({
 							{ browser: 'webkit', headless: true }
 						],
 						// In CI, a failed test also leaves a Playwright trace, which Vitest copies into .vitest.
-						// No tracesDir: there Vitest names a trace by its test's name alone, so two specs'
-						// tests of one name write one file at once, and both fail.
+						// No tracesDir: Playwright keeps every browser's working trace files there, named by
+						// test alone, so Chromium and WebKit running one test at once write one file.
 						trace: process.env.CI ? 'retain-on-failure' : 'off'
 					},
 					include: ['src/**/*.svelte.{test,spec}.{js,ts}'],
