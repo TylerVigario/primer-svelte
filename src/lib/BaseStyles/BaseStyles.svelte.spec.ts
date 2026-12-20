@@ -122,6 +122,8 @@ describe("BaseStyles' links", () => {
 	it('are the accent colour, underlined only on hover', async () => {
 		await draw({ children: html('<a href="#plain">Plain</a>') });
 		const link = page.getByRole('link', { name: 'Plain' });
+		// The pointer stays where an earlier test left it, which may be where the link is drawn.
+		await userEvent.unhover(link);
 		const style = getComputedStyle(link.element());
 		expect(style.color).toBe('rgb(9, 105, 218)');
 		expect(style.textDecorationLine).toBe('none');
