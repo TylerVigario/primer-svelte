@@ -25,9 +25,6 @@ permissions:
   # The title is read from the event payload, not the API.
   contents: read
 
-env:
-  HUSKY: 0
-
 jobs:
   validate:
     name: Validate PR title
@@ -43,7 +40,10 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      # commitlint and its config need no install scripts. Without them the check
+      # fails only on the commit convention, not on `prepare` (which generates the
+      # Octicons, and refuses a drawing it doesn't know) or a dependency's own.
+      - run: npm ci --ignore-scripts
       - name: Run commitlint on the PR title
         env:
           TITLE: ${{ github.event.pull_request.title }}
@@ -66,7 +66,8 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      # No install scripts, as in Validate PR title.
+      - run: npm ci --ignore-scripts
       - name: Lint every subject that landed
         env:
           BEFORE: ${{ github.event.before }}
