@@ -1,5 +1,7 @@
 export { default as BaseStyles } from './BaseStyles/BaseStyles.svelte';
 export type { BaseStylesProps } from './BaseStyles/types.js';
+export { default as Checkbox } from './Checkbox/Checkbox.svelte';
+export type { CheckboxProps } from './Checkbox/types.js';
 export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
