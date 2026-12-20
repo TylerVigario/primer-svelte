@@ -36,7 +36,9 @@ npm run ci
 
 `npm ci` sets up two git hooks. `commit-msg` checks each message against the
 convention below. `pre-push` runs `npm run ci`: lint, types, unit tests and the
-package build, the checks CI runs that need nothing else running. The component
+package build, the checks CI runs that need nothing else running. They run on
+the working tree, so the hook refuses a push of any commit but the checked-out
+one, and a push while there are uncommitted changes. The component
 tests need Chromium and WebKit: `npx playwright install chromium webkit`, then
 `npm run test:browser`. On Linux, Playwright builds WebKit for Debian and Ubuntu,
 where `npx playwright install-deps webkit` adds the libraries it needs. On

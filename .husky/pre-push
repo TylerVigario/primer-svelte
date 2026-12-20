@@ -4,5 +4,39 @@
 # for the pull request. A red check there should be news, not something this
 # machine could have found first.
 #
+# The checks run on the working tree, so the hook refuses a push of any commit
+# but the checked-out one, and a push while the working tree holds changes the
+# push doesn't carry.
+#
 # Bypass once with --no-verify. Not as a habit.
+
+head=$(git rev-parse HEAD)
+pushed=
+
+# Git gives one line per ref the push updates:
+# <local ref> <local object> <remote ref> <remote object>
+while read -r local_ref local_object _; do
+	# A delete sends an object name of all zeros, and carries nothing to check.
+	case "$local_object" in
+	*[!0]*) ;;
+	*) continue ;;
+	esac
+	# A tag is checked as the commit it names.
+	if [ "$(git rev-parse --verify --quiet "$local_object^{commit}")" != "$head" ]; then
+		echo "error: $local_ref is not the checked-out commit, and the checks would run on that instead." >&2
+		echo "Check it out and push again, or bypass once: git push --no-verify" >&2
+		exit 1
+	fi
+	pushed=yes
+done
+
+[ -n "$pushed" ] || exit 0
+
+if [ -n "$(git status --porcelain)" ]; then
+	echo "error: the working tree has changes the push doesn't carry, and the checks would run on them." >&2
+	git status --short >&2
+	echo "Commit or stash them, or bypass once: git push --no-verify" >&2
+	exit 1
+fi
+
 npm run ci
