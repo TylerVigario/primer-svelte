@@ -1,9 +1,12 @@
 name: CodeQL
 
-# Static analysis of the library and of the workflows.
+# Static analysis of the library's TypeScript and of the workflows.
 #
-#   javascript-typescript   the components and their TypeScript, which run in
-#                           every consumer's pages.
+#   javascript-typescript   the .ts and .js files: the library's modules, the
+#                           tests, the scripts and the config. Not the
+#                           components: CodeQL doesn't read .svelte files. In
+#                           them, eslint-plugin-svelte's no-at-html-tags (on in
+#                           its recommended config) refuses {@html}.
 #   actions                 the workflows, which run holding this repository's
 #                           token. commit-convention.yml reads the pull request
 #                           title and must only ever hand it to a shell through
