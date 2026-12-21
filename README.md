@@ -78,6 +78,28 @@ An icon sets no `style` attribute: `verticalAlign` is applied by the
 component's stylesheet. So icons keep their alignment under a Content Security
 Policy that refuses inline styles.
 
+## Parts given as snippets
+
+Some of Primer React's components pick their parts out of their children:
+`RadioGroup` finds its `RadioGroup.Label`, `RadioGroup.Caption` and
+`RadioGroup.Validation` there. A Svelte component can't read its children, so
+here each part is given as a snippet of that name, holding Primer's part. The
+component draws each part where Primer's would, and its other children in the
+group.
+
+```svelte
+<script>
+	import { Radio, RadioGroup } from '@tylervigario/primer-svelte';
+</script>
+
+<RadioGroup name="size" onchange={(size) => console.log(size)}>
+	{#snippet label()}<RadioGroup.Label>Size</RadioGroup.Label>{/snippet}
+	{#snippet caption()}<RadioGroup.Caption>Pick one</RadioGroup.Caption>{/snippet}
+	<label><Radio value="small" /> Small</label>
+	<label><Radio value="large" /> Large</label>
+</RadioGroup>
+```
+
 ## Releases
 
 A release is a version on npm, published by the Release workflow from a tarball

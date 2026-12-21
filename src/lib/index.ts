@@ -6,6 +6,8 @@ export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
 export type { RadioProps } from './Radio/types.js';
+export { RadioGroup } from './RadioGroup/index.js';
+export type { RadioGroupProps } from './RadioGroup/types.js';
 export type { ResponsiveValue } from './internal/utils/getResponsiveAttributes.js';
 export { default as Spinner } from './Spinner/Spinner.svelte';
 export type { SpinnerProps } from './Spinner/types.js';
