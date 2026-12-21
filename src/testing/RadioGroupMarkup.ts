@@ -29,10 +29,20 @@ export function asPorted(markup: string) {
 
 // The port's markup without Svelte's comments and scoping classes, each icon cut to <svg>.
 export function asDrawn(markup: string) {
-	return withoutIcons(markup)
-		.replace(/<!--[\s\S]*?-->/g, '')
+	return withoutComments(withoutIcons(markup))
 		.replace(/ class="svelte-[a-z0-9]+"/g, '')
 		.replace(/ svelte-[a-z0-9]+(?=")/g, '');
+}
+
+// Cut until none is left, so that cutting one comment can't leave the start of another.
+function withoutComments(markup: string) {
+	let cut = markup;
+	let previous;
+	do {
+		previous = cut;
+		cut = cut.replace(/<!--[\s\S]*?-->/g, '');
+	} while (cut !== previous);
+	return cut;
 }
 
 function withoutIcons(markup: string) {
