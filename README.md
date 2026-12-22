@@ -19,7 +19,7 @@ From npm:
 npm install @tylervigario/primer-svelte
 ```
 
-It needs Svelte 5.46.4 or later, and Node 24 or later.
+It needs Svelte 5.57.0 or later, and Node 24 or later.
 
 ## Base styles
 
