@@ -11,6 +11,8 @@
 	  Svelte adds its scoping class, which makes each rule one class more specific.
 	- it updates aria-checked when checked or indeterminate changes, where Primer updates it each
 	  time it renders.
+	- when it starts checked and has a value, it gives that value to the CheckboxGroup it is in,
+	  where Primer's CheckboxGroup reads its children's props for it.
 -->
 <!--
 	@component
@@ -36,6 +38,10 @@
 
 	let checkboxRef: HTMLInputElement | undefined = $state();
 	const checkboxGroupContext = getCheckboxGroupContext();
+
+	// Only the props it starts with, as Primer's CheckboxGroup reads them on its first render.
+	// svelte-ignore state_referenced_locally
+	if ((checked || defaultChecked) && value) checkboxGroupContext.addStartingValue?.(value);
 
 	const handleOnChange: CheckboxProps['onchange'] = (event) => {
 		checkboxGroupContext.onchange?.(event);

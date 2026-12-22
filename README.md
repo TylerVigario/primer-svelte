@@ -82,10 +82,10 @@ Policy that refuses inline styles.
 
 Some of Primer React's components pick their parts out of their children:
 `RadioGroup` finds its `RadioGroup.Label`, `RadioGroup.Caption` and
-`RadioGroup.Validation` there. A Svelte component can't read its children, so
-here each part is given as a snippet of that name, holding Primer's part. The
-component draws each part where Primer's would, and its other children in the
-group.
+`RadioGroup.Validation` there, and `CheckboxGroup` its own. A Svelte component
+can't read its children, so here each part is given as a snippet of that name,
+holding Primer's part. The component draws each part where Primer's would, and
+its other children in the group.
 
 ```svelte
 <script>
