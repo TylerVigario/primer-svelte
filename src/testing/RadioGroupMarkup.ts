@@ -35,7 +35,7 @@ export function asDrawn(markup: string) {
 }
 
 // Cut until none is left, so that cutting one comment can't leave the start of another.
-function withoutComments(markup: string) {
+export function withoutComments(markup: string) {
 	let cut = markup;
 	let previous;
 	do {

@@ -1,0 +1,37 @@
+import { render } from 'svelte/server';
+import { describe, expect, it } from 'vitest';
+import * as entry from '../index.js';
+import {
+	asDrawn,
+	asPorted,
+	portedMarkup,
+	primerMarkup,
+	selects
+} from '../../testing/SelectMarkup.js';
+import SelectImpl from './Select.svelte';
+import SelectOptGroup from './SelectOptGroup.svelte';
+import SelectOption from './SelectOption.svelte';
+import Selects from './Selects.test.svelte';
+import { Select } from './index.js';
+
+describe('Select, drawn on the server', () => {
+	it('is exported from the package entry, with its parts as Primer names them', () => {
+		expect(entry.Select).toBe(SelectImpl);
+		expect(entry.Select).toBe(Select);
+		expect(entry.Select.Option).toBe(SelectOption);
+		expect(entry.Select.OptGroup).toBe(SelectOptGroup);
+	});
+
+	for (const [shape, props] of Object.entries(selects)) {
+		it(`draws Primer's markup, but for its departure: ${shape}`, () => {
+			const { body } = render(Selects, { props });
+			expect(asDrawn(body)).toBe(asPorted(portedMarkup[shape as keyof typeof portedMarkup]));
+		});
+	}
+
+	it("departs from Primer's markup only in drawing the placeholder selected", () => {
+		for (const shape of Object.keys(primerMarkup) as (keyof typeof primerMarkup)[]) {
+			expect(portedMarkup[shape] === primerMarkup[shape], shape).toBe(shape !== 'placeholder');
+		}
+	});
+});
