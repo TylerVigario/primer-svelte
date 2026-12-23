@@ -17,6 +17,15 @@ export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Link } from './Link/Link.svelte';
 export type { LinkProps } from './Link/types.js';
+export { PageHeader } from './PageHeader/index.js';
+export type {
+	PageHeaderChildrenProps,
+	PageHeaderNavigationProps,
+	PageHeaderParentLinkProps,
+	PageHeaderProps,
+	PageHeaderTitleAreaProps,
+	PageHeaderTitleProps
+} from './PageHeader/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
 export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';
