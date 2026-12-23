@@ -569,8 +569,8 @@ describe("FormControl, beyond Primer's tests", () => {
 		await expect.element(field).toHaveAttribute('aria-describedby', '');
 	});
 
-	describe("its input's aria-describedby, which lists the input's own ids first, where Primer drops one set", () => {
-		it("lists a checkbox's own ids, then the caption's, in the horizontal layout", async () => {
+	describe("its input's own aria-describedby ids, which it lists first", () => {
+		it("lists a checkbox's, then the caption's, laid out horizontally", async () => {
 			const note = document.createElement('p');
 			note.id = 'note';
 			note.textContent = 'Note text';
@@ -592,7 +592,7 @@ describe("FormControl, beyond Primer's tests", () => {
 			}
 		});
 
-		it("lists a select's own ids, then the message's and the caption's, once each, in the vertical layout", async () => {
+		it("lists a select's, then the message's and caption's, once each, laid out vertically", async () => {
 			await draw({
 				fc: { id: 'f' },
 				label,
@@ -608,7 +608,7 @@ describe("FormControl, beyond Primer's tests", () => {
 				.toHaveAttribute('aria-describedby', 'note f-caption f-validationMessage');
 		});
 
-		it("lists a custom input's own ids, then the caption's, through useFormControlForwardedProps", async () => {
+		it("lists a custom input's, then the caption's, through useFormControlForwardedProps", async () => {
 			await render(Forwarded, {
 				fc: { id: 'own' },
 				captioned: true,
@@ -620,7 +620,7 @@ describe("FormControl, beyond Primer's tests", () => {
 		});
 	});
 
-	describe("a caption or message given its own id, by which its input is described once drawn in the browser, where Primer points at an id it doesn't draw", () => {
+	describe('a caption or message with its own id, which describes the input in the browser', () => {
 		it('describes a select by them, and follows them as they change', async () => {
 			const { rerender } = await draw(formControls.ownIds);
 			const field = page.getByRole('combobox');
