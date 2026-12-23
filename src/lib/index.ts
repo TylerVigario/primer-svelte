@@ -11,6 +11,8 @@ export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';
 export type { RadioGroupProps } from './RadioGroup/types.js';
 export type { ResponsiveValue } from './internal/utils/getResponsiveAttributes.js';
+export { Select } from './Select/index.js';
+export type { SelectOptGroupProps, SelectOptionProps, SelectProps } from './Select/types.js';
 export { default as Spinner } from './Spinner/Spinner.svelte';
 export type { SpinnerProps } from './Spinner/types.js';
 export { Stack } from './Stack/index.js';
