@@ -54,7 +54,8 @@ export default defineConfig({
 					name: 'server',
 					environment: 'node',
 					include: ['src/**/*.{test,spec}.{js,ts}', 'scripts/**/*.{test,spec}.ts'],
-					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}']
+					// Type tests, as Primer names them, are checked by svelte-check, not run.
+					exclude: ['src/**/*.svelte.{test,spec}.{js,ts}', 'src/**/*.types.test.ts']
 				}
 			}
 		]
