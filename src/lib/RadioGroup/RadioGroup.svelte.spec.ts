@@ -1,6 +1,6 @@
 // @primer/react 38.50.0's own tests (packages/react/src/RadioGroup/RadioGroup.test.tsx), case by
-// case, and tests of the markup and stylesheet, which Primer checks by screenshot. Primer's tests
-// draw each radio in a FormControl, which this port doesn't have yet; these draw it in a label.
+// case, and tests of the markup and stylesheet, which Primer checks by screenshot. Like Primer's
+// tests, these draw each radio in a FormControl.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
 import { cdp, page, server, userEvent } from 'vitest/browser';

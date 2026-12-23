@@ -5,18 +5,31 @@
 	mixin from packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is
 	used.
 
-	It leaves out a ref to the input.
+	It leaves out a ref to the input, and Primer's `__SLOT__` marker, by which Primer's FormControl
+	finds the radio among its children.
 
 	It departs from Primer only in that:
 	- its classes are Input and Radio, where Primer's CSS modules give them hashed names, and Svelte
 	  adds its scoping class, which makes each rule one class more specific.
 	- it warns of a missing name in the browser, where Primer also warns on the server.
+	- in a FormControl, it takes the id, disabled and aria-describedby that Primer's FormControl
+	  hands it from the FormControl's context, and is never required there, as in Primer. It warns
+	  of what Primer's FormControl warns of, and also when the FormControl's layout isn't
+	  horizontal. Its aria-describedby lists its own ids first, then the FormControl's caption's,
+	  where Primer's FormControl drops its own.
 -->
 <!--
 	@component
 	An accessible, native radio component for selecting one option from a list.
 -->
 <script lang="ts">
+	import {
+		formControlInputProps,
+		getFormControlContext,
+		warnOfChoiceInput,
+		warnOfOwnInputProps
+	} from '../FormControl/FormControlContext.js';
+	import { warning } from '../internal/utils/warning.js';
 	import { getRadioGroupContext } from '../RadioGroup/RadioGroupContext.js';
 	import type { RadioProps } from './types.js';
 
@@ -34,6 +47,26 @@
 
 	const radioGroupContext = getRadioGroupContext();
 	const name = $derived(nameProp || radioGroupContext?.name);
+	const formControl = getFormControlContext();
+	const fromFormControl = $derived(
+		formControlInputProps(
+			formControl,
+			{
+				id: rest.id ?? undefined,
+				disabled,
+				required,
+				'aria-describedby': rest['aria-describedby'] ?? undefined
+			},
+			{ radio: true }
+		)
+	);
+
+	$effect.pre(() => {
+		if (!formControl) return;
+		warnOfOwnInputProps({ id: rest.id, disabled, required });
+		warnOfChoiceInput(formControl);
+		warning(required, 'An individual radio cannot be a required field.');
+	});
 
 	const handleOnChange: RadioProps['onchange'] = (event) => {
 		radioGroupContext?.onchange?.(event);
@@ -53,13 +86,15 @@
 	type="radio"
 	{value}
 	{name}
-	{disabled}
+	disabled={fromFormControl.disabled}
 	{checked}
 	aria-checked={checked ? 'true' : 'false'}
-	{required}
+	required={fromFormControl.required}
 	onchange={handleOnChange}
 	class={[className, 'Input', 'Radio']}
 	{...rest}
+	id={fromFormControl.id}
+	aria-describedby={fromFormControl['aria-describedby']}
 	data-component="Radio"
 />
 
