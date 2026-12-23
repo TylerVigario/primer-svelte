@@ -11,6 +11,8 @@ export type {
 	FormControlProps,
 	FormControlValidationProps
 } from './FormControl/types.js';
+export { default as Heading } from './Heading/Heading.svelte';
+export type { HeadingLevels, HeadingProps } from './Heading/types.js';
 export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
