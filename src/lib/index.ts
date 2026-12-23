@@ -15,6 +15,8 @@ export { default as Heading } from './Heading/Heading.svelte';
 export type { HeadingLevels, HeadingProps } from './Heading/types.js';
 export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
+export { default as Link } from './Link/Link.svelte';
+export type { LinkProps } from './Link/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
 export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';
