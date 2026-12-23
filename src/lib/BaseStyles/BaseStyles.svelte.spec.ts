@@ -8,6 +8,7 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import BaseStyles from './BaseStyles.svelte';
+import LinksInBaseStyles from './LinksInBaseStyles.test.svelte';
 import StyledLink from './StyledLink.test.svelte';
 import type { BaseStylesProps } from './types.js';
 
@@ -140,6 +141,35 @@ describe("BaseStyles' links", () => {
 		await userEvent.hover(link);
 		expect(style.textDecorationLine).toBe('none');
 	});
+
+	// Where Link's rules and BaseStyles' are equally specific, the later stylesheet wins, and an app
+	// puts them in the order it imports the two components.
+	for (const last of ['BaseStyles', 'Link']) {
+		it(`pass over Primer's Link, hovered or not, with ${last}'s stylesheet last`, async () => {
+			await render(LinksInBaseStyles);
+			const order = [...document.head.querySelectorAll('style')];
+			const sheet = document.querySelector(`style[data-vite-dev-id*="/${last}/${last}.svelte?"]`);
+			if (!sheet) throw new Error(`No stylesheet for ${last}`);
+			document.head.append(sheet);
+			try {
+				const muted = page.getByRole('link', { name: 'Muted' });
+				await userEvent.unhover(muted);
+				const mutedStyle = getComputedStyle(muted.element());
+				expect(mutedStyle.color).toBe('rgb(89, 99, 110)');
+				await userEvent.hover(muted);
+				expect(mutedStyle.color).toBe('rgb(9, 105, 218)');
+				expect(mutedStyle.textDecorationLine).toBe('none');
+				const inline = page.getByRole('link', { name: 'Inline' });
+				await userEvent.unhover(inline);
+				const inlineStyle = getComputedStyle(inline.element());
+				expect(inlineStyle.textDecorationLine).toBe('underline');
+				await userEvent.hover(inline);
+				expect(inlineStyle.textDecorationLine).toBe('none');
+			} finally {
+				for (const style of order) document.head.append(style);
+			}
+		});
+	}
 });
 
 describe("BaseStyles' focus rules", () => {

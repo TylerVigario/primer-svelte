@@ -9,10 +9,12 @@
 
 	It departs from Primer:
 	- Its class is BaseStyles. Primer's CSS modules give it a hashed name.
-	- Its default link style holds the hover rule inside :where() as well, so a link styled by any
-	  class, a component's or the page's, outranks it. Primer passes over links by the class
-	  prefixes of its own React components (prc-, Primer_Brand__), which this port's components
-	  don't carry.
+	- Its default link style passes over a Link by its class, Link. Primer's passes over its own
+	  components' links by the prefixes of their classes (prc-, Primer_Brand__), which this port's
+	  components don't carry. Link's rules, as Primer's, have no specificity, so the default would
+	  otherwise outrank them.
+	- It holds the hover rule inside :where() as well, so a link styled by any class, a
+	  component's or the page's, outranks it.
 -->
 <!--
 	@component
@@ -92,12 +94,12 @@
 			color: var(--BaseStyles-fgColor, var(--fgColor-default));
 
 			/* Low-specificity default link styling */
-			:where(a) {
+			:where(a:not(.Link)) {
 				color: var(--fgColor-accent, var(--color-accent-fg));
 				text-decoration: none;
 			}
 
-			:where(a:hover) {
+			:where(a:not(.Link):hover) {
 				text-decoration: underline;
 			}
 		}
