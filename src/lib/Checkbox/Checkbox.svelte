@@ -4,7 +4,8 @@
 	github.com/primer/react, with the focusOutline mixin from
 	packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is used.
 
-	It leaves out a ref to the input.
+	It leaves out a ref to the input, and Primer's `__SLOT__` marker, by which Primer's FormControl
+	finds the checkbox among its children.
 
 	It departs from Primer only in that:
 	- its classes are Input and Checkbox, where Primer's CSS modules give them hashed names, and
@@ -13,6 +14,11 @@
 	  time it renders.
 	- when it starts checked and has a value, it gives that value to the CheckboxGroup it is in,
 	  where Primer's CheckboxGroup reads its children's props for it.
+	- in a FormControl, it takes the id, disabled, required and aria-describedby that Primer's
+	  FormControl hands it from the FormControl's context, and warns of what Primer's FormControl
+	  warns of. It also warns when the FormControl's layout isn't horizontal. Its aria-describedby
+	  lists its own ids first, then the FormControl's caption's, where Primer's FormControl drops
+	  its own.
 -->
 <!--
 	@component
@@ -20,6 +26,12 @@
 -->
 <script lang="ts">
 	import { getCheckboxGroupContext } from '../CheckboxGroup/CheckboxGroupContext.js';
+	import {
+		formControlInputProps,
+		getFormControlContext,
+		warnOfChoiceInput,
+		warnOfOwnInputProps
+	} from '../FormControl/FormControlContext.js';
 	import type { CheckboxProps } from './types.js';
 
 	let {
@@ -38,6 +50,21 @@
 
 	let checkboxRef: HTMLInputElement | undefined = $state();
 	const checkboxGroupContext = getCheckboxGroupContext();
+	const formControl = getFormControlContext();
+	const fromFormControl = $derived(
+		formControlInputProps(formControl, {
+			id: rest.id ?? undefined,
+			disabled,
+			required,
+			'aria-describedby': rest['aria-describedby'] ?? undefined
+		})
+	);
+
+	$effect.pre(() => {
+		if (!formControl) return;
+		warnOfOwnInputProps({ id: rest.id, disabled, required });
+		warnOfChoiceInput(formControl);
+	});
 
 	// Only the props it starts with, as Primer's CheckboxGroup reads them on its first render.
 	// svelte-ignore state_referenced_locally
@@ -78,17 +105,19 @@
 
 <input
 	type="checkbox"
-	{disabled}
+	disabled={fromFormControl.disabled}
 	bind:this={checkboxRef}
 	checked={indeterminate ? false : checked}
 	{defaultChecked}
-	{required}
-	aria-required={required ? 'true' : 'false'}
+	required={fromFormControl.required}
+	aria-required={fromFormControl.required ? 'true' : 'false'}
 	aria-invalid={validationStatus === 'error' ? 'true' : 'false'}
 	onchange={handleOnChange}
 	{value}
 	name={value}
 	{...rest}
+	id={fromFormControl.id}
+	aria-describedby={fromFormControl['aria-describedby']}
 	data-component={dataComponent ?? 'Checkbox'}
 	class={[className, 'Input', 'Checkbox']}
 />

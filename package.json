@@ -100,7 +100,8 @@
 		"svelte": "^5.57.0"
 	},
 	"dependencies": {
-		"@primer/primitives": "10.x || 11.x"
+		"@primer/primitives": "10.x || 11.x",
+		"esm-env": "^1.2.2"
 	},
 	"allowScripts": {
 		"fsevents": false

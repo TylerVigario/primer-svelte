@@ -2,7 +2,8 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER):
 	packages/react/src/Select/Select.tsx and Select.module.css, in github.com/primer/react.
 
-	It leaves out a ref to the select.
+	It leaves out a ref to the select, and Primer's `__SLOT__` marker, by which Primer's FormControl
+	finds the select among its children.
 
 	It departs from Primer only in that:
 	- its classes are Select, Disabled and ArrowIndicator, where Primer's CSS modules give them
@@ -16,13 +17,26 @@
 	- under forced colours, a disabled Select's arrow takes GrayText from a rule for the arrow beside
 	  the select. Primer quotes the colour, 'GrayText', which the browser drops, and writes the rule
 	  for an svg inside the select, where no svg is drawn.
+	- in a FormControl, it takes the id, disabled, required and aria-describedby that Primer's
+	  FormControl hands it from the FormControl's context, and warns of what Primer's FormControl
+	  warns of. It takes no validationStatus from the FormControl's validation message, which
+	  Primer's FormControl hands it, and warns when it has none of its own beside one. Its
+	  aria-describedby lists its own ids first, then the FormControl's message's and caption's,
+	  where Primer's FormControl lets its own replace them in the vertical layout and drops them in
+	  the horizontal layout.
 -->
 <!--
 	@component
 	A native select in Primer's look, with an optional placeholder.
 -->
 <script lang="ts">
+	import {
+		formControlInputProps,
+		getFormControlContext,
+		warnOfOwnInputProps
+	} from '../FormControl/FormControlContext.js';
 	import TextInputWrapper from '../internal/components/TextInputWrapper/TextInputWrapper.svelte';
+	import { warning } from '../internal/utils/warning.js';
 	import type { SelectProps } from './types.js';
 
 	let {
@@ -30,13 +44,38 @@
 		children,
 		class: className,
 		defaultValue,
-		disabled,
+		disabled: disabledProp,
 		placeholder,
 		size,
-		required,
+		required: requiredProp,
 		validationStatus,
 		...rest
 	}: SelectProps = $props();
+
+	const formControl = getFormControlContext();
+	const fromFormControl = $derived(
+		formControlInputProps(formControl, {
+			id: rest.id ?? undefined,
+			disabled: disabledProp ?? undefined,
+			required: requiredProp ?? undefined,
+			'aria-describedby': rest['aria-describedby'] ?? undefined
+		})
+	);
+	const disabled = $derived(fromFormControl.disabled);
+	const required = $derived(fromFormControl.required);
+
+	$effect.pre(() => {
+		if (!formControl) return;
+		warnOfOwnInputProps({ id: rest.id, disabled: disabledProp, required: requiredProp });
+		warning(
+			formControl.layout === 'horizontal' && formControl.hasLeadingVisual,
+			'A leading visual is only rendered for a checkbox or radio form control. If you want to render a leading visual inside of your input, check if your input supports a leading visual.'
+		);
+		warning(
+			formControl.layout !== 'horizontal' && formControl.validationMessageId && !validationStatus,
+			`the input isn't drawn in its validation message's state: pass the message's variant to the input component as validationStatus`
+		);
+	});
 
 	// Primer's ArrowIndicator adds its own class to the one Select gives it, which is the same, so
 	// the arrow has it twice.
@@ -51,6 +90,8 @@
 >
 	<select
 		{...rest}
+		id={fromFormControl.id}
+		aria-describedby={fromFormControl['aria-describedby']}
 		{required}
 		{disabled}
 		aria-invalid={validationStatus === 'error' ? 'true' : 'false'}

@@ -1,6 +1,6 @@
 // @primer/react 38.50.0's own tests (packages/react/src/CheckboxGroup/CheckboxGroup.test.tsx), case
-// by case, and tests of the markup and of the values it passes to onchange. Primer's tests draw
-// each checkbox in a FormControl, which this port doesn't have yet; these draw it in a label.
+// by case, and tests of the markup and of the values it passes to onchange. Like Primer's tests,
+// these draw each checkbox in a FormControl.
 // CheckboxGroup draws its parts and styles them as RadioGroup does, which RadioGroup's specs test.
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';

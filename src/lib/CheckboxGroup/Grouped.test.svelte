@@ -1,12 +1,13 @@
 <!--
 	A CheckboxGroup with the label, caption and validation message given, each with its text, and a
-	checkbox in a label of its own for each checkbox given, as Primer's tests draw them with
-	FormControl. `wrapped` puts each label in a div. `child` draws a span instead of the checkboxes;
+	checkbox in a FormControl of its own for each checkbox given, as Primer's tests draw them.
+	`wrapped` puts each FormControl in a div. `child` draws a span instead of the checkboxes;
 	`text` draws loose text among them.
 -->
 <script lang="ts">
 	import Checkbox from '../Checkbox/Checkbox.svelte';
 	import type { CheckboxProps } from '../Checkbox/types.js';
+	import { FormControl } from '../FormControl/index.js';
 	import type {
 		CheckboxOrRadioGroupCaptionProps,
 		CheckboxOrRadioGroupLabelProps,
@@ -53,10 +54,15 @@
 {/snippet}
 
 {#snippet option(labelText: string, checkbox: CheckboxProps)}
+	{#snippet optionLabel()}
+		<FormControl.Label>{labelText}</FormControl.Label>
+	{/snippet}
 	{#if wrapped}
-		<div><label><Checkbox {...checkbox} />{labelText}</label></div>
+		<div>
+			<FormControl layout="horizontal" label={optionLabel}><Checkbox {...checkbox} /></FormControl>
+		</div>
 	{:else}
-		<label><Checkbox {...checkbox} />{labelText}</label>
+		<FormControl layout="horizontal" label={optionLabel}><Checkbox {...checkbox} /></FormControl>
 	{/if}
 {/snippet}
 

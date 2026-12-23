@@ -1,6 +1,6 @@
 <!--
 	A RadioGroup with the label, caption and validation message given, each with its text, and a
-	radio in a label of its own for each radio given, as Primer's tests draw them with FormControl.
+	radio in a FormControl of its own for each radio given, as Primer's tests draw them.
 	`child` draws a span instead of the radios; `text` draws loose text among them.
 -->
 <script lang="ts">
@@ -9,6 +9,7 @@
 		CheckboxOrRadioGroupLabelProps,
 		CheckboxOrRadioGroupValidationProps
 	} from '../internal/components/CheckboxOrRadioGroup/types.js';
+	import { FormControl } from '../FormControl/index.js';
 	import Radio from '../Radio/Radio.svelte';
 	import type { RadioProps } from '../Radio/types.js';
 	import { RadioGroup } from './index.js';
@@ -49,13 +50,20 @@
 	<RadioGroup.Validation {...given}>{text}</RadioGroup.Validation>
 {/snippet}
 
+{#snippet option(labelText: string, radio: RadioProps)}
+	{#snippet optionLabel()}
+		<FormControl.Label>{labelText}</FormControl.Label>
+	{/snippet}
+	<FormControl layout="horizontal" label={optionLabel}><Radio {...radio} /></FormControl>
+{/snippet}
+
 <RadioGroup
 	{...props}
 	label={labelGiven && label}
 	caption={captionGiven && caption}
 	validation={validationGiven && validation}
 >
-	{#if child}<span>A</span>{/if}{text}{#each radios as { labelText, ...radio } (radio.value)}<label>
-			<Radio {...radio} />{labelText}
-		</label>{/each}
+	{#if child}<span>A</span>{/if}{text}{#each radios as { labelText, ...radio } (radio.value)}
+		{@render option(labelText, radio)}
+	{/each}
 </RadioGroup>

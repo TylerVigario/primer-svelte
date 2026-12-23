@@ -4,6 +4,13 @@ export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';
 export type { CheckboxGroupProps } from './CheckboxGroup/types.js';
+export { FormControl, useFormControlForwardedProps } from './FormControl/index.js';
+export type {
+	FormControlCaptionProps,
+	FormControlLabelProps,
+	FormControlProps,
+	FormControlValidationProps
+} from './FormControl/types.js';
 export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
