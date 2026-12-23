@@ -1,6 +1,6 @@
 // Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER):
-// packages/react/src/internal/utils/getResponsiveAttributes.ts, and the ResponsiveValue type from
-// packages/react/src/hooks/useResponsiveValue.ts, in github.com/primer/react.
+// packages/react/src/internal/utils/getResponsiveAttributes.ts, and the ResponsiveValue type and
+// isResponsiveValue from packages/react/src/hooks/useResponsiveValue.ts, in github.com/primer/react.
 //
 // It departs from Primer only in its return type, which says a boolean comes back as a boolean, as
 // it does in Primer too; Primer's type says it comes back as ''.
@@ -14,6 +14,14 @@ export type ResponsiveValue<TRegular, TNarrow = TRegular, TWide = TRegular> = {
 	/** Applies when the viewport is wide */
 	wide?: TWide;
 };
+
+/** Whether a value is a responsive value: an object with a narrow, regular or wide key. */
+export function isResponsiveValue(value: unknown): value is ResponsiveValue<unknown> {
+	return (
+		typeof value === 'object' &&
+		Object.keys(value as object).some((key) => ['narrow', 'regular', 'wide'].includes(key))
+	);
+}
 
 /**
  * The data attributes that carry a prop's value, or its value for each viewport range, to the CSS:
