@@ -97,6 +97,27 @@ the element it draws:
 As with Svelte's `bind:this`, it is set once the component is on the page, so read it in an effect
 or an event handler.
 
+## Drawing elsewhere on the page
+
+`Portal` draws its children at the end of the page, so nothing around it clips or covers them.
+`registerPortalRoot(element, 'side')` names a container, and a Portal with `containerName="side"`
+goes there instead.
+
+Where Primer React has `PortalContext.Provider`, a component here calls `setPortalContext`, which
+sends every Portal inside that component to the container it names:
+
+```svelte
+<script>
+	import { setPortalContext } from '@tylervigario/primer-svelte';
+
+	let { children } = $props();
+
+	setPortalContext({ portalContainerName: 'side' });
+</script>
+
+{@render children()}
+```
+
 ## Parts given as snippets
 
 Some of Primer React's components pick their parts out of their children:
