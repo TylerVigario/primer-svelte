@@ -85,7 +85,7 @@ ${deprecation}<script module lang="ts">
 </script>
 
 <script lang="ts">
-	let { ref = $bindable(null), ...props }: IconProps = $props();
+	let { ref = $bindable(), ...props }: IconProps = $props();
 </script>
 
 <Octicon bind:ref {...props} name="${key}" {drawings} />
