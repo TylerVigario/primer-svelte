@@ -9,7 +9,7 @@
 // - it carries the group's value, whether the group checks its checkboxes by it, select, with which
 //   a checkbox tells its group that it was checked or unchecked, and an attachment by which the
 //   group finds its checkboxes' inputs, where Primer's CheckboxGroup has no value.
-import { getContext, setContext } from 'svelte';
+import { createContext } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import type { HTMLInputAttributes } from 'svelte/elements';
 
@@ -29,14 +29,12 @@ export type CheckboxGroupContext = {
 	checkbox?: Attachment<HTMLInputElement>;
 };
 
-const key = Symbol('CheckboxGroupContext');
+const [get, set, has] = createContext<CheckboxGroupContext>();
 
 /** The group a checkbox is in, or, as in Primer, an empty one if it is in none. */
 export function getCheckboxGroupContext(): CheckboxGroupContext {
-	return getContext<CheckboxGroupContext | undefined>(key) ?? {};
+	return has() ? get() : {};
 }
 
 /** Tells the checkboxes inside this component which group they are in. */
-export function setCheckboxGroupContext(context: CheckboxGroupContext): CheckboxGroupContext {
-	return setContext(key, context);
-}
+export const setCheckboxGroupContext = set;
