@@ -9,6 +9,8 @@
 	- given a size for some viewport ranges and not others, it is its regular size on a wide screen
 	  without a wide one, and 20 pixels in any other range without one, where Primer's is the size of
 	  its picture.
+	- in an AvatarStack, it tells the stack its size and takes the stack's shape, where Primer's
+	  AvatarStack reads and replaces its props.
 	- its ref is a bindable prop, where React forwards a ref.
 	- its class is Avatar, where Primer's CSS modules give it a hashed name, and Svelte adds its
 	  scoping class.
@@ -19,24 +21,26 @@
 	@component
 	The picture of a user or an organization, in a circle or a square.
 -->
-<script module lang="ts">
-	export const DEFAULT_AVATAR_SIZE = 20;
-</script>
-
 <script lang="ts">
+	import { getAvatarStackContext } from '../AvatarStack/AvatarStackContext.js';
 	import { isResponsiveValue } from '../internal/utils/getResponsiveAttributes.js';
+	import { DEFAULT_AVATAR_SIZE } from './defaultSize.js';
 	import type { AvatarProps } from './types.js';
 
 	let {
 		alt = '',
 		size = DEFAULT_AVATAR_SIZE,
-		square = false,
+		square: squareProp = false,
 		class: className,
 		style,
 		ref = $bindable(),
 		...rest
 	}: AvatarProps = $props();
 
+	const stack = getAvatarStackContext();
+	if (stack) $effect.pre(() => stack.addSize(() => size));
+
+	const square = $derived(stack?.square || squareProp);
 	const fixedSize = $derived(isResponsiveValue(size) ? undefined : size);
 	const cssSizeVars = $derived(
 		Object.entries(isResponsiveValue(size) ? size : { regular: size })
