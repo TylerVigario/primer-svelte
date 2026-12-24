@@ -13,7 +13,8 @@
 	- its value can be bound with `bind:value`, where Primer takes it one way, as React has no
 	  two-way binding. While the app gives it no value, or one it handed the binding itself, the
 	  browser keeps the choice, as in Primer, and hands the binding the option it falls to when the
-	  options change.
+	  options change. It hands the binding an option chosen before the page hydrated, too, which
+	  Primer leaves the select on without telling the app.
 	- with a placeholder and no defaultValue, it hands the select an empty defaultValue, the
 	  placeholder's value, so the select starts on the placeholder. Primer hands it the
 	  placeholder's text, which no option has as its value, so a required Select, whose placeholder
@@ -35,7 +36,8 @@
 -->
 <script lang="ts">
 	import { BROWSER } from 'esm-env';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
 	import {
 		formControlInputProps,
 		getFormControlContext,
@@ -105,12 +107,24 @@
 	}
 
 	// Hands the binding the value of the option the select is on, if it is on one.
-	function take() {
-		const option = select.selectedOptions[0];
+	function take(from = select) {
+		const option = from.selectedOptions[0];
 		if (!option || (value !== undefined && option.value === String(value))) return;
 		if (!followsValue) taken = { value: option.value };
 		value = option.value;
 	}
+
+	// Takes an option chosen between the server's markup and the page's scripts: the select is on
+	// another option than the one the server drew selected for its value. It is an attachment among
+	// the select's spread attributes because those run before Svelte marks the defaultValue's option
+	// selected, which can move the select to it.
+	const earlyChoice = {
+		[createAttachmentKey()]: (drawn: HTMLSelectElement) =>
+			untrack(() => {
+				const options = [...drawn.options];
+				if (options.some((option) => option.defaultSelected && !option.selected)) take(drawn);
+			})
+	};
 
 	$effect(choose);
 
@@ -153,7 +167,7 @@
 >
 	<select
 		{...rest}
-		{...BROWSER ? {} : { value }}
+		{...BROWSER ? earlyChoice : { value }}
 		bind:this={select}
 		onchange={handleChange}
 		id={fromFormControl.id}
