@@ -214,6 +214,47 @@ describe('Radio, its name', () => {
 	});
 });
 
+// As Primer's does in Chromium 160 under React 19.3.1.
+describe('Radio, given no checked', () => {
+	const named = { name: 'kept' };
+	const other = { ...named, value: 'two', 'aria-label': 'Two' };
+	const radio = (name: string) => page.getByRole('radio', { name });
+
+	// What the first radio is given, before and after, and which radio is clicked between.
+	const kept: [string, Partial<RadioProps>, Partial<RadioProps>, string | undefined, string][] = [
+		['on the radio clicked', {}, {}, 'One', 'One'],
+		['on its defaultChecked', { defaultChecked: true }, { defaultChecked: true }, undefined, 'One'],
+		[
+			'on the radio clicked, beside a defaultChecked',
+			{ defaultChecked: true },
+			{ defaultChecked: true },
+			'Two',
+			'Two'
+		],
+		[
+			'as its checked prop had it, once the app takes the prop away',
+			{ checked: true },
+			{},
+			undefined,
+			'One'
+		]
+	];
+
+	for (const [stays, before, after, clicked, checked] of kept) {
+		it(`stays ${stays} when its other props change`, async () => {
+			const one = { ...named, value: 'one', 'aria-label': 'One' };
+			const { rerender } = await render(Radios, { radios: [{ ...one, ...before }, other] });
+			if (clicked) await userEvent.click(radio(clicked));
+			for (const title of ['Changed', 'Changed again']) {
+				await rerender({ radios: [{ ...one, ...after, title }, other] });
+				await expect.element(radio('One')).toHaveAttribute('title', title);
+				await expect.element(radio('One')).toHaveProperty('checked', checked === 'One');
+				await expect.element(radio('Two')).toHaveProperty('checked', checked === 'Two');
+			}
+		});
+	}
+});
+
 describe('Radio, in a group', () => {
 	it("calls the group's change handler, then its own", async () => {
 		const calls: string[] = [];
