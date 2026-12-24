@@ -6,6 +6,7 @@ import CheckboxOrRadioGroupValidation from '../internal/components/CheckboxOrRad
 import * as entry from '../index.js';
 import { asDrawn, asPorted, primerMarkup } from '../../testing/CheckboxGroupMarkup.js';
 import CheckboxGroupImpl from './CheckboxGroup.svelte';
+import CheckboxGroupBound from './CheckboxGroupBound.test.svelte';
 import Grouped from './Grouped.test.svelte';
 import { CheckboxGroup } from './index.js';
 
@@ -72,5 +73,24 @@ describe('CheckboxGroup, drawn on the server', () => {
 		expect(inputs).toHaveLength(2);
 		expect(inputs[0]).not.toMatch(/ checked/);
 		expect(inputs[1]).toMatch(/ checked/);
+	});
+});
+
+describe('CheckboxGroup, bound with bind:value, drawn on the server', () => {
+	const checked = (body: string) =>
+		[...body.matchAll(/<input [^>]*>/g)].map(([tag]) => / checked=""/.test(tag));
+
+	it('draws the checkboxes of its value checked, and the rest unchecked', () => {
+		const { body } = render(CheckboxGroupBound, {
+			props: { start: ['two', 'three'], checkboxes: { one: { checked: true } } }
+		});
+		expect(checked(body)).toEqual([false, true, true]);
+	});
+
+	it('draws its checkboxes by their own checked while it has no value', () => {
+		const { body } = render(CheckboxGroupBound, {
+			props: { checkboxes: { one: { checked: true } } }
+		});
+		expect(checked(body)).toEqual([true, false, false]);
 	});
 });
