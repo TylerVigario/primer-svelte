@@ -1,8 +1,8 @@
 // @primer/react 38.50.0's own tests (packages/react/src/PageHeader/PageHeader.test.tsx), case by
-// case, and tests of the stylesheet, which Primer checks by screenshot. Primer's tests of refs and
-// of a component as ParentLink's `as` aren't ported: the port takes neither. Its tests of the
-// attributes its root copies from its TitleArea and Navigation are ported as tests of what those
-// attributes draw, which the port's stylesheet draws from the parts' own.
+// case, and tests of the stylesheet, which Primer checks by screenshot. Primer's tests of refs are
+// in ../ref.svelte.spec.ts. Its test of a component as ParentLink's `as` isn't ported: the port takes
+// none. Its tests of the attributes its root copies from its TitleArea and Navigation are ported as
+// tests of what those attributes draw, which the port's stylesheet draws from the parts' own.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
 import { createRawSnippet } from 'svelte';

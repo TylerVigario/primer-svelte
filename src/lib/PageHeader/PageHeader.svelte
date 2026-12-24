@@ -4,11 +4,10 @@
 	github.com/primer/react, with the viewport ranges from @primer/primitives'
 	functional/size/viewport.css written out where they are used, as Primer's build writes them.
 
-	It leaves out:
-	- a component as `as`. Svelte draws an element by its name.
-	- a ref to its root.
+	It leaves out a component as `as`. Svelte draws an element by its name.
 
 	It departs from Primer where Svelte needs it to:
+	- Its ref is a bindable prop, where React forwards a ref.
 	- Its root has no data-title-size-variant, data-has-nav or data-nav-hidden attributes, which
 	  Primer reads from its TitleArea's and Navigation's props. A Svelte component can't read its
 	  children's props, so its stylesheet asks with :has() for the attributes TitleArea and
@@ -43,10 +42,11 @@
 		as = 'div',
 		'aria-label': ariaLabel,
 		role,
-		hasBorder
+		hasBorder,
+		ref = $bindable()
 	}: PageHeaderProps = $props();
 
-	let root = $state<HTMLElement>();
+	let root = $state<HTMLElement | null>();
 
 	function isInteractive(element: HTMLElement) {
 		return (
@@ -89,7 +89,13 @@
 
 <svelte:element
 	this={as}
-	bind:this={root}
+	bind:this={
+		() => root,
+		(drawn) => {
+			root = drawn;
+			ref = drawn;
+		}
+	}
 	class={['PageHeader', className]}
 	data-component="PageHeader"
 	data-has-border={hasBorder ? 'true' : undefined}

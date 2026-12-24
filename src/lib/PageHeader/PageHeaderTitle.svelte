@@ -4,9 +4,10 @@
 	Heading it draws, from packages/react/src/Heading/Heading.tsx and Heading.module.css, in
 	github.com/primer/react.
 
-	It leaves out a ref to the heading.
+	It leaves out nothing.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- it draws the heading that Primer has Heading draw, with Heading's class, attributes and rule,
 	  and its check of the element, so that its stylesheet reaches it: Svelte drops a rule for an
 	  element another component draws. Heading's rules for its variants aren't copied, as the Title
@@ -30,10 +31,11 @@
 		class: className,
 		hidden = false,
 		as = 'h2',
+		ref = $bindable(),
 		...rest
 	}: PageHeaderTitleProps = $props();
 
-	let element = $state<HTMLElement>();
+	let element = $state<HTMLElement | null>();
 
 	// Primer's Heading checks, in development, the element it drew when it was first drawn.
 	$effect(() => {
@@ -47,7 +49,13 @@
 
 <svelte:element
 	this={as}
-	bind:this={element}
+	bind:this={
+		() => element,
+		(drawn) => {
+			element = drawn;
+			ref = drawn;
+		}
+	}
 	class={['Title', className, 'Heading']}
 	{...rest}
 	data-component="PH_Title"

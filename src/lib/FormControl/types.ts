@@ -51,6 +51,8 @@ export type FormControlProps = {
 	 * Inline styles applied to the root element.
 	 */
 	style?: string;
+	/** The root element, bound with `bind:ref`. */
+	ref?: HTMLDivElement | null;
 };
 
 // Attributes with a hyphen in their names, such as data-testid, which JSX lets through to Primer's

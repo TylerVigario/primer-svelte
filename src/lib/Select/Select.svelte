@@ -2,10 +2,11 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER):
 	packages/react/src/Select/Select.tsx and Select.module.css, in github.com/primer/react.
 
-	It leaves out a ref to the select, and Primer's `__SLOT__` marker, by which Primer's FormControl
-	finds the select among its children.
+	It leaves out Primer's `__SLOT__` marker, by which Primer's FormControl finds the select among
+	its children.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- its classes are Select, Disabled and ArrowIndicator, where Primer's CSS modules give them
 	  hashed names, and Svelte adds its scoping class, which makes each rule one class more specific.
 	- the class it gives the wrapper is Select-TextInputWrapper, and that class's rules are in
@@ -59,6 +60,7 @@
 		required: requiredProp,
 		validationStatus,
 		value = $bindable(),
+		ref = $bindable(),
 		...rest
 	}: SelectProps = $props();
 
@@ -87,6 +89,7 @@
 		);
 	});
 
+	// The element for this component's own use: an unbound ref is lost once the app spreads new props.
 	let select: HTMLSelectElement;
 
 	// The value the select last handed its binding itself while the app gave it none, which leaves
@@ -168,7 +171,13 @@
 	<select
 		{...rest}
 		{...BROWSER ? earlyChoice : { value }}
-		bind:this={select}
+		bind:this={
+			() => select,
+			(drawn) => {
+				select = drawn;
+				ref = drawn;
+			}
+		}
 		onchange={handleChange}
 		id={fromFormControl.id}
 		aria-describedby={fromFormControl['aria-describedby']}

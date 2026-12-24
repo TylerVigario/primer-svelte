@@ -3,34 +3,38 @@
 	and Label.module.css, in github.com/primer/react, with the focusOutline mixin from
 	packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is used.
 
-	It leaves out:
-	- a component as `as`. Svelte draws an element by its name.
-	- a ref to the element drawn.
+	It leaves out a component as `as`. Svelte draws an element by its name.
 
-	It departs from Primer only in that its class is Label, where Primer's CSS modules give it a
-	hashed name, and Svelte adds its scoping class.
+	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
+	its class is Label, where Primer's CSS modules give it a hashed name, and Svelte adds its scoping
+	class.
 -->
 <!--
 	@component
 	A word or two saying what state something is in, in one of Primer's colours. Drawn as a button,
 	it can be pressed.
 -->
-<script lang="ts">
+<script lang="ts" generics="As extends keyof HTMLElementTagNameMap = 'span'">
 	import type { LabelProps } from './types.js';
 
 	let {
-		as = 'span',
+		as,
 		size = 'small',
 		variant = 'default',
 		class: className,
 		type,
 		children,
+		ref = $bindable(),
 		...rest
-	}: LabelProps = $props();
+	}: LabelProps<As> = $props();
+
+	// Typed as any element's name, so that the element takes the attributes of any.
+	const tag: keyof HTMLElementTagNameMap = $derived(as ?? 'span');
 </script>
 
 <svelte:element
-	this={as}
+	this={tag}
+	bind:this={() => ref, (drawn) => (ref = drawn as typeof ref)}
 	class={[className, 'Label']}
 	data-size={size}
 	data-variant={variant}
