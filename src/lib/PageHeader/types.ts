@@ -2,7 +2,7 @@ import type { Snippet } from 'svelte';
 import type { AriaRole, ClassValue, SvelteHTMLElements } from 'svelte/elements';
 import type { HeadingLevels, HeadingProps } from '../Heading/types.js';
 import type { ResponsiveValue } from '../internal/utils/getResponsiveAttributes.js';
-import type { LinkProps } from '../Link/types.js';
+import type { LinkElement, LinkProps } from '../Link/types.js';
 
 /** The props every part of a PageHeader takes. */
 export type PageHeaderChildrenProps = {
@@ -34,6 +34,8 @@ export type PageHeaderProps = {
 	 */
 	hasBorder?: boolean;
 	children?: Snippet;
+	/** The root element, bound with `bind:ref`. */
+	ref?: HTMLElement | null;
 };
 
 /**
@@ -42,9 +44,12 @@ export type PageHeaderProps = {
  */
 export type PageHeaderParentLinkProps<As extends keyof SvelteHTMLElements = 'a'> = Omit<
 	LinkProps<As>,
-	'hidden' | 'class' | 'children'
+	'hidden' | 'class' | 'children' | 'ref'
 > &
-	PageHeaderChildrenProps;
+	PageHeaderChildrenProps & {
+		/** The element drawn, bound with `bind:ref`. */
+		ref?: LinkElement<As> | null;
+	};
 
 export type PageHeaderTitleAreaProps = {
 	/**
@@ -52,6 +57,8 @@ export type PageHeaderTitleAreaProps = {
 	 * @default 'medium'
 	 */
 	variant?: 'subtitle' | 'medium' | 'large' | ResponsiveValue<'subtitle' | 'medium' | 'large'>;
+	/** The element drawn, bound with `bind:ref`. */
+	ref?: HTMLDivElement | null;
 } & PageHeaderChildrenProps;
 
 /** TitleArea owns responsive sizing, so callers cannot override it with Heading's static variant. */

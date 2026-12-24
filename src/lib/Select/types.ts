@@ -22,6 +22,8 @@ type SelectOwnProps = Omit<
 	 * binding the option's value as a string.
 	 */
 	value?: string | number | readonly string[];
+	/** The select, bound with `bind:ref`. */
+	ref?: HTMLSelectElement | null;
 };
 
 // Primer's props: a select's attributes but `multiple`, with the wrapper's props but `variant` and

@@ -4,6 +4,8 @@ export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';
 export type { CheckboxGroupProps } from './CheckboxGroup/types.js';
+export { default as CounterLabel } from './CounterLabel/CounterLabel.svelte';
+export type { CounterLabelProps } from './CounterLabel/types.js';
 export { FormControl, useFormControlForwardedProps } from './FormControl/index.js';
 export type {
 	FormControlCaptionProps,
@@ -39,5 +41,7 @@ export { Stack } from './Stack/index.js';
 export type { StackItemProps, StackProps } from './Stack/types.js';
 export { default as Text } from './Text/Text.svelte';
 export type { TextProps } from './Text/types.js';
+export { default as Truncate } from './Truncate/Truncate.svelte';
+export type { TruncateProps } from './Truncate/types.js';
 export { default as VisuallyHidden } from './VisuallyHidden/VisuallyHidden.svelte';
 export type { VisuallyHiddenProps } from './VisuallyHidden/types.js';

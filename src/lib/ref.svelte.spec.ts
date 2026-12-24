@@ -1,0 +1,179 @@
+// The ref of every component whose Primer component takes one, and of an icon: @primer/react
+// 38.50.0's own tests of refs (in packages/react/src, Checkbox/Checkbox.test.tsx and
+// PageHeader/PageHeader.test.tsx), whose callback ref is a function binding here, for every
+// component, and tests of what Svelte adds.
+import { createRawSnippet } from 'svelte';
+import { page, userEvent } from 'vitest/browser';
+import { describe, expect, it, vi } from 'vitest';
+import { render } from 'vitest-browser-svelte';
+import {
+	Checkbox,
+	CounterLabel,
+	FormControl,
+	Heading,
+	Label,
+	Link,
+	PageHeader,
+	Radio,
+	Select,
+	Stack,
+	Text,
+	Truncate
+} from './index.js';
+import type { AnyComponent } from '../testing/AnyComponent.js';
+import RefOf from './RefOf.test.svelte';
+import Refs from './Refs.test.svelte';
+
+type Told = Record<string, Element | null | undefined>;
+
+const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
+const label = html('<label>Label</label>');
+
+// A component as RefOf takes it. Its own type goes, as a list of them all is a union too complex for
+// TypeScript.
+const any = (component: unknown) => component as AnyComponent;
+
+// Each component, what it needs to draw without a warning, the element Primer's ref gives, and its
+// data-component.
+const components: [string, AnyComponent, Record<string, unknown>, typeof Element, string][] = [
+	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
+	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
+	['FormControl', any(FormControl), { label }, HTMLDivElement, 'FormControl'],
+	['Heading', any(Heading), {}, HTMLHeadingElement, 'Heading'],
+	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
+	['Link', any(Link), {}, HTMLAnchorElement, 'Link'],
+	['PageHeader', any(PageHeader), {}, HTMLDivElement, 'PageHeader'],
+	['ParentLink', any(PageHeader.ParentLink), {}, HTMLAnchorElement, 'PageHeader.ParentLink'],
+	['Title', any(PageHeader.Title), {}, HTMLHeadingElement, 'PH_Title'],
+	['TitleArea', any(PageHeader.TitleArea), {}, HTMLDivElement, 'TitleArea'],
+	['Radio', any(Radio), { name: 'radio', value: 'one' }, HTMLInputElement, 'Radio'],
+	['Select', any(Select), {}, HTMLSelectElement, 'Select'],
+	['Stack', any(Stack), {}, HTMLDivElement, 'Stack'],
+	['Stack.Item', any(Stack.Item), {}, HTMLDivElement, 'StackItem'],
+	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
+	[
+		'Truncate',
+		any(Truncate),
+		{ title: 'Text', 'data-component': 'Truncate' },
+		HTMLDivElement,
+		'Truncate'
+	]
+];
+
+describe('ref', () => {
+	it('gives each variable bound to one its element, and null once it is gone', async () => {
+		const told = vi.fn<(refs: Told) => void>();
+		const { container, rerender } = await render(Refs, { told });
+		const refs = told.mock.calls[0][0];
+		expect(Object.keys(refs)).toHaveLength(20);
+		for (const [name, element] of Object.entries(refs)) {
+			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
+			expect(drawn, name).not.toBeNull();
+			expect(element, name).toBe(drawn);
+		}
+		await rerender({ show: false });
+		for (const [name, element] of Object.entries(told.mock.lastCall![0])) {
+			expect(element, name).toBeNull();
+		}
+	});
+
+	for (const [name, component, given, type, dataComponent] of components) {
+		it(`calls a function binding with ${name}'s element`, async () => {
+			const set = vi.fn();
+			const { container, unmount } = await render(RefOf, {
+				component,
+				given,
+				set
+			});
+			const drawn = container.querySelector(`[data-component="${dataComponent}"]`);
+			expect(drawn).toBeInstanceOf(type);
+			expect(set.mock.calls).toEqual([[drawn]]);
+			await unmount();
+		});
+	}
+
+	const redrawn: [string, AnyComponent, string, string][] = [
+		['Heading', any(Heading), 'h2', 'h3'],
+		['Label', any(Label), 'span', 'button'],
+		['Link', any(Link), 'a', 'button'],
+		['PageHeader', any(PageHeader), 'div', 'header'],
+		['ParentLink', any(PageHeader.ParentLink), 'a', 'button'],
+		['Title', any(PageHeader.Title), 'h2', 'h1'],
+		['Stack', any(Stack), 'div', 'ul'],
+		['Stack.Item', any(Stack.Item), 'div', 'li'],
+		['Text', any(Text), 'span', 'p']
+	];
+
+	for (const [name, component, before, after] of redrawn) {
+		it(`gives ${name}'s new element when its as changes`, async () => {
+			const set = vi.fn();
+			const { container, rerender } = await render(RefOf, {
+				component,
+				set
+			});
+			expect(set.mock.lastCall![0]).toBe(container.querySelector(`${before}[data-component]`));
+			await rerender({ given: { as: after } });
+			const drawn = container.querySelector(`${after}[data-component]`);
+			expect(drawn).not.toBeNull();
+			expect(set.mock.lastCall![0]).toBe(drawn);
+		});
+	}
+
+	it("gives FormControl's new root when its layout changes", async () => {
+		const set = vi.fn();
+		const { container, rerender } = await render(RefOf, {
+			component: any(FormControl),
+			given: { label },
+			set
+		});
+		const vertical = container.querySelector('.ControlVerticalLayout');
+		expect(vertical).not.toBeNull();
+		expect(set.mock.lastCall![0]).toBe(vertical);
+		await rerender({ given: { label, layout: 'horizontal' } });
+		const horizontal = container.querySelector('.ControlHorizontalLayout');
+		expect(horizontal).not.toBeNull();
+		expect(set.mock.lastCall![0]).toBe(horizontal);
+	});
+});
+
+// An unbound ref is lost once the app spreads new props, and a function binding may give none back,
+// so a component that uses its own element can't go by its ref.
+describe("a component's use of its own element", () => {
+	it("doesn't need the ref: a Checkbox keeps its mixed state through a click", async () => {
+		const component = any(Checkbox);
+		await render(RefOf, { component, given: { indeterminate: true }, set: vi.fn() });
+		const checkbox = page.getByRole('checkbox');
+		await userEvent.click(checkbox);
+		await expect.element(checkbox).toBePartiallyChecked();
+		await expect.element(checkbox).toHaveAttribute('aria-checked', 'mixed');
+	});
+
+	it("doesn't need the ref: a Select goes to the option of a new value", async () => {
+		const component = any(Select);
+		const options = createRawSnippet(() => ({
+			render: () =>
+				'<optgroup><option value="one">1</option><option value="two">2</option></optgroup>'
+		}));
+		const given = { children: options, value: 'one' };
+		const { rerender } = await render(RefOf, { component, given, set: vi.fn() });
+		await expect.element(page.getByRole('combobox')).toHaveValue('one');
+		await rerender({ given: { ...given, value: 'two' } });
+		await expect.element(page.getByRole('combobox')).toHaveValue('two');
+	});
+
+	const checked: [string, AnyComponent, string, 'warn' | 'error'][] = [
+		['Heading', any(Heading), 'p', 'warn'],
+		['Title', any(PageHeader.Title), 'p', 'warn'],
+		['Link', any(Link), 'span', 'error'],
+		['ParentLink', any(PageHeader.ParentLink), 'span', 'error']
+	];
+
+	for (const [name, component, as, level] of checked) {
+		it(`doesn't need the ref: ${name} still checks the element it draws`, async () => {
+			const write = vi.spyOn(console, level).mockImplementation(() => {});
+			await render(RefOf, { component, given: { as }, set: vi.fn() });
+			expect(write).toHaveBeenCalledTimes(1);
+			write.mockRestore();
+		});
+	}
+});

@@ -3,6 +3,7 @@
 // tests, these draw each radio in a FormControl.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
+import { hydrate, unmount } from 'svelte';
 import { cdp, page, server, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -12,6 +13,7 @@ import {
 	primerMarkup,
 	withSortedAttributes
 } from '../../testing/RadioGroupMarkup.js';
+import serverMarkup from '../../testing/RadioGroupBound.server.txt?raw';
 import type { RadioProps } from '../Radio/types.js';
 import Grouped from './Grouped.test.svelte';
 import RadioGroupBound from './RadioGroupBound.test.svelte';
@@ -628,6 +630,39 @@ describe('RadioGroup, bound with bind:value', () => {
 		await expect.element(bound()).toHaveTextContent('"two"');
 		await page.getByRole('button', { name: 'Set three' }).click();
 		await expectChecked('three');
+	});
+
+	// What the server draws for the value "one", hydrated after a radio is chosen, or none.
+	const early: [string, string | undefined, string][] = [
+		['takes a radio chosen before the page hydrates', 'two', 'two'],
+		['stays on its value when none is chosen before the page hydrates', undefined, 'one']
+	];
+
+	for (const [named, chosen, value] of early) {
+		it(named, async () => {
+			const target = document.createElement('div');
+			target.innerHTML = serverMarkup;
+			document.body.append(target);
+			if (chosen) await userEvent.click(radio(chosen));
+			const drawn = target.querySelector('input');
+			const app = hydrate(RadioGroupBound, { target, props: { start: 'one' } });
+			try {
+				await expect.element(bound()).toHaveTextContent(JSON.stringify(value));
+				await expectChecked(value);
+				expect(target.querySelector('input')).toBe(drawn);
+				await page.getByRole('button', { name: 'Set three' }).click();
+				await expectChecked('three');
+			} finally {
+				await unmount(app);
+				target.remove();
+			}
+		});
+	}
+
+	it('goes by its value when it is drawn, not by a defaultChecked', async () => {
+		await render(RadioGroupBound, { start: 'one', radios: { two: { defaultChecked: true } } });
+		await expect.element(bound()).toHaveTextContent('"one"');
+		await expectChecked('one');
 	});
 
 	const resets: [string, string | undefined, string | null][] = [

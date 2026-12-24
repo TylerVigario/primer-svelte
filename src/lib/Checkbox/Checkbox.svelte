@@ -4,10 +4,11 @@
 	github.com/primer/react, with the focusOutline mixin from
 	packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is used.
 
-	It leaves out a ref to the input, and Primer's `__SLOT__` marker, by which Primer's FormControl
-	finds the checkbox among its children.
+	It leaves out Primer's `__SLOT__` marker, by which Primer's FormControl finds the checkbox among
+	its children.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- its classes are Input and Checkbox, where Primer's CSS modules give them hashed names, and
 	  Svelte adds its scoping class, which makes each rule one class more specific.
 	- its checked can be bound with `bind:checked`, where Primer takes it one way, as React has no
@@ -18,6 +19,9 @@
 	  back to its checked prop, false while indeterminate, after each change.
 	- when it starts checked and has a value, it gives that value to the CheckboxGroup it is in,
 	  where Primer's CheckboxGroup reads its children's props for it.
+	- in a CheckboxGroup that checks its checkboxes by a value the app gives it, it is checked when
+	  its value is in the group's, and is unchecked otherwise, and its own checked is neither read
+	  nor changed, where Primer's CheckboxGroup has no value.
 	- in a FormControl, it takes the id, disabled, required and aria-describedby that Primer's
 	  FormControl hands it from the FormControl's context, and warns of what Primer's FormControl
 	  warns of. It also warns when the FormControl's layout isn't horizontal. Its aria-describedby
@@ -49,10 +53,12 @@
 		validationStatus,
 		value,
 		'data-component': dataComponent,
+		ref = $bindable(),
 		...rest
 	}: CheckboxProps = $props();
 
-	let checkboxRef: HTMLInputElement | undefined = $state();
+	// The element for this component's own use: an unbound ref is lost once the app spreads new props.
+	let checkboxRef = $state<HTMLInputElement | null>();
 	const checkboxGroupContext = getCheckboxGroupContext();
 	const formControl = getFormControlContext();
 	const fromFormControl = $derived(
@@ -74,18 +80,31 @@
 	// svelte-ignore state_referenced_locally
 	if ((checked || defaultChecked) && value) checkboxGroupContext.addStartingValue?.(value);
 
+	// A checkbox without a value has the value "on" in the DOM, which Primer's CheckboxGroup lists.
+	const groupedValue = $derived(value ?? 'on');
+	const isChecked = $derived(
+		checkboxGroupContext.checksCheckboxes
+			? checkboxGroupContext.value?.includes(groupedValue)
+			: checked
+	);
+
 	// What the app or a click last made it, which it keeps while it is given no checked, as Primer's
 	// does. Svelte drops what a click set checked to when the app spreads a new object of props.
 	let lastChecked: CheckboxProps['checked'];
 
 	function keptChecked() {
+		if (checkboxGroupContext.checksCheckboxes) return isChecked;
 		if (checked !== undefined) lastChecked = checked;
 		return lastChecked;
 	}
 
+	// Runs on each click, before its change handler, and on its form's reset.
 	function setChecked(next: CheckboxProps['checked']) {
-		lastChecked = next;
-		checked = next;
+		if (!checkboxGroupContext.checksCheckboxes) {
+			lastChecked = next;
+			checked = next;
+		}
+		checkboxGroupContext.select?.(groupedValue, next ?? false);
 	}
 
 	const handleOnChange: CheckboxProps['onchange'] = (event) => {
@@ -102,14 +121,14 @@
 
 	// Primer's layout effect, which runs when indeterminate or checked changes.
 	$effect(() => {
-		void checked;
+		void isChecked;
 		if (checkboxRef) {
 			checkboxRef.indeterminate = indeterminate || false;
 		}
 	});
 
 	$effect(() => {
-		void checked;
+		void isChecked;
 		const checkbox = checkboxRef;
 		if (!checkbox) {
 			return;
@@ -126,7 +145,13 @@
 <input
 	type="checkbox"
 	disabled={fromFormControl.disabled}
-	bind:this={checkboxRef}
+	bind:this={
+		() => checkboxRef,
+		(drawn) => {
+			checkboxRef = drawn;
+			ref = drawn;
+		}
+	}
 	bind:checked={
 		() => {
 			const kept = keptChecked();
@@ -134,6 +159,7 @@
 		},
 		setChecked
 	}
+	{@attach checkboxGroupContext.checkbox}
 	{defaultChecked}
 	required={fromFormControl.required}
 	aria-required={fromFormControl.required ? 'true' : 'false'}

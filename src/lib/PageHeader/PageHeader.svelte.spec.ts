@@ -1,8 +1,8 @@
 // @primer/react 38.50.0's own tests (packages/react/src/PageHeader/PageHeader.test.tsx), case by
-// case, and tests of the stylesheet, which Primer checks by screenshot. Primer's tests of refs and
-// of a component as ParentLink's `as` aren't ported: the port takes neither. Its tests of the
-// attributes its root copies from its TitleArea and Navigation are ported as tests of what those
-// attributes draw, which the port's stylesheet draws from the parts' own.
+// case, and tests of the stylesheet, which Primer checks by screenshot. Primer's tests of refs are
+// in ../ref.svelte.spec.ts. Its test of a component as ParentLink's `as` isn't ported: the port takes
+// none. Its tests of the attributes its root copies from its TitleArea and Navigation are ported as
+// tests of what those attributes draw, which the port's stylesheet draws from the parts' own.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
 import { createRawSnippet } from 'svelte';
@@ -700,6 +700,37 @@ describe('PageHeader, drawn', () => {
 				'Use `aria-label` or `aria-labelledby` prop to provide an accessible label to the `nav` landmark for assistive technology'
 			]
 		]);
+	});
+});
+
+describe('PageHeader, checking the elements its parts draw', () => {
+	it("warns, in Primer's words, of a Title drawn as no heading, and not of one drawn as a heading", async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		await draw(['Root', {}, ['TitleArea', {}, ['Title', { as: 'p' }, 'Title']]]);
+		expect(warn.mock.calls).toEqual([['This Heading component should be an instanceof of h1-h6']]);
+		await draw(['Root', {}, ['TitleArea', {}, ['Title', { as: 'h1' }, 'Title']]]);
+		expect(warn).toHaveBeenCalledTimes(1);
+	});
+
+	it("logs, in Primer's words, a ParentLink drawn as no link or button, and not one drawn as either", async () => {
+		const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const parentLink = (as: string): PageHeaderElement => [
+			'Root',
+			{},
+			['ContextArea', {}, ['ParentLink', { as }, 'Up']],
+			title()
+		];
+		const root = await draw(parentLink('span'));
+		expect(error.mock.calls).toEqual([
+			[
+				'Error: Found `Link` component that renders an inaccessible element',
+				root.querySelector('span[data-component="PageHeader.ParentLink"]'),
+				'Please ensure `Link` always renders as <a> or <button>'
+			]
+		]);
+		await draw(parentLink('a'));
+		await draw(parentLink('button'));
+		expect(error).toHaveBeenCalledTimes(1);
 	});
 });
 
