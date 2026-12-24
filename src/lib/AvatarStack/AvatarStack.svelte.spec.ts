@@ -50,6 +50,10 @@ function offsets(root: HTMLElement, items: HTMLElement[]) {
 	});
 }
 
+// The least a stack takes, to a tenth of a pixel: WebKit has 69.599998px where Chromium has 69.6px.
+const leastWidth = (root: HTMLElement) =>
+	Math.round(parseFloat(getComputedStyle(root).minWidth) * 10) / 10;
+
 const sizeOf = (element: Element) => {
 	const { width, height } = getComputedStyle(element);
 	return `${width} ${height}`;
@@ -282,15 +286,15 @@ describe("AvatarStack, beyond Primer's tests", () => {
 
 	it('follows the avatars in it as they come, change and go', async () => {
 		const { root, items, rerender } = await draw({ avatars: avatars(2, { size: 48 }) });
-		expect(getComputedStyle(root).minWidth).toBe('69.6px');
+		expect(leastWidth(root)).toBe(69.6);
 		await rerender({ avatars: [...avatars(2, { size: 48 }), { src, size: 40 }] });
-		expect(getComputedStyle(root).minWidth).toBe('64px');
+		expect(leastWidth(root)).toBe(64);
 		await rerender({ avatars: [...avatars(2, { size: 48 }), { src, size: 32 }] });
-		expect(getComputedStyle(root).minWidth).toBe('51.2px');
+		expect(leastWidth(root)).toBe(51.2);
 		await rerender({ avatars: avatars(1, { size: 48 }) });
-		expect(getComputedStyle(root).minWidth).toBe('48px');
+		expect(leastWidth(root)).toBe(48);
 		await rerender({ avatars: [] });
-		expect(getComputedStyle(root).minWidth).toBe('20px');
+		expect(leastWidth(root)).toBe(20);
 		await rerender({ avatars: avatars(1), size: 64, shape: 'square' });
 		expect(items().map(sizeOf)).toEqual(['64px 64px']);
 		expect(items()[0]).toHaveAttribute('data-square');
