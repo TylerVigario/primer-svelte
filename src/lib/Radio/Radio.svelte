@@ -74,6 +74,17 @@
 		radioGroupContext?.checksRadios ? radioGroupContext.value === value : checked
 	);
 
+	// What the app last made its checked, which the radio keeps once it is given none, as Primer's
+	// does. Given none from the start, the input gets no checked attribute, as Svelte would uncheck
+	// a radio on its defaultChecked by an undefined one.
+	let lastChecked: RadioProps['checked'];
+
+	const checkedAttribute = $derived.by(() => {
+		if (checked !== undefined) lastChecked = checked;
+		const kept = radioGroupContext?.checksRadios ? isChecked : lastChecked;
+		return kept === undefined ? {} : { checked: kept };
+	});
+
 	const handleOnChange: RadioProps['onchange'] = (event) => {
 		radioGroupContext?.onchange?.(event);
 		onchange?.(event);
@@ -93,7 +104,7 @@
 	{value}
 	{name}
 	disabled={fromFormControl.disabled}
-	checked={isChecked}
+	{...checkedAttribute}
 	aria-checked={isChecked ? 'true' : 'false'}
 	required={fromFormControl.required}
 	onchange={handleOnChange}
