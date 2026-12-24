@@ -149,6 +149,30 @@ describe("Truncate, beyond Primer's tests", () => {
 		expect(getComputedStyle(truncate).maxWidth).toBe('125px');
 	});
 
+	// Primer's stylesheet takes false for true.
+	it.each([
+		['a div', {}],
+		['a Link', { as: Link, href: '#a' }]
+	] as const)('is neither inline nor expandable when each is false, as %s', async (_, props) => {
+		const { truncate, rerender } = await draw({
+			...props,
+			inline: false,
+			expandable: false,
+			text: long
+		});
+		await userEvent.hover(truncate);
+		const style = getComputedStyle(truncate);
+		expect(style.display).toBe('block');
+		expect(style.verticalAlign).toBe('baseline');
+		expect(style.maxWidth).toBe('125px');
+		await rerender({ inline: true, expandable: true });
+		expect(style.display).toBe('inline-block');
+		expect(style.maxWidth).toBe('10000px');
+		await rerender({ inline: false, expandable: false });
+		expect(style.display).toBe('block');
+		expect(style.maxWidth).toBe('125px');
+	});
+
 	it("keeps Link's own look: its colour, and an underline while the pointer is over it", async () => {
 		const { truncate } = await draw({ as: Link, href: '#a', text: long });
 		expect(getComputedStyle(truncate).color).toBe(token('--fgColor-accent'));

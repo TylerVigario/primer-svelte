@@ -6,9 +6,11 @@
 	apply a component's stylesheet to what another component draws, so the stylesheet below names
 	Link's class beside its own.
 
-	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
-	its class is Truncate, where Primer's CSS modules give it a hashed name, and Svelte adds its
-	scoping class, which makes each rule one class more specific.
+	It departs from Primer only in that:
+	- inline and expandable do nothing when false, where Primer's stylesheet takes false for true.
+	- its ref is a bindable prop, where React forwards a ref.
+	- its class is Truncate, where Primer's CSS modules give it a hashed name, and Svelte adds its
+	  scoping class, which makes each rule one class more specific.
 -->
 <!--
 	@component
@@ -74,11 +76,11 @@
 		max-width: var(--truncate-max-width);
 
 		/* Global, as Svelte would otherwise ask Truncate's own scoping class of a Link too. */
-		&:global(:where([data-expandable]):hover) {
+		&:global(:where([data-expandable='true']):hover) {
 			max-width: 10000px;
 		}
 
-		&:global(:where([data-inline])) {
+		&:global(:where([data-inline='true'])) {
 			display: inline-block;
 			vertical-align: top;
 		}
