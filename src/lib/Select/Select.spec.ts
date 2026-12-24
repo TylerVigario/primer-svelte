@@ -6,11 +6,14 @@ import {
 	asPorted,
 	portedMarkup,
 	primerMarkup,
-	selects
+	primerValueMarkup,
+	selects,
+	valueSelects
 } from '../../testing/SelectMarkup.js';
 import SelectImpl from './Select.svelte';
 import SelectOptGroup from './SelectOptGroup.svelte';
 import SelectOption from './SelectOption.svelte';
+import SelectBound from './SelectBound.test.svelte';
 import Selects from './Selects.test.svelte';
 import { Select } from './index.js';
 
@@ -28,6 +31,22 @@ describe('Select, drawn on the server', () => {
 			expect(asDrawn(body)).toBe(asPorted(portedMarkup[shape as keyof typeof portedMarkup]));
 		});
 	}
+
+	for (const [shape, props] of Object.entries(valueSelects)) {
+		it(`draws Primer's markup for a Select given a value: ${shape}`, () => {
+			const { body } = render(Selects, { props });
+			expect(asDrawn(body)).toBe(
+				asPorted(primerValueMarkup[shape as keyof typeof primerValueMarkup])
+			);
+		});
+	}
+
+	it('draws the option its binding holds selected', () => {
+		const { body } = render(SelectBound, { props: { start: 'two' } });
+		expect(asDrawn(body)).toContain(
+			'<option value="one" data-component="Select.Option">Choice one</option> <option value="two" data-component="Select.Option" selected="">Choice two</option> <option value="three" data-component="Select.Option">Choice three</option>'
+		);
+	});
 
 	it("departs from Primer's markup only in drawing the placeholder selected", () => {
 		for (const shape of Object.keys(primerMarkup) as (keyof typeof primerMarkup)[]) {

@@ -10,6 +10,7 @@ import { render } from 'vitest-browser-svelte';
 import type { CheckboxGroupContext } from '../CheckboxGroup/CheckboxGroupContext.js';
 import Checkbox from './Checkbox.svelte';
 import Checkboxes from './Checkboxes.test.svelte';
+import CheckboxBound from './CheckboxBound.test.svelte';
 import CheckboxToggled from './CheckboxToggled.test.svelte';
 import type { CheckboxProps } from './types.js';
 
@@ -285,6 +286,68 @@ describe('Checkbox, in a group', () => {
 		await render(Checkboxes, { group, checkboxes: [tea] });
 		await userEvent.click(page.getByRole('checkbox', { name: 'Tea' }));
 		expect(calls).toEqual(['group tea', 'own tea']);
+	});
+});
+
+describe('Checkbox, bound with bind:checked', () => {
+	const box = () => page.getByRole('checkbox', { name: 'Bound' });
+	const bound = () => page.getByTestId('checked');
+
+	it('hands each click back to the binding', async () => {
+		await render(CheckboxBound, { start: false });
+		await userEvent.click(box());
+		await expect.element(bound()).toHaveTextContent('true');
+		await userEvent.click(box());
+		await expect.element(bound()).toHaveTextContent('false');
+	});
+
+	it('has the binding already changed when its change handler runs', async () => {
+		await render(CheckboxBound, { start: false });
+		await userEvent.click(box());
+		await expect.element(page.getByTestId('seen')).toHaveTextContent('true');
+	});
+
+	it('is checked and unchecked as the app sets the binding', async () => {
+		await render(CheckboxBound, { start: false });
+		await page.getByRole('button', { name: 'Set checked' }).click();
+		await expect.element(box()).toBeChecked();
+		await expect.element(box()).toHaveAttribute('aria-checked', 'true');
+		await page.getByRole('button', { name: 'Set checked' }).click();
+		await expect.element(box()).not.toBeChecked();
+		await expect.element(box()).toHaveAttribute('aria-checked', 'false');
+	});
+
+	it('starts on its defaultChecked when the binding is unset, and sets the binding to it', async () => {
+		await render(CheckboxBound, { defaultChecked: true });
+		await expect.element(box()).toBeChecked();
+		await expect.element(bound()).toHaveTextContent('true');
+	});
+
+	it('goes back to its defaultChecked when its form is reset, and so does the binding', async () => {
+		const { container } = await render(CheckboxBound, { start: false, defaultChecked: false });
+		const form = document.createElement('form');
+		container.before(form);
+		form.append(container);
+		try {
+			await userEvent.click(box());
+			await expect.element(bound()).toHaveTextContent('true');
+			form.reset();
+			await expect.element(box()).not.toBeChecked();
+			await expect.element(bound()).toHaveTextContent('false');
+		} finally {
+			form.after(container);
+			form.remove();
+		}
+	});
+
+	it('hands a click back while its indeterminate prop keeps it mixed', async () => {
+		await render(CheckboxBound, { start: false, indeterminate: true });
+		await userEvent.click(box());
+		await expect.element(bound()).toHaveTextContent('true');
+		const checkbox = box().element() as HTMLInputElement;
+		expect(checkbox.indeterminate).toBe(true);
+		expect(checkbox.checked).toBe(false);
+		expect(checkbox).toHaveAttribute('aria-checked', 'mixed');
 	});
 });
 

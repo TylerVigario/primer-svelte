@@ -96,3 +96,19 @@ export const selects: Record<keyof typeof primerMarkup, SelectsProps> = {
 		]
 	}
 };
+
+// The markup Primer React 38.50.0 draws, from react-dom/server's renderToStaticMarkup, for a Select
+// given a value, with a change handler. In Chromium 160, React 19.3.1 sets a given value as the
+// select's value and draws no option selected, so these are compared with the server's markup only.
+export const primerValueMarkup = {
+	value:
+		'<span class="prc-Select-TextInputWrapper-5NYFF prc-components-TextInputWrapper-Hpdqi prc-components-TextInputBaseWrapper-wY-n0" data-no-trailing-action="true" data-component="TextInput" data-no-leading-visual="true" data-no-trailing-visual="true"><select id="s" aria-invalid="false" class="prc-Select-Select-dJWwD" data-hasplaceholder="false" data-component="Select"><option value="one" data-component="Select.Option">Choice one</option><option value="two" data-component="Select.Option" selected="">Choice two</option></select><svg aria-hidden="true" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="prc-Select-ArrowIndicator-WjH-8 prc-Select-ArrowIndicator-WjH-8"><path d="m4.074 9.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.043 9H4.251a.25.25 0 0 0-.177.427ZM4.074 7.47 7.47 4.073a.25.25 0 0 1 .354 0L11.22 7.47a.25.25 0 0 1-.177.426H4.251a.25.25 0 0 1-.177-.426Z"></path></svg></span>',
+	valueAndPlaceholder:
+		'<span class="prc-Select-TextInputWrapper-5NYFF prc-components-TextInputWrapper-Hpdqi prc-components-TextInputBaseWrapper-wY-n0" data-no-trailing-action="true" data-component="TextInput" data-no-leading-visual="true" data-no-trailing-visual="true"><select id="s" aria-invalid="false" class="prc-Select-Select-dJWwD" data-hasplaceholder="true" data-component="Select"><option value="" data-component="Select.Option">Pick one</option><option value="one" data-component="Select.Option">Choice one</option><option value="two" data-component="Select.Option" selected="">Choice two</option></select><svg aria-hidden="true" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="prc-Select-ArrowIndicator-WjH-8 prc-Select-ArrowIndicator-WjH-8"><path d="m4.074 9.427 3.396 3.396a.25.25 0 0 0 .354 0l3.396-3.396A.25.25 0 0 0 11.043 9H4.251a.25.25 0 0 0-.177.427ZM4.074 7.47 7.47 4.073a.25.25 0 0 1 .354 0L11.22 7.47a.25.25 0 0 1-.177.426H4.251a.25.25 0 0 1-.177-.426Z"></path></svg></span>'
+};
+
+// Each Select given a value as Primer's markup was drawn, given as the test fixture takes it.
+export const valueSelects: Record<keyof typeof primerValueMarkup, SelectsProps> = {
+	value: { id: 's', value: 'two', options: two },
+	valueAndPlaceholder: { id: 's', value: 'two', placeholder: 'Pick one', options: two }
+};

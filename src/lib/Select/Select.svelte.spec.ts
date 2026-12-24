@@ -14,10 +14,12 @@ import {
 } from '../../testing/SelectMarkup.js';
 import SelectOptGroup from './SelectOptGroup.svelte';
 import SelectOption from './SelectOption.svelte';
+import SelectBound from './SelectBound.test.svelte';
 import Selects from './Selects.test.svelte';
 import { Select } from './index.js';
 
 type SelectsProps = Parameters<typeof Selects>[1];
+type SelectBoundProps = Parameters<typeof SelectBound>[1];
 
 const six = ['one', 'two', 'three', 'four', 'five', 'six'].map((value) => ({
 	value,
@@ -463,4 +465,80 @@ describe("Select, beyond Primer's tests", () => {
 			await userEvent.keyboard('{Escape}');
 		});
 	});
+});
+
+describe('Select, bound with bind:value', () => {
+	const select = () => page.getByRole('combobox', { name: 'Bound' });
+	const bound = () => page.getByTestId('value');
+
+	it('hands each choice back to the binding', async () => {
+		await render(SelectBound, { start: 'one' });
+		await userEvent.selectOptions(select(), 'two');
+		await expect.element(bound()).toHaveTextContent('"two"');
+		await userEvent.selectOptions(select(), 'three');
+		await expect.element(bound()).toHaveTextContent('"three"');
+	});
+
+	it('has the binding already changed when its change handler runs', async () => {
+		await render(SelectBound, { start: 'one' });
+		await userEvent.selectOptions(select(), 'two');
+		await expect.element(page.getByTestId('seen')).toHaveTextContent('"two"');
+	});
+
+	it('is on the option the app sets the binding to', async () => {
+		await render(SelectBound, { start: 'one' });
+		await expect.element(select()).toHaveValue('one');
+		await page.getByRole('button', { name: 'Set value' }).click();
+		await expect.element(select()).toHaveValue('three');
+	});
+
+	const unset: [string, SelectBoundProps, string][] = [
+		['its first option', {}, 'one'],
+		['its placeholder', { placeholder: 'Pick a choice' }, ''],
+		['its placeholder, when required', { placeholder: 'Pick a choice', required: true }, ''],
+		['its defaultValue', { defaultValue: 'two' }, 'two'],
+		[
+			'its defaultValue, beside a placeholder',
+			{ defaultValue: 'two', placeholder: 'Pick a choice' },
+			'two'
+		]
+	];
+
+	for (const [named, props, value] of unset) {
+		it(`starts on ${named} when the binding is unset, and sets the binding to it`, async () => {
+			await render(SelectBound, props);
+			await expect.element(select()).toHaveValue(value);
+			await expect.element(bound()).toHaveTextContent(JSON.stringify(value));
+		});
+	}
+
+	it('starts on the binding, beside a defaultValue', async () => {
+		await render(SelectBound, { start: 'three', defaultValue: 'two' });
+		await expect.element(select()).toHaveValue('three');
+		await expect.element(bound()).toHaveTextContent('"three"');
+	});
+
+	const resets: [string, SelectBoundProps, string][] = [
+		['its defaultValue', { defaultValue: 'two' }, 'two'],
+		['its placeholder, when required', { placeholder: 'Pick a choice', required: true }, '']
+	];
+
+	for (const [named, props, value] of resets) {
+		it(`goes back to ${named} when its form is reset, and so does the binding`, async () => {
+			const { container } = await render(SelectBound, props);
+			const form = document.createElement('form');
+			container.before(form);
+			form.append(container);
+			try {
+				await userEvent.selectOptions(select(), 'three');
+				await expect.element(bound()).toHaveTextContent('"three"');
+				form.reset();
+				await expect.element(select()).toHaveValue(value);
+				await expect.element(bound()).toHaveTextContent(JSON.stringify(value));
+			} finally {
+				form.after(container);
+				form.remove();
+			}
+		});
+	}
 });

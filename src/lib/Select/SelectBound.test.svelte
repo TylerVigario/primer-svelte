@@ -1,0 +1,34 @@
+<!--
+	A Select of three options whose value is bound to the fixture's own state, which starts as
+	`start`. The state shows as JSON in the first output, and the second shows it as it was when the
+	Select's change handler ran. A button sets the state to the third option.
+-->
+<script lang="ts">
+	import { Select } from './index.js';
+	import type { SelectProps } from './types.js';
+
+	let {
+		start,
+		...props
+	}: Omit<SelectProps, 'value' | 'onchange' | 'children'> & { start?: string } = $props();
+
+	// svelte-ignore state_referenced_locally
+	let value: SelectProps['value'] = $state(start);
+	let seen = $state('');
+</script>
+
+<Select
+	aria-label="Bound"
+	{...props}
+	bind:value
+	onchange={() => {
+		seen = JSON.stringify(value);
+	}}
+>
+	<Select.Option value="one">Choice one</Select.Option>
+	<Select.Option value="two">Choice two</Select.Option>
+	<Select.Option value="three">Choice three</Select.Option>
+</Select>
+<output data-testid="value">{JSON.stringify(value)}</output>
+<output data-testid="seen">{seen}</output>
+<button type="button" onclick={() => (value = 'three')}>Set value</button>
