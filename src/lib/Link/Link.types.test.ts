@@ -1,10 +1,12 @@
 // @primer/react 38.50.0's type tests (packages/react/src/Link/__tests__/Link.types.test.tsx), case
 // by case, as calls of the port's Link, which svelte-check checks the way it checks a Link drawn in
-// markup. Primer's tests of a component as `as`, and of refs, aren't ported: the port takes neither.
+// markup. Primer's tests of a component as `as` aren't ported: the port takes none.
 import type { MouseEventHandler } from 'svelte/elements';
 import Link from './Link.svelte';
 
 declare const internal: unknown;
+declare const anchor: HTMLAnchorElement;
+declare const button: HTMLButtonElement;
 
 export function shouldAcceptCallWithNoProps() {
 	return Link(internal, {});
@@ -20,11 +22,21 @@ export function shouldAcceptButtonProps() {
 		as: 'button',
 		muted: true,
 		disabled: true,
+		ref: button,
 		onclick: (event) => exactly<ClickOn<HTMLButtonElement>>()(event, true)
 	});
 }
 
+export function shouldRejectIncorrectRef() {
+	// @ts-expect-error a button requires a button ref
+	return Link(internal, { as: 'button', ref: anchor });
+}
+
 // Beyond Primer's tests.
+
+export function shouldUseAnchorRefByDefault() {
+	return Link(internal, { ref: anchor });
+}
 
 export function shouldTypeAnAnchorsEventsWhenNoElementIsNamed() {
 	return Link(internal, {

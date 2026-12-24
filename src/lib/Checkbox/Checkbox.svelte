@@ -4,10 +4,11 @@
 	github.com/primer/react, with the focusOutline mixin from
 	packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is used.
 
-	It leaves out a ref to the input, and Primer's `__SLOT__` marker, by which Primer's FormControl
-	finds the checkbox among its children.
+	It leaves out Primer's `__SLOT__` marker, by which Primer's FormControl finds the checkbox among
+	its children.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- its classes are Input and Checkbox, where Primer's CSS modules give them hashed names, and
 	  Svelte adds its scoping class, which makes each rule one class more specific.
 	- its checked can be bound with `bind:checked`, where Primer takes it one way, as React has no
@@ -52,10 +53,12 @@
 		validationStatus,
 		value,
 		'data-component': dataComponent,
+		ref = $bindable(),
 		...rest
 	}: CheckboxProps = $props();
 
-	let checkboxRef: HTMLInputElement | undefined = $state();
+	// The element for this component's own use: an unbound ref is lost once the app spreads new props.
+	let checkboxRef = $state<HTMLInputElement | null>();
 	const checkboxGroupContext = getCheckboxGroupContext();
 	const formControl = getFormControlContext();
 	const fromFormControl = $derived(
@@ -142,7 +145,13 @@
 <input
 	type="checkbox"
 	disabled={fromFormControl.disabled}
-	bind:this={checkboxRef}
+	bind:this={
+		() => checkboxRef,
+		(drawn) => {
+			checkboxRef = drawn;
+			ref = drawn;
+		}
+	}
 	bind:checked={
 		() => {
 			const kept = keptChecked();

@@ -1,0 +1,91 @@
+<!--
+	Every component whose Primer component takes a ref, drawn with its ref bound to a variable of the
+	type the element has, which starts undefined. `told` is handed the variables as they change.
+-->
+<script lang="ts">
+	import {
+		Checkbox,
+		FormControl,
+		Heading,
+		Label,
+		Link,
+		PageHeader,
+		Radio,
+		Select,
+		Stack,
+		Text
+	} from './index.js';
+
+	let {
+		show = true,
+		told
+	}: { show?: boolean; told: (refs: Record<string, Element | null | undefined>) => void } =
+		$props();
+
+	let checkbox = $state<HTMLInputElement>();
+	let formControl = $state<HTMLDivElement>();
+	let heading = $state<HTMLHeadingElement>();
+	let label = $state<HTMLSpanElement>();
+	let labelButton = $state<HTMLButtonElement>();
+	let link = $state<HTMLAnchorElement>();
+	let linkButton = $state<HTMLButtonElement>();
+	let pageHeader = $state<HTMLElement>();
+	let parentLink = $state<HTMLAnchorElement>();
+	let radio = $state<HTMLInputElement>();
+	let select = $state<HTMLSelectElement>();
+	let stack = $state<HTMLDivElement>();
+	let stackItem = $state<HTMLLIElement>();
+	let text = $state<HTMLSpanElement>();
+	let title = $state<HTMLHeadingElement>();
+	let titleArea = $state<HTMLDivElement>();
+
+	$effect(() =>
+		told({
+			checkbox,
+			formControl,
+			heading,
+			label,
+			labelButton,
+			link,
+			linkButton,
+			pageHeader,
+			parentLink,
+			radio,
+			select,
+			stack,
+			stackItem,
+			text,
+			title,
+			titleArea
+		})
+	);
+</script>
+
+{#if show}
+	<Checkbox bind:ref={checkbox} data-testid="checkbox" />
+	<Radio bind:ref={radio} name="radio" value="one" data-testid="radio" />
+	<Select bind:ref={select} data-testid="select">
+		<Select.Option value="one">One</Select.Option>
+	</Select>
+	<Heading bind:ref={heading} data-testid="heading">Heading</Heading>
+	<Label bind:ref={label} data-testid="label">Label</Label>
+	<Label as="button" bind:ref={labelButton} data-testid="labelButton">Label</Label>
+	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
+	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
+	<Text bind:ref={text} data-testid="text">Text</Text>
+	<Stack bind:ref={stack} data-testid="stack">
+		<Stack.Item as="li" bind:ref={stackItem} data-testid="stackItem">Item</Stack.Item>
+	</Stack>
+	<FormControl bind:ref={formControl} class="formControl">
+		{#snippet label()}<FormControl.Label>Label</FormControl.Label>{/snippet}
+		<Select><Select.Option value="one">One</Select.Option></Select>
+	</FormControl>
+	<PageHeader bind:ref={pageHeader} class="pageHeader">
+		<PageHeader.TitleArea bind:ref={titleArea} class="titleArea">
+			<PageHeader.Title bind:ref={title} data-testid="title">Title</PageHeader.Title>
+		</PageHeader.TitleArea>
+	</PageHeader>
+	<PageHeader.ParentLink href="#up" bind:ref={parentLink} data-testid="parentLink">
+		Up
+	</PageHeader.ParentLink>
+{/if}

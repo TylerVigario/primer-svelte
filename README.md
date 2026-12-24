@@ -78,6 +78,25 @@ An icon sets no `style` attribute: `verticalAlign` is applied by the
 component's stylesheet. So icons keep their alignment under a Content Security
 Policy that refuses inline styles.
 
+## Reaching an element
+
+Where a Primer React component takes a `ref`, the component here has a `ref` to bind, which holds
+the element it draws:
+
+```svelte
+<script>
+	import { Checkbox } from '@tylervigario/primer-svelte';
+
+	let agree = $state();
+</script>
+
+<Checkbox bind:ref={agree} />
+<button onclick={() => agree.focus()}>Go to the checkbox</button>
+```
+
+As with Svelte's `bind:this`, it is set once the component is on the page, so read it in an effect
+or an event handler.
+
 ## Parts given as snippets
 
 Some of Primer React's components pick their parts out of their children:

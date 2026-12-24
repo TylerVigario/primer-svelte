@@ -3,10 +3,11 @@
 	packages/react/src/FormControl/FormControl.tsx and FormControl.module.css, in
 	github.com/primer/react.
 
-	It leaves out a ref to its root, Primer's `__SLOT__` marker, and the case where it holds a
-	SelectPanel, which isn't ported.
+	It leaves out Primer's `__SLOT__` marker, and the case where it holds a SelectPanel, which isn't
+	ported.
 
 	It departs from Primer where Svelte needs it to:
+	- Its ref is a bindable prop, where React forwards a ref.
 	- It takes its label, caption, validation message and leading visual as the snippets `label`,
 	  `caption`, `validation` and `leadingVisual`, and draws its input from `children`, where Primer
 	  picks each out of its children. A Svelte component can't read its children.
@@ -67,7 +68,8 @@
 		id: idProp,
 		required,
 		class: className,
-		style
+		style,
+		ref = $bindable()
 	}: FormControlProps = $props();
 
 	const choiceGroupContext = getCheckboxOrRadioGroupContext();
@@ -139,6 +141,7 @@
 -->
 <!-- prettier-ignore -->
 {#if layout === 'horizontal'}<div
+		bind:this={ref}
 		data-has-leading-visual={leadingVisual ? '' : undefined}
 		class={[className, 'ControlHorizontalLayout']}
 		{style}
@@ -151,6 +154,7 @@
 			>{@render leadingVisual()}</div>{/if}<!--
 		--><div class="LabelContainer">{@render label?.()}{@render caption?.()}</div><!--
 	--></div>{:else}<div
+		bind:this={ref}
 		class={[className, 'ControlVerticalLayout']}
 		{style}
 		data-component="FormControl"

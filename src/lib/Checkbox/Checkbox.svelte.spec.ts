@@ -1,6 +1,6 @@
 // @primer/react 38.50.0's own tests (packages/react/src/Checkbox/Checkbox.test.tsx), case by case,
-// less the two of a ref, and tests of the keyboard and of the stylesheet, which Primer checks by
-// screenshot.
+// less the two of a ref, which are in ../ref.svelte.spec.ts, and tests of the keyboard and of the
+// stylesheet, which Primer checks by screenshot.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
 import '@primer/primitives/dist/css/functional/themes/dark.css';

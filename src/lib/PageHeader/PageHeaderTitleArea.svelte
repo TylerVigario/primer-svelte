@@ -3,10 +3,11 @@
 	packages/react/src/PageHeader/PageHeader.tsx, and its rule in PageHeader.module.css, in
 	github.com/primer/react.
 
-	It leaves out a ref to its element.
+	It leaves out nothing.
 
-	It departs from Primer only in that its class is TitleArea, where Primer's CSS modules give it a
-	hashed name, and Svelte adds its scoping class, which makes its rule one class more specific.
+	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
+	its class is TitleArea, where Primer's CSS modules give it a hashed name, and Svelte adds its
+	scoping class, which makes its rule one class more specific.
 -->
 <!--
 	@component
@@ -22,11 +23,13 @@
 		children,
 		class: className,
 		hidden = false,
-		variant = 'medium'
+		variant = 'medium',
+		ref = $bindable()
 	}: PageHeaderTitleAreaProps = $props();
 </script>
 
 <div
+	bind:this={ref}
 	class={['TitleArea', className]}
 	data-component="TitleArea"
 	{...getResponsiveAttributes('size-variant', variant)}

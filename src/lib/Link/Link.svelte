@@ -2,14 +2,12 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER): packages/react/src/Link/Link.tsx
 	and Link.module.css, in github.com/primer/react.
 
-	It leaves out:
-	- a component as `as`. Svelte draws an element by its name.
-	- a ref to the element drawn.
+	It leaves out a component as `as`. Svelte draws an element by its name.
 
-	It departs from Primer only in that its class is Link, where Primer's CSS modules give it a
-	hashed name. Its rules keep the specificity of Primer's: Svelte puts its scoping class inside
-	Primer's :where() and :is(), and the page's data-a11y-link-underlines, outside Link, is marked
-	global.
+	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
+	its class is Link, where Primer's CSS modules give it a hashed name. Its rules keep the
+	specificity of Primer's: Svelte puts its scoping class inside Primer's :where() and :is(), and
+	the page's data-a11y-link-underlines, outside Link, is marked global.
 -->
 <!--
 	@component
@@ -19,7 +17,7 @@
 	import { DEV } from 'esm-env';
 	import { untrack, type Snippet } from 'svelte';
 	import type { SvelteHTMLElements } from 'svelte/elements';
-	import type { LinkProps } from './types.js';
+	import type { LinkElement, LinkProps } from './types.js';
 
 	let {
 		as,
@@ -29,13 +27,14 @@
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Primer's, with no effect.
 		hoverColor: _hoverColor,
 		children,
+		ref = $bindable(),
 		...rest
 	}: LinkProps<As> = $props();
 
 	// Inside Link, the attributes of the element it draws are any element's, whose are of any type.
 	const content = $derived(children as Snippet | undefined);
 
-	let element = $state<HTMLElement>();
+	let element = $state<HTMLElement | null>();
 
 	// Primer checks, in development, the element it drew when it was first drawn.
 	$effect(() => {
@@ -58,7 +57,14 @@
 
 <svelte:element
 	this={as ?? 'a'}
-	bind:this={element}
+	bind:this={
+		() => element,
+		(drawn) => {
+			element = drawn;
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- svelte-check needs it.
+			ref = drawn as LinkElement<As>;
+		}
+	}
 	class={[className, 'Link']}
 	data-component="Link"
 	data-muted={muted}

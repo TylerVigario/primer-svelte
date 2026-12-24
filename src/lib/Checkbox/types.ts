@@ -30,6 +30,8 @@ type OwnProps = {
 	 * @private
 	 */
 	'data-component'?: string;
+	/** The input, bound with `bind:ref`. */
+	ref?: HTMLInputElement | null;
 };
 
 // Primer's props, where they are typed more narrowly than Svelte types an input's attributes.

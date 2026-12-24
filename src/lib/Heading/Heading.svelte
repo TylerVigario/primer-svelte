@@ -2,11 +2,11 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER):
 	packages/react/src/Heading/Heading.tsx and Heading.module.css, in github.com/primer/react.
 
-	It leaves out a ref to the element drawn.
+	It leaves out nothing.
 
-	It departs from Primer only in that its class is Heading, where Primer's CSS modules give it a
-	hashed name. Its rules keep the specificity of Primer's, none: Svelte puts its scoping class
-	inside Primer's :where().
+	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
+	its class is Heading, where Primer's CSS modules give it a hashed name. Its rules keep the
+	specificity of Primer's, none: Svelte puts its scoping class inside Primer's :where().
 -->
 <!--
 	@component
@@ -17,9 +17,16 @@
 	import { untrack } from 'svelte';
 	import type { HeadingProps } from './types.js';
 
-	let { as = 'h2', class: className, variant, children, ...rest }: HeadingProps = $props();
+	let {
+		as = 'h2',
+		class: className,
+		variant,
+		children,
+		ref = $bindable(),
+		...rest
+	}: HeadingProps = $props();
 
-	let element = $state<HTMLElement>();
+	let element = $state<HTMLElement | null>();
 
 	// Primer checks, in development, the element it drew when it was first drawn.
 	$effect(() => {
@@ -33,7 +40,13 @@
 
 <svelte:element
 	this={as}
-	bind:this={element}
+	bind:this={
+		() => element,
+		(drawn) => {
+			element = drawn;
+			ref = drawn;
+		}
+	}
 	class={[className, 'Heading']}
 	data-variant={variant}
 	data-component="Heading"

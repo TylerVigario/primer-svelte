@@ -4,11 +4,10 @@
 	Link it draws, from packages/react/src/Link/Link.tsx and Link.module.css, in
 	github.com/primer/react.
 
-	It leaves out:
-	- a component as `as`. Svelte draws an element by its name.
-	- a ref to the link.
+	It leaves out a component as `as`. Svelte draws an element by its name.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- it draws the element that Primer has Link draw, with Link's class, attributes and rules, and
 	  its check of the element, so that its stylesheet reaches it: Svelte drops a rule for an
 	  element another component draws.
@@ -26,6 +25,7 @@
 	import { DEV } from 'esm-env';
 	import { untrack } from 'svelte';
 	import type { SvelteHTMLElements } from 'svelte/elements';
+	import type { LinkElement } from '../Link/types.js';
 	import ArrowLeftIcon from '../octicons/__generated__/ArrowLeftIcon.svelte';
 	import { getHiddenDataAttributes, hiddenOnRegularAndWide } from './hiddenDataAttributes.js';
 	import type { PageHeaderParentLinkProps } from './types.js';
@@ -41,10 +41,11 @@
 		inline,
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars -- Primer's Link's, with no effect.
 		hoverColor: _hoverColor,
+		ref = $bindable(),
 		...rest
 	}: PageHeaderParentLinkProps<As> = $props();
 
-	let element = $state<HTMLElement>();
+	let element = $state<HTMLElement | null>();
 
 	// Primer's Link checks, in development, the element it drew when it was first drawn.
 	$effect(() => {
@@ -69,7 +70,14 @@
 <!-- prettier-ignore -->
 <svelte:element
 	this={as ?? 'a'}
-	bind:this={element}
+	bind:this={
+		() => element,
+		(drawn) => {
+			element = drawn;
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- svelte-check needs it.
+			ref = drawn as LinkElement<As>;
+		}
+	}
 	class={['ParentLink', className, 'Link']}
 	aria-label={ariaLabel}
 	data-component="PageHeader.ParentLink"
