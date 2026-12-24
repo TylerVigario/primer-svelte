@@ -2,33 +2,37 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER): packages/react/src/Text/Text.tsx
 	and Text.module.css, in github.com/primer/react.
 
-	It leaves out:
-	- a component as `as`. Svelte draws an element by its name.
-	- a ref to the element drawn.
+	It leaves out a component as `as`. Svelte draws an element by its name.
 
-	It departs from Primer only in that its class is Text, where Primer's CSS modules give it a
-	hashed name, and Svelte adds its scoping class, which makes each rule one class more specific.
+	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
+	its class is Text, where Primer's CSS modules give it a hashed name, and Svelte adds its scoping
+	class, which makes each rule one class more specific.
 -->
 <!--
 	@component
 	Text in one of Primer's body sizes and weights.
 -->
-<script lang="ts">
+<script lang="ts" generics="As extends keyof HTMLElementTagNameMap = 'span'">
 	import type { TextProps } from './types.js';
 
 	let {
-		as = 'span',
+		as,
 		class: className,
 		size,
 		weight,
 		whiteSpace,
 		children,
+		ref = $bindable(),
 		...rest
-	}: TextProps = $props();
+	}: TextProps<As> = $props();
+
+	// Typed as any element's name, so that the element takes the attributes of any.
+	const tag: keyof HTMLElementTagNameMap = $derived(as ?? 'span');
 </script>
 
 <svelte:element
-	this={as}
+	this={tag}
+	bind:this={() => ref, (drawn) => (ref = drawn as typeof ref)}
 	class={[className, 'Text']}
 	data-component="Text"
 	data-size={size}

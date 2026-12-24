@@ -20,13 +20,13 @@ type Justify = JustifyScale | ResponsiveValue<JustifyScale>;
 type PaddingScale = 'none' | 'tight' | 'condensed' | 'cozy' | 'normal' | 'spacious';
 type Padding = PaddingScale | ResponsiveValue<PaddingScale>;
 
-type StackOwnProps = {
+type StackOwnProps<As extends keyof HTMLElementTagNameMap> = {
 	/**
 	 * The element drawn: a div unless another is named.
 	 *
 	 * @default 'div'
 	 */
-	as?: keyof HTMLElementTagNameMap;
+	as?: As;
 	/** Specify the gap between children elements in the stack */
 	gap?: Gap;
 	/**
@@ -70,17 +70,20 @@ type StackOwnProps = {
 	 */
 	paddingInline?: Padding;
 	children?: Snippet;
+	/** The element drawn, bound with `bind:ref`. */
+	ref?: HTMLElementTagNameMap[As] | null;
 };
 
-export type StackProps = StackOwnProps & Omit<HTMLAttributes<HTMLElement>, keyof StackOwnProps>;
+export type StackProps<As extends keyof HTMLElementTagNameMap = keyof HTMLElementTagNameMap> =
+	StackOwnProps<As> & Omit<HTMLAttributes<HTMLElement>, keyof StackOwnProps<As>>;
 
-type StackItemOwnProps = {
+type StackItemOwnProps<As extends keyof HTMLElementTagNameMap> = {
 	/**
 	 * The element drawn: a div unless another is named.
 	 *
 	 * @default 'div'
 	 */
-	as?: keyof HTMLElementTagNameMap;
+	as?: As;
 	/**
 	 * Allow item to keep size or expand to fill the available space
 	 *
@@ -94,7 +97,9 @@ type StackItemOwnProps = {
 	 */
 	shrink?: boolean | ResponsiveValue<boolean>;
 	children?: Snippet;
+	/** The element drawn, bound with `bind:ref`. */
+	ref?: HTMLElementTagNameMap[As] | null;
 };
 
-export type StackItemProps = StackItemOwnProps &
-	Omit<HTMLAttributes<HTMLElement>, keyof StackItemOwnProps>;
+export type StackItemProps<As extends keyof HTMLElementTagNameMap = keyof HTMLElementTagNameMap> =
+	StackItemOwnProps<As> & Omit<HTMLAttributes<HTMLElement>, keyof StackItemOwnProps<As>>;

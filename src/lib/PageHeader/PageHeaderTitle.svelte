@@ -4,9 +4,10 @@
 	Heading it draws, from packages/react/src/Heading/Heading.tsx and Heading.module.css, in
 	github.com/primer/react.
 
-	It leaves out a ref to the heading.
+	It leaves out nothing.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- it draws the heading that Primer has Heading draw, with Heading's class, attributes and rule,
 	  and its check of the element, so that its stylesheet reaches it: Svelte drops a rule for an
 	  element another component draws. Heading's rules for its variants aren't copied, as the Title
@@ -21,7 +22,7 @@
 -->
 <script lang="ts">
 	import { DEV } from 'esm-env';
-	import { untrack } from 'svelte';
+	import { onMount } from 'svelte';
 	import { getHiddenDataAttributes } from './hiddenDataAttributes.js';
 	import type { PageHeaderTitleProps } from './types.js';
 
@@ -30,24 +31,29 @@
 		class: className,
 		hidden = false,
 		as = 'h2',
+		ref = $bindable(),
 		...rest
 	}: PageHeaderTitleProps = $props();
 
-	let element = $state<HTMLElement>();
+	let element: HTMLElement | null | undefined;
 
 	// Primer's Heading checks, in development, the element it drew when it was first drawn.
-	$effect(() => {
-		untrack(() => {
-			if (DEV && element && !(element instanceof HTMLHeadingElement)) {
-				console.warn('This Heading component should be an instanceof of h1-h6');
-			}
-		});
+	onMount(() => {
+		if (DEV && element && !(element instanceof HTMLHeadingElement)) {
+			console.warn('This Heading component should be an instanceof of h1-h6');
+		}
 	});
 </script>
 
 <svelte:element
 	this={as}
-	bind:this={element}
+	bind:this={
+		() => element,
+		(drawn) => {
+			element = drawn;
+			ref = drawn;
+		}
+	}
 	class={['Title', className, 'Heading']}
 	{...rest}
 	data-component="PH_Title"

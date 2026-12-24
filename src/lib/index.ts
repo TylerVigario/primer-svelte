@@ -4,6 +4,8 @@ export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';
 export type { CheckboxGroupProps } from './CheckboxGroup/types.js';
+export { default as CounterLabel } from './CounterLabel/CounterLabel.svelte';
+export type { CounterLabelProps } from './CounterLabel/types.js';
 export { FormControl, useFormControlForwardedProps } from './FormControl/index.js';
 export type {
 	FormControlCaptionProps,

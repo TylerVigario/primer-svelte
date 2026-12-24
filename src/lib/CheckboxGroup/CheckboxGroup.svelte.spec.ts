@@ -11,6 +11,8 @@ import {
 	primerMarkup,
 	withSortedAttributes
 } from '../../testing/CheckboxGroupMarkup.js';
+import type { CheckboxProps } from '../Checkbox/types.js';
+import CheckboxGroupBound from './CheckboxGroupBound.test.svelte';
 import Grouped from './Grouped.test.svelte';
 import { CheckboxGroup } from './index.js';
 
@@ -328,4 +330,171 @@ describe("CheckboxGroup, beyond Primer's tests", () => {
 		await userEvent.click(page.getByLabelText('Choice three'));
 		expect(selections(onchange)).toEqual([['two', 'three']]);
 	});
+});
+
+describe('CheckboxGroup, bound with bind:value', () => {
+	const box = (choice: string) => page.getByRole('checkbox', { name: `Choice ${choice}` });
+	const press = (name: string) => page.getByRole('button', { name }).click();
+
+	const expectText = (id: string, list: string[]) =>
+		expect.element(page.getByTestId(id)).toHaveTextContent(JSON.stringify(list));
+	const expectBound = (list: string[]) => expectText('value', list);
+
+	async function expectChecked(...choices: string[]) {
+		for (const choice of ['one', 'two', 'three']) {
+			const checked = choices.includes(choice);
+			await expect.element(box(choice)).toHaveProperty('checked', checked);
+			await expect.element(box(choice)).toHaveAttribute('aria-checked', String(checked));
+		}
+	}
+
+	for (const start of [undefined, []]) {
+		it(`hands each click to the binding, starting ${start ? 'empty' : 'unset'}`, async () => {
+			await render(CheckboxGroupBound, { start });
+			await userEvent.click(box('two'));
+			await expectBound(['two']);
+			await userEvent.click(box('one'));
+			await expectBound(['two', 'one']);
+			await userEvent.click(box('two'));
+			await expectBound(['one']);
+			await expectChecked('one');
+		});
+	}
+
+	it('has the binding already changed when its onchange runs, which is given the same', async () => {
+		await render(CheckboxGroupBound, { start: ['one'] });
+		await userEvent.click(box('two'));
+		await expectText('seen', ['one', 'two']);
+		await expectText('given', ['one', 'two']);
+	});
+
+	it('checks the checkboxes of the value the app gives it, and unchecks the rest', async () => {
+		await render(CheckboxGroupBound, {
+			start: ['one', 'three'],
+			checkboxes: { two: { checked: true } }
+		});
+		await expectChecked('one', 'three');
+		await press('Set three');
+		await expectChecked('three');
+		await press('Set none');
+		await expectChecked();
+	});
+
+	it('checks a checkbox whose value the app adds to its list', async () => {
+		await render(CheckboxGroupBound, { start: ['one'] });
+		await press('Add three');
+		await expectChecked('one', 'three');
+	});
+
+	it('gives onchange what the app has set since, not only what was clicked', async () => {
+		await render(CheckboxGroupBound, { start: ['one'] });
+		await press('Set three');
+		await userEvent.click(box('two'));
+		await expectText('given', ['three', 'two']);
+	});
+
+	it('leaves the list the app gives it as it was, handing the binding another', async () => {
+		const value = ['one'];
+		const onchange = vi.fn<(selected: string[]) => void>();
+		await draw({ value, onchange, label: { text: 'Choices' }, checkboxes: choices });
+		await userEvent.click(page.getByLabelText('Choice two'));
+		expect(selections(onchange)).toEqual([['one', 'two']]);
+		expect(value).toEqual(['one']);
+	});
+
+	it('keeps a value that no checkbox has', async () => {
+		await render(CheckboxGroupBound, { start: ['four', 'one'] });
+		await userEvent.click(box('one'));
+		await expectBound(['four']);
+	});
+
+	it('leaves each checkbox to its own checked once the app takes its value away', async () => {
+		await render(CheckboxGroupBound, { start: ['one'], checkboxes: { two: { checked: true } } });
+		await userEvent.click(box('three'));
+		await expectChecked('one', 'three');
+		await press('Unset');
+		await expectChecked('two');
+		await userEvent.click(box('one'));
+		await expectBound(['one', 'two']);
+		await expectText('given', ['one', 'two']);
+	});
+
+	const starts: [string, Partial<CheckboxProps> | undefined, string[]][] = [
+		['a checkbox checked by its checked prop', { checked: true }, ['two']],
+		['a checkbox checked by its defaultChecked', { defaultChecked: true }, ['two']],
+		['an empty list when no checkbox is checked', undefined, []]
+	];
+
+	for (const [named, two, value] of starts) {
+		it(`takes ${named} into an unset binding`, async () => {
+			await render(CheckboxGroupBound, { checkboxes: two ? { two } : {} });
+			await expectBound(value);
+		});
+	}
+
+	it('leaves its checkboxes as Primer does while it holds only a value it took itself', async () => {
+		const { rerender } = await render(CheckboxGroupBound, {
+			checkboxes: { one: { checked: true } }
+		});
+		await userEvent.click(box('two'));
+		await expectBound(['one', 'two']);
+		await rerender({ checkboxes: { one: { checked: false } } });
+		await expectChecked('two');
+	});
+
+	it('checks its checkboxes once the app gives it a value, after taking one itself', async () => {
+		await render(CheckboxGroupBound, {});
+		await userEvent.click(box('two'));
+		await expectBound(['two']);
+		await press('Set three');
+		await expectChecked('three');
+	});
+
+	it('lists a mixed checkbox once, however often it is clicked while its prop keeps it mixed', async () => {
+		const { rerender } = await render(CheckboxGroupBound, {
+			start: [],
+			checkboxes: { two: { indeterminate: true } }
+		});
+		await userEvent.click(box('two'));
+		await userEvent.click(box('two'));
+		await expectBound(['two']);
+		await expect.element(box('two')).toHaveProperty('checked', false);
+		await expect.element(box('two')).toHaveAttribute('aria-checked', 'mixed');
+		await rerender({ start: [], checkboxes: { two: { indeterminate: false } } });
+		await expectChecked('two');
+	});
+
+	it('checks a checkbox without a value by the value the browser gives it, "on"', async () => {
+		await render(CheckboxGroupBound, { start: [], checkboxes: { two: { value: undefined } } });
+		await userEvent.click(box('two'));
+		await expectBound(['on']);
+		await expectChecked('two');
+	});
+
+	const resets: [string, string[] | undefined, string[]][] = [
+		['while it checks its checkboxes', ['three'], ['three', 'two']],
+		['while it leaves them as they are', undefined, ['one', 'two']]
+	];
+
+	for (const [named, start, clicked] of resets) {
+		it(`hands the binding the checkboxes a form's reset leaves checked, ${named}`, async () => {
+			const { container } = await render(CheckboxGroupBound, {
+				start,
+				checkboxes: { one: { defaultChecked: true } }
+			});
+			const form = document.createElement('form');
+			container.before(form);
+			form.append(container);
+			try {
+				await userEvent.click(box('two'));
+				await expectBound(clicked);
+				form.reset();
+				await expectBound(['one']);
+				await expectChecked('one');
+			} finally {
+				form.after(container);
+				form.remove();
+			}
+		});
+	}
 });
