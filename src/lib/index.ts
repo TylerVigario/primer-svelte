@@ -1,5 +1,7 @@
 export { default as Avatar } from './Avatar/Avatar.svelte';
 export type { AvatarProps } from './Avatar/types.js';
+export { default as AvatarStack } from './AvatarStack/AvatarStack.svelte';
+export type { AvatarStackProps } from './AvatarStack/types.js';
 export { default as BaseStyles } from './BaseStyles/BaseStyles.svelte';
 export type { BaseStylesProps } from './BaseStyles/types.js';
 export { default as Checkbox } from './Checkbox/Checkbox.svelte';
