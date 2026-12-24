@@ -1,7 +1,8 @@
 <!--
 	A Select of three options whose value is bound to the fixture's own state, which starts as
-	`start`. The state shows as JSON in the first output, and the second shows it as it was when the
-	Select's change handler ran. A button sets the state to the third option.
+	`start`. The state shows as JSON in the first span, and the second shows it as it was when the
+	Select's change handler ran. A button sets the state to the third option. They are spans, as in
+	CheckboxBound.
 -->
 <script lang="ts">
 	import { Select } from './index.js';
@@ -29,6 +30,6 @@
 	<Select.Option value="two">Choice two</Select.Option>
 	<Select.Option value="three">Choice three</Select.Option>
 </Select>
-<output data-testid="value">{JSON.stringify(value)}</output>
-<output data-testid="seen">{seen}</output>
+<span data-testid="value">{JSON.stringify(value)}</span>
+<span data-testid="seen">{seen}</span>
 <button type="button" onclick={() => (value = 'three')}>Set value</button>

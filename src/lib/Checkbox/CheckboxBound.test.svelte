@@ -1,7 +1,9 @@
 <!--
 	A Checkbox whose checked is bound to the fixture's own state, which starts as `start`. The state
-	shows in the first output, and the second shows what it was when the Checkbox's change handler
-	ran. A button sets the state.
+	shows in the first span, and the second shows what it was when the Checkbox's change handler
+	ran. A button sets the state. They are spans, not outputs, as a form's reset puts an output back
+	to its default value, and WebKit does so by putting a new text node in it, so the output would
+	no longer show the state.
 -->
 <script lang="ts">
 	import Checkbox from './Checkbox.svelte';
@@ -23,6 +25,6 @@
 		seen = String(checked);
 	}}
 />
-<output data-testid="checked">{String(checked)}</output>
-<output data-testid="seen">{seen}</output>
+<span data-testid="checked">{String(checked)}</span>
+<span data-testid="seen">{seen}</span>
 <button type="button" onclick={() => (checked = !checked)}>Set checked</button>
