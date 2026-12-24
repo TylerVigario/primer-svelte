@@ -12,6 +12,8 @@
 	  Svelte adds its scoping class, which makes each rule one class more specific.
 	- it updates aria-checked when checked or indeterminate changes, where Primer updates it each
 	  time it renders.
+	- when clicked while indeterminate, it unchecks the input again, where React puts Primer's input
+	  back to its checked prop, false while indeterminate, after each change.
 	- when it starts checked and has a value, it gives that value to the CheckboxGroup it is in,
 	  where Primer's CheckboxGroup reads its children's props for it.
 	- in a FormControl, it takes the id, disabled, required and aria-describedby that Primer's
@@ -77,6 +79,8 @@
 		if (indeterminate && checkboxRef) {
 			checkboxRef.indeterminate = true;
 			checkboxRef.setAttribute('aria-checked', 'mixed');
+			// As React puts Primer's input back to its checked prop, false while indeterminate.
+			checkboxRef.checked = false;
 		}
 	};
 
