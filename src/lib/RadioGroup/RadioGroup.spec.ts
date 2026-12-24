@@ -5,6 +5,7 @@ import CheckboxOrRadioGroupLabel from '../internal/components/CheckboxOrRadioGro
 import CheckboxOrRadioGroupValidation from '../internal/components/CheckboxOrRadioGroup/CheckboxOrRadioGroupValidation.svelte';
 import * as entry from '../index.js';
 import Grouped from './Grouped.test.svelte';
+import RadioGroupBound from './RadioGroupBound.test.svelte';
 import { RadioGroup } from './index.js';
 import { asDrawn, asPorted, primerMarkup } from '../../testing/RadioGroupMarkup.js';
 import RadioGroupImpl from './RadioGroup.svelte';
@@ -88,5 +89,29 @@ describe('RadioGroup, drawn on the server', () => {
 	it('draws a group with no label without a warning, which it gives in the browser', () => {
 		const { body } = render(Grouped, { props: { name: 'g', child: true } });
 		expect(asDrawn(body)).toMatch(/^<div><div data-component="RadioGroup"/);
+	});
+});
+
+describe('RadioGroup, bound with bind:value, drawn on the server', () => {
+	const inputs = (body: string) => [...body.matchAll(/<input [^>]*>/g)].map(([tag]) => tag);
+
+	it('draws the radio of its value checked, and the rest unchecked', () => {
+		const { body } = render(RadioGroupBound, {
+			props: { start: 'two', radios: { one: { checked: true } } }
+		});
+		const [one, two, three] = inputs(body);
+		expect(two).toMatch(/ checked="" /);
+		expect(two).toMatch(/ aria-checked="true" /);
+		for (const other of [one, three]) {
+			expect(other).not.toMatch(/ checked="" /);
+			expect(other).toMatch(/ aria-checked="false" /);
+		}
+	});
+
+	it('draws its radios by their own checked while it has no value', () => {
+		const { body } = render(RadioGroupBound, { props: { radios: { one: { checked: true } } } });
+		const [one, two, three] = inputs(body);
+		expect(one).toMatch(/ checked="" /);
+		for (const other of [two, three]) expect(other).not.toMatch(/ checked="" /);
 	});
 });

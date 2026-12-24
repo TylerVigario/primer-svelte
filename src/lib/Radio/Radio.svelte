@@ -12,6 +12,8 @@
 	- its classes are Input and Radio, where Primer's CSS modules give them hashed names, and Svelte
 	  adds its scoping class, which makes each rule one class more specific.
 	- it warns of a missing name in the browser, where Primer also warns on the server.
+	- in a RadioGroup that checks its radios by a value the app gives it, it is checked when its
+	  value is the group's, and is unchecked otherwise, where Primer's RadioGroup has no value.
 	- in a FormControl, it takes the id, disabled and aria-describedby that Primer's FormControl
 	  hands it from the FormControl's context, and is never required there, as in Primer. It warns
 	  of what Primer's FormControl warns of, and also when the FormControl's layout isn't
@@ -68,6 +70,10 @@
 		warning(required, 'An individual radio cannot be a required field.');
 	});
 
+	const isChecked = $derived(
+		radioGroupContext?.checksRadios ? radioGroupContext.value === value : checked
+	);
+
 	const handleOnChange: RadioProps['onchange'] = (event) => {
 		radioGroupContext?.onchange?.(event);
 		onchange?.(event);
@@ -87,8 +93,8 @@
 	{value}
 	{name}
 	disabled={fromFormControl.disabled}
-	{checked}
-	aria-checked={checked ? 'true' : 'false'}
+	checked={isChecked}
+	aria-checked={isChecked ? 'true' : 'false'}
 	required={fromFormControl.required}
 	onchange={handleOnChange}
 	class={[className, 'Input', 'Radio']}
@@ -96,6 +102,7 @@
 	id={fromFormControl.id}
 	aria-describedby={fromFormControl['aria-describedby']}
 	data-component="Radio"
+	{@attach radioGroupContext?.radio}
 />
 
 <style>
