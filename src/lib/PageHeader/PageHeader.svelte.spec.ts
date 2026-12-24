@@ -703,6 +703,37 @@ describe('PageHeader, drawn', () => {
 	});
 });
 
+describe('PageHeader, checking the elements its parts draw', () => {
+	it("warns, in Primer's words, of a Title drawn as no heading, and not of one drawn as a heading", async () => {
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+		await draw(['Root', {}, ['TitleArea', {}, ['Title', { as: 'p' }, 'Title']]]);
+		expect(warn.mock.calls).toEqual([['This Heading component should be an instanceof of h1-h6']]);
+		await draw(['Root', {}, ['TitleArea', {}, ['Title', { as: 'h1' }, 'Title']]]);
+		expect(warn).toHaveBeenCalledTimes(1);
+	});
+
+	it("logs, in Primer's words, a ParentLink drawn as no link or button, and not one drawn as either", async () => {
+		const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+		const parentLink = (as: string): PageHeaderElement => [
+			'Root',
+			{},
+			['ContextArea', {}, ['ParentLink', { as }, 'Up']],
+			title()
+		];
+		const root = await draw(parentLink('span'));
+		expect(error.mock.calls).toEqual([
+			[
+				'Error: Found `Link` component that renders an inaccessible element',
+				root.querySelector('span[data-component="PageHeader.ParentLink"]'),
+				'Please ensure `Link` always renders as <a> or <button>'
+			]
+		]);
+		await draw(parentLink('a'));
+		await draw(parentLink('button'));
+		expect(error).toHaveBeenCalledTimes(1);
+	});
+});
+
 describe('PageHeader, checking its title area for interactive items', () => {
 	it.each([
 		['a link', '<a href="/">Edit</a>'],

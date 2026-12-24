@@ -32,7 +32,7 @@
 -->
 <script lang="ts">
 	import { DEV } from 'esm-env';
-	import { untrack } from 'svelte';
+	import { onMount } from 'svelte';
 	import { warning } from '../internal/utils/warning.js';
 	import type { PageHeaderProps } from './types.js';
 
@@ -46,7 +46,7 @@
 		ref = $bindable()
 	}: PageHeaderProps = $props();
 
-	let root = $state<HTMLElement | null>();
+	let root: HTMLElement | null | undefined;
 
 	function isInteractive(element: HTMLElement) {
 		return (
@@ -60,30 +60,28 @@
 	// PageHeader.TitleArea is the first element in the DOM even when it is not visually the first.
 	// Context area and leading action, when given, should come after the title (a heading), so that
 	// screen reader users moving by heading don't miss them.
-	$effect(() => {
-		untrack(() => {
-			if (!DEV || !root || root.children.length <= 0) return;
-			const parts = [...root.children].map((child) => child.getAttribute('data-component'));
-			const titleArea = [...root.children].find(
-				(child) => child instanceof HTMLElement && child.dataset.component === 'TitleArea'
-			);
-			// It is very unlikely to have a PageHeader without a TitleArea, but we still want to make sure we don't break the page if that happens.
-			if (!titleArea) return;
-			const hasContextArea = parts.includes('PageHeader.ContextArea');
-			const hasLeadingAction = parts.includes('PH_LeadingAction');
-			// Check if TitleArea has any interactive children or grandchildren.
-			const hasInteractiveContent = [...titleArea.childNodes].some(
-				(child) =>
-					(child instanceof HTMLElement && isInteractive(child)) ||
-					[...child.childNodes].some(
-						(grandchild) => grandchild instanceof HTMLElement && isInteractive(grandchild)
-					)
-			);
-			warning(
-				hasInteractiveContent && (hasContextArea || hasLeadingAction),
-				'When PageHeader.ContextArea or PageHeader.LeadingAction is present, we recommended not to include any interactive items in the PageHeader.TitleArea to make sure the focus order is logical.'
-			);
-		});
+	onMount(() => {
+		if (!DEV || !root || root.children.length <= 0) return;
+		const parts = [...root.children].map((child) => child.getAttribute('data-component'));
+		const titleArea = [...root.children].find(
+			(child) => child instanceof HTMLElement && child.dataset.component === 'TitleArea'
+		);
+		// It is very unlikely to have a PageHeader without a TitleArea, but we still want to make sure we don't break the page if that happens.
+		if (!titleArea) return;
+		const hasContextArea = parts.includes('PageHeader.ContextArea');
+		const hasLeadingAction = parts.includes('PH_LeadingAction');
+		// Check if TitleArea has any interactive children or grandchildren.
+		const hasInteractiveContent = [...titleArea.childNodes].some(
+			(child) =>
+				(child instanceof HTMLElement && isInteractive(child)) ||
+				[...child.childNodes].some(
+					(grandchild) => grandchild instanceof HTMLElement && isInteractive(grandchild)
+				)
+		);
+		warning(
+			hasInteractiveContent && (hasContextArea || hasLeadingAction),
+			'When PageHeader.ContextArea or PageHeader.LeadingAction is present, we recommended not to include any interactive items in the PageHeader.TitleArea to make sure the focus order is logical.'
+		);
 	});
 </script>
 
