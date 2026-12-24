@@ -54,6 +54,13 @@ updates:
     cooldown:
       default-days: 7
       semver-major-days: 14
+    ignore:
+      # The fixture is checked on the TypeScript the package is built with, 6 (#11).
+      # svelte-check refuses 7.0, and calls its support for 7.1 experimental: the
+      # tsconfig would need a content mapper from a package of its own. This comes
+      # off with the one above.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: chore
 
