@@ -21,7 +21,7 @@
 //   in primer/react issue 9068, and set out the order in issue 9155.
 // - it carries setters by which a caption or validation message given its own id tells the
 //   FormControl that id, which captionId and validationMessageId then are.
-import { getContext, setContext } from 'svelte';
+import { createContext } from 'svelte';
 import { warning } from '../internal/utils/warning.js';
 import type { FormControlProps } from './types.js';
 
@@ -38,17 +38,15 @@ export interface FormControlContext extends Pick<FormControlProps, 'disabled' | 
 	setOwnValidationMessageId?: (id: string | undefined) => void;
 }
 
-const key = Symbol('FormControlContext');
+const [get, set, has] = createContext<FormControlContext>();
 
 /** The FormControl a component is in, or none. */
 export function getFormControlContext(): FormControlContext | undefined {
-	return getContext<FormControlContext | undefined>(key);
+	return has() ? get() : undefined;
 }
 
 /** Tells the parts and the input inside this component which FormControl they are in. */
-export function setFormControlContext(context: FormControlContext): FormControlContext {
-	return setContext(key, context);
-}
+export const setFormControlContext = set;
 
 /**
  * The ids in id reference lists such as aria-describedby, in the order given and without
