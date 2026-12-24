@@ -108,6 +108,11 @@ describe('RadioGroup, bound with bind:value, drawn on the server', () => {
 		}
 	});
 
+	it('draws the markup that the test in the browser hydrates', async () => {
+		const { body } = render(RadioGroupBound, { props: { start: 'one' } });
+		await expect(body).toMatchFileSnapshot('../../testing/RadioGroupBound.server.txt');
+	});
+
 	it('draws its radios by their own checked while it has no value', () => {
 		const { body } = render(RadioGroupBound, { props: { radios: { one: { checked: true } } } });
 		const [one, two, three] = inputs(body);
