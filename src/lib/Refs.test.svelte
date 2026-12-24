@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import {
+		Avatar,
 		Checkbox,
 		CounterLabel,
 		FormControl,
@@ -26,6 +27,7 @@
 	}: { show?: boolean; told: (refs: Record<string, Element | null | undefined>) => void } =
 		$props();
 
+	let avatar = $state<HTMLImageElement>();
 	let checkbox = $state<HTMLInputElement>();
 	let counterLabel = $state<HTMLSpanElement>();
 	let formControl = $state<HTMLDivElement>();
@@ -49,6 +51,7 @@
 
 	$effect(() =>
 		told({
+			avatar,
 			checkbox,
 			counterLabel,
 			formControl,
@@ -74,6 +77,7 @@
 </script>
 
 {#if show}
+	<Avatar src="data:," bind:ref={avatar} data-testid="avatar" />
 	<Checkbox bind:ref={checkbox} data-testid="checkbox" />
 	<Radio bind:ref={radio} name="radio" value="one" data-testid="radio" />
 	<Select bind:ref={select} data-testid="select">

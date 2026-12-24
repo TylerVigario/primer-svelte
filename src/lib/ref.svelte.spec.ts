@@ -7,6 +7,7 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import {
+	Avatar,
 	Checkbox,
 	CounterLabel,
 	FormControl,
@@ -36,6 +37,7 @@ const any = (component: unknown) => component as AnyComponent;
 // Each component, what it needs to draw without a warning, the element Primer's ref gives, and its
 // data-component.
 const components: [string, AnyComponent, Record<string, unknown>, typeof Element, string][] = [
+	['Avatar', any(Avatar), { src: 'data:,' }, HTMLImageElement, 'Avatar'],
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
 	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
 	['FormControl', any(FormControl), { label }, HTMLDivElement, 'FormControl'],
@@ -65,7 +67,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(20);
+		expect(Object.keys(refs)).toHaveLength(21);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();
