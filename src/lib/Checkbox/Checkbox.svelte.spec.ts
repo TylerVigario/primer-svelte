@@ -234,6 +234,41 @@ describe('Checkbox, its attributes', () => {
 		expect(checkbox.indeterminate).toBe(true);
 		expect(checkbox).toHaveAttribute('aria-checked', 'mixed');
 	});
+
+	// Primer's, in Chromium 160 under React 19.3.1, stays unchecked through each click while it is
+	// indeterminate, however it was given its checked state.
+	const mixed: [string, CheckboxProps][] = [
+		['with no checked prop', {}],
+		['with checked false', { checked: false }],
+		['with defaultChecked', { defaultChecked: true }]
+	];
+
+	for (const [named, props] of mixed) {
+		it(`stays unchecked and out of its form when clicked while indeterminate, ${named}`, async () => {
+			const { container } = await render(Checkbox, {
+				...props,
+				indeterminate: true,
+				value: 'tea',
+				'aria-label': 'Tea'
+			});
+			const form = document.createElement('form');
+			container.before(form);
+			form.append(container);
+			try {
+				const checkbox = page.getByRole('checkbox', { name: 'Tea' });
+				for (let click = 0; click < 2; click++) {
+					await userEvent.click(checkbox);
+					expect(checkbox.element()).toHaveProperty('checked', false);
+					expect(checkbox.element()).toHaveProperty('indeterminate', true);
+					await expect.element(checkbox).toHaveAttribute('aria-checked', 'mixed');
+					expect(new FormData(form).has('tea')).toBe(false);
+				}
+			} finally {
+				form.after(container);
+				form.remove();
+			}
+		});
+	}
 });
 
 describe('Checkbox, in a group', () => {
