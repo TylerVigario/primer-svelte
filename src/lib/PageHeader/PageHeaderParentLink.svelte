@@ -23,7 +23,7 @@
 -->
 <script lang="ts" generics="As extends keyof SvelteHTMLElements = 'a'">
 	import { DEV } from 'esm-env';
-	import { untrack } from 'svelte';
+	import { onMount } from 'svelte';
 	import type { SvelteHTMLElements } from 'svelte/elements';
 	import type { LinkElement } from '../Link/types.js';
 	import ArrowLeftIcon from '../octicons/__generated__/ArrowLeftIcon.svelte';
@@ -45,24 +45,22 @@
 		...rest
 	}: PageHeaderParentLinkProps<As> = $props();
 
-	let element = $state<HTMLElement | null>();
+	let element: HTMLElement | null | undefined;
 
 	// Primer's Link checks, in development, the element it drew when it was first drawn.
-	$effect(() => {
-		untrack(() => {
-			if (
-				DEV &&
-				element &&
-				!(element instanceof HTMLButtonElement) &&
-				!(element instanceof HTMLAnchorElement)
-			) {
-				console.error(
-					'Error: Found `Link` component that renders an inaccessible element',
-					element,
-					'Please ensure `Link` always renders as <a> or <button>'
-				);
-			}
-		});
+	onMount(() => {
+		if (
+			DEV &&
+			element &&
+			!(element instanceof HTMLButtonElement) &&
+			!(element instanceof HTMLAnchorElement)
+		) {
+			console.error(
+				'Error: Found `Link` component that renders an inaccessible element',
+				element,
+				'Please ensure `Link` always renders as <a> or <button>'
+			);
+		}
 	});
 </script>
 

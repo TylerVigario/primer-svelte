@@ -15,7 +15,7 @@
 -->
 <script lang="ts" generics="As extends keyof SvelteHTMLElements = 'a'">
 	import { DEV } from 'esm-env';
-	import { untrack, type Snippet } from 'svelte';
+	import { onMount, type Snippet } from 'svelte';
 	import type { SvelteHTMLElements } from 'svelte/elements';
 	import type { LinkElement, LinkProps } from './types.js';
 
@@ -34,24 +34,22 @@
 	// Inside Link, the attributes of the element it draws are any element's, whose are of any type.
 	const content = $derived(children as Snippet | undefined);
 
-	let element = $state<HTMLElement | null>();
+	let element: HTMLElement | null | undefined;
 
 	// Primer checks, in development, the element it drew when it was first drawn.
-	$effect(() => {
-		untrack(() => {
-			if (
-				DEV &&
-				element &&
-				!(element instanceof HTMLButtonElement) &&
-				!(element instanceof HTMLAnchorElement)
-			) {
-				console.error(
-					'Error: Found `Link` component that renders an inaccessible element',
-					element,
-					'Please ensure `Link` always renders as <a> or <button>'
-				);
-			}
-		});
+	onMount(() => {
+		if (
+			DEV &&
+			element &&
+			!(element instanceof HTMLButtonElement) &&
+			!(element instanceof HTMLAnchorElement)
+		) {
+			console.error(
+				'Error: Found `Link` component that renders an inaccessible element',
+				element,
+				'Please ensure `Link` always renders as <a> or <button>'
+			);
+		}
 	});
 </script>
 

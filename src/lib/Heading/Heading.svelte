@@ -14,7 +14,7 @@
 -->
 <script lang="ts">
 	import { DEV } from 'esm-env';
-	import { untrack } from 'svelte';
+	import { onMount } from 'svelte';
 	import type { HeadingProps } from './types.js';
 
 	let {
@@ -26,15 +26,13 @@
 		...rest
 	}: HeadingProps = $props();
 
-	let element = $state<HTMLElement | null>();
+	let element: HTMLElement | null | undefined;
 
 	// Primer checks, in development, the element it drew when it was first drawn.
-	$effect(() => {
-		untrack(() => {
-			if (DEV && element && !(element instanceof HTMLHeadingElement)) {
-				console.warn('This Heading component should be an instanceof of h1-h6');
-			}
-		});
+	onMount(() => {
+		if (DEV && element && !(element instanceof HTMLHeadingElement)) {
+			console.warn('This Heading component should be an instanceof of h1-h6');
+		}
 	});
 </script>
 
