@@ -12,7 +12,9 @@ import {
 	primerMarkup,
 	withSortedAttributes
 } from '../../testing/RadioGroupMarkup.js';
+import type { RadioProps } from '../Radio/types.js';
 import Grouped from './Grouped.test.svelte';
+import RadioGroupBound from './RadioGroupBound.test.svelte';
 import { RadioGroup } from './index.js';
 
 type GroupedProps = Parameters<typeof Grouped>[1];
@@ -538,4 +540,121 @@ describe("RadioGroup, beyond Primer's tests", () => {
 			}
 		}
 	);
+});
+
+describe('RadioGroup, bound with bind:value', () => {
+	const radio = (choice: string) => page.getByRole('radio', { name: `Choice ${choice}` });
+	const bound = () => page.getByTestId('value');
+
+	async function expectChecked(choice: string | null) {
+		for (const other of ['one', 'two', 'three']) {
+			const checked = other === choice;
+			await expect.element(radio(other)).toHaveProperty('checked', checked);
+			await expect.element(radio(other)).toHaveAttribute('aria-checked', String(checked));
+		}
+	}
+
+	for (const start of [undefined, 'one']) {
+		it(`hands each choice to the binding, starting ${start ?? 'unset'}`, async () => {
+			await render(RadioGroupBound, { start });
+			await userEvent.click(radio('two'));
+			await expect.element(bound()).toHaveTextContent('"two"');
+			await userEvent.click(radio('three'));
+			await expect.element(bound()).toHaveTextContent('"three"');
+		});
+	}
+
+	it('has the binding already changed when its onchange runs', async () => {
+		await render(RadioGroupBound, { start: 'one' });
+		await userEvent.click(radio('two'));
+		await expect.element(page.getByTestId('seen')).toHaveTextContent('"two"');
+	});
+
+	it('checks the radio of the value the app gives it, and unchecks the rest', async () => {
+		await render(RadioGroupBound, { start: 'one', radios: { two: { checked: true } } });
+		await expectChecked('one');
+		await page.getByRole('button', { name: 'Set three' }).click();
+		await expectChecked('three');
+		await page.getByRole('button', { name: 'Set none' }).click();
+		await expectChecked(null);
+	});
+
+	it('leaves each radio to its own checked once the app takes its value away', async () => {
+		await render(RadioGroupBound, { start: 'one', radios: { two: { checked: true } } });
+		await expectChecked('one');
+		await page.getByRole('button', { name: 'Unset' }).click();
+		await expectChecked('two');
+	});
+
+	it('unchecks its radios once the app takes its value away, if none has a checked prop', async () => {
+		await render(RadioGroupBound, { start: 'one' });
+		await page.getByRole('button', { name: 'Unset' }).click();
+		await expectChecked(null);
+	});
+
+	it('keeps checking its radios by its value through each choice', async () => {
+		await render(RadioGroupBound, { start: 'one' });
+		await userEvent.click(radio('two'));
+		await expectChecked('two');
+	});
+
+	const starts: [string, Partial<RadioProps> | undefined, string][] = [
+		['the radio checked by its checked prop', { checked: true }, '"two"'],
+		['the radio checked by its defaultChecked', { defaultChecked: true }, '"two"'],
+		['null when no radio is checked', undefined, 'null']
+	];
+
+	for (const [named, two, value] of starts) {
+		it(`takes ${named} into an unset binding`, async () => {
+			await render(RadioGroupBound, { radios: two ? { two } : {} });
+			await expect.element(bound()).toHaveTextContent(value);
+		});
+	}
+
+	it('leaves its radios as Primer does while it holds only a value it took itself', async () => {
+		await render(RadioGroupBound, { radios: { one: { checked: true } } });
+		await expect.element(bound()).toHaveTextContent('"one"');
+		await userEvent.click(radio('two'));
+		await expect.element(bound()).toHaveTextContent('"two"');
+		await expect.element(radio('two')).toHaveProperty('checked', true);
+		// Primer's Radio says it is checked only when its checked prop says so.
+		await expect.element(radio('one')).toHaveAttribute('aria-checked', 'true');
+		await expect.element(radio('two')).toHaveAttribute('aria-checked', 'false');
+	});
+
+	it('checks its radios once the app gives it a value, after taking one itself', async () => {
+		await render(RadioGroupBound, {});
+		await userEvent.click(radio('two'));
+		await expect.element(bound()).toHaveTextContent('"two"');
+		await page.getByRole('button', { name: 'Set three' }).click();
+		await expectChecked('three');
+	});
+
+	const resets: [string, string | undefined, string | null][] = [
+		['while it checks its radios', 'three', 'one'],
+		['while it leaves them as they are', undefined, 'one']
+	];
+
+	for (const [named, start, value] of resets) {
+		it(`hands the binding the radio a form's reset checks, ${named}`, async () => {
+			const { container } = await render(RadioGroupBound, {
+				start,
+				radios: { one: { defaultChecked: true } }
+			});
+			const form = document.createElement('form');
+			container.before(form);
+			form.append(container);
+			try {
+				await userEvent.click(radio('two'));
+				await expect.element(bound()).toHaveTextContent('"two"');
+				form.reset();
+				await expect.element(bound()).toHaveTextContent(JSON.stringify(value));
+				await expect.element(radio('one')).toHaveProperty('checked', true);
+				await expect.element(radio('two')).toHaveProperty('checked', false);
+			} finally {
+				form.after(container);
+				form.remove();
+			}
+		});
+	}
 });
