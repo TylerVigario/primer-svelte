@@ -81,8 +81,10 @@
 
 	const checkedAttribute = $derived.by(() => {
 		if (checked !== undefined) lastChecked = checked;
-		const kept = radioGroupContext?.checksRadios ? isChecked : lastChecked;
-		return kept === undefined ? {} : { checked: kept };
+		if (radioGroupContext?.checksRadios) {
+			return radioGroupContext.drawn ? { checked: isChecked } : {};
+		}
+		return lastChecked === undefined ? {} : { checked: lastChecked };
 	});
 
 	const handleOnChange: RadioProps['onchange'] = (event) => {

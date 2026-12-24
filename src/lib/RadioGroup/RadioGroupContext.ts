@@ -4,8 +4,9 @@
 // It departs from Primer only in that:
 // - Svelte's context has no default, so a radio outside a group reads undefined where Primer's
 //   reads null.
-// - it carries the group's value, whether the group checks its radios by it, and an attachment
-//   by which the group finds its radios' inputs, where Primer's RadioGroup has no value.
+// - it carries the group's value, whether the group checks its radios by it and is drawn, and an
+//   attachment by which the group finds its radios' inputs, where Primer's RadioGroup has no
+//   value.
 import { getContext, setContext } from 'svelte';
 import type { Attachment } from 'svelte/attachments';
 import type { HTMLInputAttributes } from 'svelte/elements';
@@ -19,6 +20,8 @@ export type RadioGroupContext = {
 	value?: string | null;
 	/** Whether the group checks the radio of its value, and unchecks the rest. */
 	checksRadios?: boolean;
+	/** Whether the group is drawn. Until it is, a group with a value leaves its inputs as they are. */
+	drawn?: boolean;
 	/** Tells the group of a radio's input. */
 	radio?: Attachment<HTMLInputElement>;
 };
