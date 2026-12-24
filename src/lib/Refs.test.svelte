@@ -15,7 +15,8 @@
 		Radio,
 		Select,
 		Stack,
-		Text
+		Text,
+		Truncate
 	} from './index.js';
 	import { AlertIcon } from './octicons/index.js';
 
@@ -43,6 +44,8 @@
 	let text = $state<HTMLSpanElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
+	let truncate = $state<HTMLDivElement>();
+	let truncateLink = $state<HTMLAnchorElement>();
 
 	$effect(() =>
 		told({
@@ -63,7 +66,9 @@
 			stackItem,
 			text,
 			title,
-			titleArea
+			titleArea,
+			truncate,
+			truncateLink
 		})
 	);
 </script>
@@ -82,6 +87,10 @@
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
 	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
 	<Text bind:ref={text} data-testid="text">Text</Text>
+	<Truncate title="Text" bind:ref={truncate} data-testid="truncate">Text</Truncate>
+	<Truncate as={Link} title="Text" bind:ref={truncateLink} data-testid="truncateLink">
+		Text
+	</Truncate>
 	<Stack bind:ref={stack} data-testid="stack">
 		<Stack.Item as="li" bind:ref={stackItem} data-testid="stackItem">Item</Stack.Item>
 	</Stack>
