@@ -28,6 +28,11 @@ export type {
 	PageHeaderTitleAreaProps,
 	PageHeaderTitleProps
 } from './PageHeader/types.js';
+export { default as Portal } from './Portal/Portal.svelte';
+export { setPortalContext } from './Portal/PortalContext.js';
+export type { PortalContext } from './Portal/PortalContext.js';
+export { registerPortalRoot } from './Portal/portalRoot.js';
+export type { PortalProps } from './Portal/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
 export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';
