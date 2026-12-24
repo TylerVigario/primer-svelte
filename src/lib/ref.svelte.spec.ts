@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import {
 	Checkbox,
+	CounterLabel,
 	FormControl,
 	Heading,
 	Label,
@@ -35,6 +36,7 @@ const any = (component: unknown) => component as AnyComponent;
 // data-component.
 const components: [string, AnyComponent, Record<string, unknown>, typeof Element, string][] = [
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
+	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
 	['FormControl', any(FormControl), { label }, HTMLDivElement, 'FormControl'],
 	['Heading', any(Heading), {}, HTMLHeadingElement, 'Heading'],
 	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
@@ -55,7 +57,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(17);
+		expect(Object.keys(refs)).toHaveLength(18);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();
