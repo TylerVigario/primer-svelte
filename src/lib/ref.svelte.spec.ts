@@ -1,6 +1,7 @@
-// The ref of every component whose Primer component takes one: @primer/react 38.50.0's own tests of
-// refs (in packages/react/src, Checkbox/Checkbox.test.tsx and PageHeader/PageHeader.test.tsx), whose
-// callback ref is a function binding here, for all of them, and tests of what Svelte adds.
+// The ref of every component whose Primer component takes one, and of an icon: @primer/react
+// 38.50.0's own tests of refs (in packages/react/src, Checkbox/Checkbox.test.tsx and
+// PageHeader/PageHeader.test.tsx), whose callback ref is a function binding here, for every
+// component, and tests of what Svelte adds.
 import { createRawSnippet } from 'svelte';
 import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
@@ -54,7 +55,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(16);
+		expect(Object.keys(refs)).toHaveLength(17);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();

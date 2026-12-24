@@ -1,6 +1,7 @@
 <!--
-	Every component whose Primer component takes a ref, drawn with its ref bound to a variable of the
-	type the element has, which starts undefined. `told` is handed the variables as they change.
+	Every component whose Primer component takes a ref, and an icon, drawn with its ref bound to a
+	variable of the type the element has, which starts undefined. `told` is handed the variables as
+	they change.
 -->
 <script lang="ts">
 	import {
@@ -15,6 +16,7 @@
 		Stack,
 		Text
 	} from './index.js';
+	import { AlertIcon } from './octicons/index.js';
 
 	let {
 		show = true,
@@ -25,6 +27,7 @@
 	let checkbox = $state<HTMLInputElement>();
 	let formControl = $state<HTMLDivElement>();
 	let heading = $state<HTMLHeadingElement>();
+	let icon = $state<SVGSVGElement>();
 	let label = $state<HTMLSpanElement>();
 	let labelButton = $state<HTMLButtonElement>();
 	let link = $state<HTMLAnchorElement>();
@@ -44,6 +47,7 @@
 			checkbox,
 			formControl,
 			heading,
+			icon,
 			label,
 			labelButton,
 			link,
@@ -68,6 +72,7 @@
 		<Select.Option value="one">One</Select.Option>
 	</Select>
 	<Heading bind:ref={heading} data-testid="heading">Heading</Heading>
+	<AlertIcon bind:ref={icon} data-testid="icon" />
 	<Label bind:ref={label} data-testid="label">Label</Label>
 	<Label as="button" bind:ref={labelButton} data-testid="labelButton">Label</Label>
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
