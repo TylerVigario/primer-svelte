@@ -26,8 +26,12 @@ export default defineConfig({
 				extends: './vite.config.ts',
 				test: {
 					name: 'client',
+					setupFiles: ['./vitest-setup-browser.ts'],
 					browser: {
 						enabled: true,
+						commands: {
+							moveMouseOff: ({ page }) => page.mouse.move(-1, -1)
+						},
 						provider: playwright(),
 						// Playwright's default page, inside Primer's regular range (48rem to 87.5rem).
 						// Vitest's own default, 414 by 896, is a phone, in Primer's narrow range. A test

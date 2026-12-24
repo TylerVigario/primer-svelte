@@ -1,7 +1,6 @@
 // @primer/react 38.50.0's type tests (packages/react/src/PageHeader/PageHeader.types.test.tsx),
 // case by case, as props for the port's components, which svelte-check checks, and as calls of
-// the generic ParentLink, which it checks the way it checks a ParentLink drawn in markup. Primer's
-// test of a ref to the Title isn't ported: the port takes none.
+// the generic ParentLink, which it checks the way it checks a ParentLink drawn in markup.
 import type { ComponentProps } from 'svelte';
 import type { MouseEventHandler } from 'svelte/elements';
 import { PageHeader } from './index.js';
@@ -21,6 +20,10 @@ export function titleAcceptsHeadingProps(): TitleProps {
 		tabindex: -1,
 		onclick: (event) => exactly<ClickOn<HTMLHeadingElement>>()(event, true)
 	};
+}
+
+export function titleAcceptsHeadingRef(ref: HTMLHeadingElement): TitleProps {
+	return { ref };
 }
 
 export function titleOnlyAcceptsHeadingElements(): TitleProps {

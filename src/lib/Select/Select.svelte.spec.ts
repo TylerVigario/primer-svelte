@@ -2,6 +2,7 @@
 // tests of the markup, the starting option and the stylesheet, which Primer checks by screenshot.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
+import { hydrate, unmount } from 'svelte';
 import { cdp, page, server, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
@@ -12,6 +13,7 @@ import {
 	selects,
 	withSortedAttributes
 } from '../../testing/SelectMarkup.js';
+import serverMarkup from '../../testing/SelectBound.server.txt?raw';
 import SelectOptGroup from './SelectOptGroup.svelte';
 import SelectOption from './SelectOption.svelte';
 import SelectBound from './SelectBound.test.svelte';
@@ -644,6 +646,37 @@ describe('Select, bound with bind:value', () => {
 		await expect.element(select()).toHaveValue('three');
 		await expect.element(bound()).toHaveTextContent('"three"');
 	});
+
+	// What the server draws for the value "one", beside a placeholder, hydrated after an option is
+	// chosen, or none. The placeholder is the select's default, which Svelte selects as it hydrates.
+	const early: [string, string | undefined, string][] = [
+		['takes an option chosen before the page hydrates', 'two', 'two'],
+		['takes the placeholder, chosen before the page hydrates', '', ''],
+		['stays on its value when none is chosen before the page hydrates', undefined, 'one']
+	];
+
+	for (const [named, chosen, value] of early) {
+		it(named, async () => {
+			const target = document.createElement('div');
+			target.innerHTML = serverMarkup;
+			document.body.append(target);
+			if (chosen !== undefined) await userEvent.selectOptions(select(), chosen);
+			const drawn = target.querySelector('select');
+			const props = { start: 'one', placeholder: 'Pick a choice' };
+			const app = hydrate(SelectBound, { target, props });
+			try {
+				await expect.element(bound()).toHaveTextContent(JSON.stringify(value));
+				await expect.element(select()).toHaveValue(value);
+				expect(target.querySelector('select')).toBe(drawn);
+				await page.getByRole('button', { name: 'Set value' }).click();
+				await expect.element(select()).toHaveValue('three');
+				await expect.element(bound()).toHaveTextContent('"three"');
+			} finally {
+				await unmount(app);
+				target.remove();
+			}
+		});
+	}
 
 	const resets: [string, SelectBoundProps, string][] = [
 		['its defaultValue', { defaultValue: 'two' }, 'two'],

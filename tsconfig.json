@@ -13,6 +13,7 @@
 		"scripts",
 		"vite.config.ts",
 		"vitest-setup.ts",
+		"vitest-setup-browser.ts",
 		"prettier.config.js",
 		"eslint.config.js",
 		".commitlintrc.mjs"

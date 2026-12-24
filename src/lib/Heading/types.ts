@@ -14,4 +14,6 @@ export type HeadingProps = HTMLAttributes<HTMLHeadingElement> & {
 	/** Sets the font size of the heading independently of its level. */
 	variant?: 'large' | 'medium' | 'small';
 	children?: Snippet;
+	/** The element drawn, bound with `bind:ref`. */
+	ref?: HTMLHeadingElement | null;
 };
