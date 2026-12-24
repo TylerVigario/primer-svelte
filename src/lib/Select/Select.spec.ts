@@ -48,6 +48,12 @@ describe('Select, drawn on the server', () => {
 		);
 	});
 
+	it('draws the markup that the test in the browser hydrates', async () => {
+		const props = { start: 'one', placeholder: 'Pick a choice' };
+		const { body } = render(SelectBound, { props });
+		await expect(body).toMatchFileSnapshot('../../testing/SelectBound.server.txt');
+	});
+
 	it("departs from Primer's markup only in drawing the placeholder selected", () => {
 		for (const shape of Object.keys(primerMarkup) as (keyof typeof primerMarkup)[]) {
 			expect(portedMarkup[shape] === primerMarkup[shape], shape).toBe(shape !== 'placeholder');

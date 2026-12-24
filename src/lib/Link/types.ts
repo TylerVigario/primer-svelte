@@ -22,6 +22,11 @@ type LinkOwnProps = {
 	inline?: boolean;
 };
 
+/** The element a Link draws, by the name its `as` gives. */
+export type LinkElement<As> = As extends keyof HTMLElementTagNameMap
+	? HTMLElementTagNameMap[As]
+	: Element;
+
 /**
  * A Link's props, with the attributes of the element it draws: an a unless `as` names another,
  * which should be a button.
@@ -34,4 +39,6 @@ export type LinkProps<As extends keyof SvelteHTMLElements = 'a'> = LinkOwnProps 
 		 * @default 'a'
 		 */
 		as?: As;
+		/** The element drawn, bound with `bind:ref`. */
+		ref?: LinkElement<As> | null;
 	};

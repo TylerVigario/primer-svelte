@@ -2,10 +2,11 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER):
 	packages/react/src/Select/Select.tsx and Select.module.css, in github.com/primer/react.
 
-	It leaves out a ref to the select, and Primer's `__SLOT__` marker, by which Primer's FormControl
-	finds the select among its children.
+	It leaves out Primer's `__SLOT__` marker, by which Primer's FormControl finds the select among
+	its children.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- its classes are Select, Disabled and ArrowIndicator, where Primer's CSS modules give them
 	  hashed names, and Svelte adds its scoping class, which makes each rule one class more specific.
 	- the class it gives the wrapper is Select-TextInputWrapper, and that class's rules are in
@@ -13,7 +14,8 @@
 	- its value can be bound with `bind:value`, where Primer takes it one way, as React has no
 	  two-way binding. While the app gives it no value, or one it handed the binding itself, the
 	  browser keeps the choice, as in Primer, and hands the binding the option it falls to when the
-	  options change.
+	  options change. It hands the binding an option chosen before the page hydrated, too, which
+	  Primer leaves the select on without telling the app.
 	- with a placeholder and no defaultValue, it hands the select an empty defaultValue, the
 	  placeholder's value, so the select starts on the placeholder. Primer hands it the
 	  placeholder's text, which no option has as its value, so a required Select, whose placeholder
@@ -35,7 +37,8 @@
 -->
 <script lang="ts">
 	import { BROWSER } from 'esm-env';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
+	import { createAttachmentKey } from 'svelte/attachments';
 	import {
 		formControlInputProps,
 		getFormControlContext,
@@ -57,6 +60,7 @@
 		required: requiredProp,
 		validationStatus,
 		value = $bindable(),
+		ref = $bindable(),
 		...rest
 	}: SelectProps = $props();
 
@@ -85,6 +89,7 @@
 		);
 	});
 
+	// The element for this component's own use: an unbound ref is lost once the app spreads new props.
 	let select: HTMLSelectElement;
 
 	// The value the select last handed its binding itself while the app gave it none, which leaves
@@ -105,12 +110,24 @@
 	}
 
 	// Hands the binding the value of the option the select is on, if it is on one.
-	function take() {
-		const option = select.selectedOptions[0];
+	function take(from = select) {
+		const option = from.selectedOptions[0];
 		if (!option || (value !== undefined && option.value === String(value))) return;
 		if (!followsValue) taken = { value: option.value };
 		value = option.value;
 	}
+
+	// Takes an option chosen between the server's markup and the page's scripts: the select is on
+	// another option than the one the server drew selected for its value. It is an attachment among
+	// the select's spread attributes because those run before Svelte marks the defaultValue's option
+	// selected, which can move the select to it.
+	const earlyChoice = {
+		[createAttachmentKey()]: (drawn: HTMLSelectElement) =>
+			untrack(() => {
+				const options = [...drawn.options];
+				if (options.some((option) => option.defaultSelected && !option.selected)) take(drawn);
+			})
+	};
 
 	$effect(choose);
 
@@ -153,8 +170,14 @@
 >
 	<select
 		{...rest}
-		{...BROWSER ? {} : { value }}
-		bind:this={select}
+		{...BROWSER ? earlyChoice : { value }}
+		bind:this={
+			() => select,
+			(drawn) => {
+				select = drawn;
+				ref = drawn;
+			}
+		}
 		onchange={handleChange}
 		id={fromFormControl.id}
 		aria-describedby={fromFormControl['aria-describedby']}

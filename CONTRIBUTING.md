@@ -62,6 +62,9 @@ locally, `--browser.trace=retain-on-failure` adds the trace.
 - **Component tests run at 1280 by 720,** inside Primer's regular viewport
   range. A test of narrow or wide behaviour sets its own size with
   `page.viewport()`.
+- **Each component test starts with the mouse off the page.** The tests in a
+  browser share one page, so `vitest-setup-browser.ts` moves a mouse left there
+  by an earlier test. A test of a hover style moves the mouse itself.
 - **The package is tested on the oldest Svelte it accepts.**
   `fixtures/oldest-svelte` is an app on the lowest version in the `svelte` peer
   range, which installs the packed package as an app installs it from npm. Its

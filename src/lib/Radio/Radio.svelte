@@ -5,10 +5,11 @@
 	mixin from packages/postcss-preset-primer/src/mixins/focusOutline.css written out where it is
 	used.
 
-	It leaves out a ref to the input, and Primer's `__SLOT__` marker, by which Primer's FormControl
-	finds the radio among its children.
+	It leaves out Primer's `__SLOT__` marker, by which Primer's FormControl finds the radio among
+	its children.
 
 	It departs from Primer only in that:
+	- its ref is a bindable prop, where React forwards a ref.
 	- its classes are Input and Radio, where Primer's CSS modules give them hashed names, and Svelte
 	  adds its scoping class, which makes each rule one class more specific.
 	- it warns of a missing name in the browser, where Primer also warns on the server.
@@ -44,6 +45,7 @@
 		value,
 		class: className,
 		'aria-hidden': ariaHidden = false,
+		ref = $bindable(),
 		...rest
 	}: RadioProps = $props();
 
@@ -81,8 +83,10 @@
 
 	const checkedAttribute = $derived.by(() => {
 		if (checked !== undefined) lastChecked = checked;
-		const kept = radioGroupContext?.checksRadios ? isChecked : lastChecked;
-		return kept === undefined ? {} : { checked: kept };
+		if (radioGroupContext?.checksRadios) {
+			return radioGroupContext.drawn ? { checked: isChecked } : {};
+		}
+		return lastChecked === undefined ? {} : { checked: lastChecked };
 	});
 
 	const handleOnChange: RadioProps['onchange'] = (event) => {
@@ -100,6 +104,7 @@
 </script>
 
 <input
+	bind:this={ref}
 	type="radio"
 	{value}
 	{name}

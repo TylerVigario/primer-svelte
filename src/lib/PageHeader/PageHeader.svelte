@@ -4,11 +4,10 @@
 	github.com/primer/react, with the viewport ranges from @primer/primitives'
 	functional/size/viewport.css written out where they are used, as Primer's build writes them.
 
-	It leaves out:
-	- a component as `as`. Svelte draws an element by its name.
-	- a ref to its root.
+	It leaves out a component as `as`. Svelte draws an element by its name.
 
 	It departs from Primer where Svelte needs it to:
+	- Its ref is a bindable prop, where React forwards a ref.
 	- Its root has no data-title-size-variant, data-has-nav or data-nav-hidden attributes, which
 	  Primer reads from its TitleArea's and Navigation's props. A Svelte component can't read its
 	  children's props, so its stylesheet asks with :has() for the attributes TitleArea and
@@ -33,7 +32,7 @@
 -->
 <script lang="ts">
 	import { DEV } from 'esm-env';
-	import { untrack } from 'svelte';
+	import { onMount } from 'svelte';
 	import { warning } from '../internal/utils/warning.js';
 	import type { PageHeaderProps } from './types.js';
 
@@ -43,10 +42,11 @@
 		as = 'div',
 		'aria-label': ariaLabel,
 		role,
-		hasBorder
+		hasBorder,
+		ref = $bindable()
 	}: PageHeaderProps = $props();
 
-	let root = $state<HTMLElement>();
+	let root: HTMLElement | null | undefined;
 
 	function isInteractive(element: HTMLElement) {
 		return (
@@ -60,36 +60,40 @@
 	// PageHeader.TitleArea is the first element in the DOM even when it is not visually the first.
 	// Context area and leading action, when given, should come after the title (a heading), so that
 	// screen reader users moving by heading don't miss them.
-	$effect(() => {
-		untrack(() => {
-			if (!DEV || !root || root.children.length <= 0) return;
-			const parts = [...root.children].map((child) => child.getAttribute('data-component'));
-			const titleArea = [...root.children].find(
-				(child) => child instanceof HTMLElement && child.dataset.component === 'TitleArea'
-			);
-			// It is very unlikely to have a PageHeader without a TitleArea, but we still want to make sure we don't break the page if that happens.
-			if (!titleArea) return;
-			const hasContextArea = parts.includes('PageHeader.ContextArea');
-			const hasLeadingAction = parts.includes('PH_LeadingAction');
-			// Check if TitleArea has any interactive children or grandchildren.
-			const hasInteractiveContent = [...titleArea.childNodes].some(
-				(child) =>
-					(child instanceof HTMLElement && isInteractive(child)) ||
-					[...child.childNodes].some(
-						(grandchild) => grandchild instanceof HTMLElement && isInteractive(grandchild)
-					)
-			);
-			warning(
-				hasInteractiveContent && (hasContextArea || hasLeadingAction),
-				'When PageHeader.ContextArea or PageHeader.LeadingAction is present, we recommended not to include any interactive items in the PageHeader.TitleArea to make sure the focus order is logical.'
-			);
-		});
+	onMount(() => {
+		if (!DEV || !root || root.children.length <= 0) return;
+		const parts = [...root.children].map((child) => child.getAttribute('data-component'));
+		const titleArea = [...root.children].find(
+			(child) => child instanceof HTMLElement && child.dataset.component === 'TitleArea'
+		);
+		// It is very unlikely to have a PageHeader without a TitleArea, but we still want to make sure we don't break the page if that happens.
+		if (!titleArea) return;
+		const hasContextArea = parts.includes('PageHeader.ContextArea');
+		const hasLeadingAction = parts.includes('PH_LeadingAction');
+		// Check if TitleArea has any interactive children or grandchildren.
+		const hasInteractiveContent = [...titleArea.childNodes].some(
+			(child) =>
+				(child instanceof HTMLElement && isInteractive(child)) ||
+				[...child.childNodes].some(
+					(grandchild) => grandchild instanceof HTMLElement && isInteractive(grandchild)
+				)
+		);
+		warning(
+			hasInteractiveContent && (hasContextArea || hasLeadingAction),
+			'When PageHeader.ContextArea or PageHeader.LeadingAction is present, we recommended not to include any interactive items in the PageHeader.TitleArea to make sure the focus order is logical.'
+		);
 	});
 </script>
 
 <svelte:element
 	this={as}
-	bind:this={root}
+	bind:this={
+		() => root,
+		(drawn) => {
+			root = drawn;
+			ref = drawn;
+		}
+	}
 	class={['PageHeader', className]}
 	data-component="PageHeader"
 	data-has-border={hasBorder ? 'true' : undefined}

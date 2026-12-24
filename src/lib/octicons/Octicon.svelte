@@ -46,7 +46,7 @@
 		size = 16,
 		verticalAlign = 'text-bottom',
 		title,
-		ref = $bindable(null),
+		ref = $bindable(),
 		...rest
 	}: IconProps & { name: string; drawings: Drawings } = $props();
 

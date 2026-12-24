@@ -12,8 +12,9 @@
 	  where Primer's has none, as React has no two-way binding. Each choice hands its value to the
 	  binding before onchange runs, and so does a form's reset, and an unset binding takes the radio
 	  checked when it is drawn. While the app gives it a value, it checks the radio of that value
-	  and unchecks the rest. While it has none, or one it took itself, each radio keeps its own
-	  checked, as in Primer.
+	  and unchecks the rest, but it takes a radio chosen before the page hydrated, as Svelte's own
+	  bindings do. While it has none, or one it took itself, each radio keeps its own checked, as in
+	  Primer.
 -->
 <!--
 	@component
@@ -21,6 +22,7 @@
 	`caption` a `RadioGroup.Caption` and its `validation` a `RadioGroup.Validation`.
 -->
 <script lang="ts">
+	import { BROWSER } from 'esm-env';
 	import { onMount } from 'svelte';
 	import type { ChangeEventHandler } from 'svelte/elements';
 	import { SvelteSet } from 'svelte/reactivity';
@@ -67,14 +69,26 @@
 		value = next;
 	}
 
+	// Whether the group is drawn. Until it is, a group with a value leaves its inputs in the browser
+	// as they are, so it can tell which one was chosen before the page hydrated.
+	let drawn = $state(!BROWSER);
+
 	// The value of the radio checked now, or null for none.
 	function chosen() {
 		for (const radio of radios) if (radio.checked) return radio.value;
 		return null;
 	}
 
+	// Takes a radio checked by a choice, not by the server's markup or its defaultChecked, which both
+	// set the input's own defaultChecked.
+	function takeEarlyChoice() {
+		for (const radio of radios) if (radio.checked && !radio.defaultChecked) take(radio.value);
+	}
+
 	onMount(() => {
 		if (value === undefined) take(chosen());
+		else takeEarlyChoice();
+		drawn = true;
 	});
 
 	function handleReset(event: Event) {
@@ -98,6 +112,9 @@
 		},
 		get checksRadios() {
 			return checksRadios;
+		},
+		get drawn() {
+			return drawn;
 		},
 		radio: (input) => {
 			radios.add(input);
