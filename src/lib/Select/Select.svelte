@@ -10,6 +10,8 @@
 	  hashed names, and Svelte adds its scoping class, which makes each rule one class more specific.
 	- the class it gives the wrapper is Select-TextInputWrapper, and that class's rules are in
 	  TextInputBaseWrapper, which draws the wrapper's span.
+	- its value can be bound with `bind:value`, where Primer takes it one way, as React has no
+	  two-way binding.
 	- with a placeholder and no defaultValue, it hands the select an empty defaultValue, the
 	  placeholder's value, so the select starts on the placeholder. Primer hands it the
 	  placeholder's text, which no option has as its value, so a required Select, whose placeholder
@@ -49,6 +51,7 @@
 		size,
 		required: requiredProp,
 		validationStatus,
+		value = $bindable(),
 		...rest
 	}: SelectProps = $props();
 
@@ -90,6 +93,7 @@
 >
 	<select
 		{...rest}
+		bind:value
 		id={fromFormControl.id}
 		aria-describedby={fromFormControl['aria-describedby']}
 		{required}

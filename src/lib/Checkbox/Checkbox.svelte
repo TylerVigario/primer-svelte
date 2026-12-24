@@ -10,6 +10,8 @@
 	It departs from Primer only in that:
 	- its classes are Input and Checkbox, where Primer's CSS modules give them hashed names, and
 	  Svelte adds its scoping class, which makes each rule one class more specific.
+	- its checked can be bound with `bind:checked`, where Primer takes it one way, as React has no
+	  two-way binding. A click leaves its indeterminate as the app gave it, as in Primer.
 	- it updates aria-checked when checked or indeterminate changes, where Primer updates it each
 	  time it renders.
 	- when clicked while indeterminate, it unchecks the input again, where React puts Primer's input
@@ -37,7 +39,7 @@
 	import type { CheckboxProps } from './types.js';
 
 	let {
-		checked,
+		checked = $bindable(),
 		class: className,
 		defaultChecked,
 		indeterminate,
@@ -111,7 +113,7 @@
 	type="checkbox"
 	disabled={fromFormControl.disabled}
 	bind:this={checkboxRef}
-	checked={indeterminate ? false : checked}
+	bind:checked={() => (indeterminate ? false : checked), (next) => (checked = next)}
 	{defaultChecked}
 	required={fromFormControl.required}
 	aria-required={fromFormControl.required ? 'true' : 'false'}
