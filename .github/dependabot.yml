@@ -23,8 +23,8 @@ updates:
       default-days: 7
       semver-major-days: 14
     ignore:
-      # Node's types follow the Node the package is built and tested on, 24
-      # (.nvmrc). A newer major describes APIs that Node 24 does not have.
+      # Node's types follow the Node the package is built and tested on, 26
+      # (.nvmrc). A newer major describes APIs that Node 26 does not have.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
       # TypeScript 7 cannot be installed here: typescript-eslint and
