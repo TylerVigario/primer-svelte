@@ -17,7 +17,8 @@ import {
 	Radio,
 	Select,
 	Stack,
-	Text
+	Text,
+	Truncate
 } from './index.js';
 import type { AnyComponent } from '../testing/AnyComponent.js';
 import RefOf from './RefOf.test.svelte';
@@ -49,7 +50,14 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Select', any(Select), {}, HTMLSelectElement, 'Select'],
 	['Stack', any(Stack), {}, HTMLDivElement, 'Stack'],
 	['Stack.Item', any(Stack.Item), {}, HTMLDivElement, 'StackItem'],
-	['Text', any(Text), {}, HTMLSpanElement, 'Text']
+	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
+	[
+		'Truncate',
+		any(Truncate),
+		{ title: 'Text', 'data-component': 'Truncate' },
+		HTMLDivElement,
+		'Truncate'
+	]
 ];
 
 describe('ref', () => {
@@ -57,7 +65,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(18);
+		expect(Object.keys(refs)).toHaveLength(20);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();

@@ -41,5 +41,7 @@ export { Stack } from './Stack/index.js';
 export type { StackItemProps, StackProps } from './Stack/types.js';
 export { default as Text } from './Text/Text.svelte';
 export type { TextProps } from './Text/types.js';
+export { default as Truncate } from './Truncate/Truncate.svelte';
+export type { TruncateProps } from './Truncate/types.js';
 export { default as VisuallyHidden } from './VisuallyHidden/VisuallyHidden.svelte';
 export type { VisuallyHiddenProps } from './VisuallyHidden/types.js';
