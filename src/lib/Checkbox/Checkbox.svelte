@@ -74,6 +74,20 @@
 	// svelte-ignore state_referenced_locally
 	if ((checked || defaultChecked) && value) checkboxGroupContext.addStartingValue?.(value);
 
+	// What the app or a click last made it, which it keeps while it is given no checked, as Primer's
+	// does. Svelte drops what a click set checked to when the app spreads a new object of props.
+	let lastChecked: CheckboxProps['checked'];
+
+	function keptChecked() {
+		if (checked !== undefined) lastChecked = checked;
+		return lastChecked;
+	}
+
+	function setChecked(next: CheckboxProps['checked']) {
+		lastChecked = next;
+		checked = next;
+	}
+
 	const handleOnChange: CheckboxProps['onchange'] = (event) => {
 		checkboxGroupContext.onchange?.(event);
 		onchange?.(event);
@@ -113,7 +127,13 @@
 	type="checkbox"
 	disabled={fromFormControl.disabled}
 	bind:this={checkboxRef}
-	bind:checked={() => (indeterminate ? false : checked), (next) => (checked = next)}
+	bind:checked={
+		() => {
+			const kept = keptChecked();
+			return indeterminate ? false : kept;
+		},
+		setChecked
+	}
 	{defaultChecked}
 	required={fromFormControl.required}
 	aria-required={fromFormControl.required ? 'true' : 'false'}

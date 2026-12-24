@@ -467,9 +467,136 @@ describe("Select, beyond Primer's tests", () => {
 	});
 });
 
+describe('Select, given no value', () => {
+	const listed = (values: string[]) => values.map((value) => ({ value, text: value }));
+
+	it('stays on the option chosen when its other props change', async () => {
+		const { select, rerender } = await draw({ options: listed(['one', 'two']) });
+		await userEvent.selectOptions(select, 'two');
+		await rerender({ title: 'Changed' });
+		await expect.element(select).toHaveAttribute('title', 'Changed');
+		expect(select.value).toBe('two');
+	});
+
+	// What each is on once its options change, as Primer's is in Chromium 160 under React 19.3.1, but
+	// for a defaultValue whose option comes later: Primer's, which sets its options' defaults only as
+	// it is first drawn, is then on the first option.
+	const changes: [string, SelectsProps, string[], string | undefined, string[], string][] = [
+		['its first option, when they come later', {}, [], undefined, ['one', 'two'], 'one'],
+		[
+			'its defaultValue, when they come later',
+			{ defaultValue: 'two' },
+			[],
+			undefined,
+			['one', 'two'],
+			'two'
+		],
+		[
+			'its placeholder, when they come later',
+			{ placeholder: 'Pick a choice' },
+			[],
+			undefined,
+			['one', 'two'],
+			''
+		],
+		[
+			'its first option, when the one chosen goes',
+			{},
+			['one', 'two', 'three'],
+			'two',
+			['one', 'three'],
+			'one'
+		],
+		[
+			'the option chosen, when others come and go',
+			{},
+			['one', 'two', 'three'],
+			'two',
+			['zero', 'one', 'two'],
+			'two'
+		],
+		[
+			'the option chosen, beside a defaultValue',
+			{ defaultValue: 'one' },
+			['one', 'two', 'three'],
+			'two',
+			['zero', 'one', 'two'],
+			'two'
+		],
+		[
+			'the option it started on, when one goes before it',
+			{},
+			['one', 'two'],
+			undefined,
+			['zero', 'one', 'two'],
+			'one'
+		]
+	];
+
+	for (const [named, props, before, chosen, after, value] of changes) {
+		it(`is on ${named}`, async () => {
+			const { select, rerender } = await draw({ ...props, options: listed(before) });
+			if (chosen) await userEvent.selectOptions(select, chosen);
+			await rerender({ options: listed(after) });
+			await expect.element(select).toHaveValue(value);
+			expect(select.selectedIndex).not.toBe(-1);
+		});
+	}
+
+	it('stays on the option its value put it on once the app takes the value away', async () => {
+		const { select, rerender } = await draw({ value: 'two', options: listed(['one', 'two']) });
+		expect(select.value).toBe('two');
+		await rerender({ value: undefined, title: 'Changed' });
+		await expect.element(select).toHaveAttribute('title', 'Changed');
+		expect(select.value).toBe('two');
+	});
+});
+
+describe('Select, given a value', () => {
+	it('goes to the option of its value when that comes later', async () => {
+		const { select, rerender } = await draw({ value: 'two', options: six.slice(0, 1) });
+		expect(select.value).toBe('');
+		await rerender({ options: six });
+		await expect.element(select).toHaveValue('two');
+	});
+
+	it('goes to the option of a number', async () => {
+		const options = ['1', '2'].map((value) => ({ value, text: value }));
+		const { select } = await draw({ value: 2, options });
+		expect(select.value).toBe('2');
+	});
+});
+
 describe('Select, bound with bind:value', () => {
 	const select = () => page.getByRole('combobox', { name: 'Bound' });
 	const bound = () => page.getByTestId('value');
+
+	it('hands an unset binding the option it is on once its options come', async () => {
+		const { rerender } = await render(SelectBound, { choices: [] });
+		await expect.element(bound()).toHaveProperty('textContent', '');
+		await rerender({ choices: ['one', 'two'] });
+		await expect.element(select()).toHaveValue('one');
+		await expect.element(bound()).toHaveTextContent('"one"');
+	});
+
+	it('hands an unset binding the option it falls to when the one chosen goes', async () => {
+		const { rerender } = await render(SelectBound, {});
+		await userEvent.selectOptions(select(), 'two');
+		await expect.element(bound()).toHaveTextContent('"two"');
+		await rerender({ choices: ['one', 'three'] });
+		await expect.element(select()).toHaveValue('one');
+		await expect.element(bound()).toHaveTextContent('"one"');
+	});
+
+	it('keeps the value the app gave the binding while no option has it', async () => {
+		const { rerender } = await render(SelectBound, { start: 'two', choices: [] });
+		await expect.element(bound()).toHaveTextContent('"two"');
+		await rerender({ choices: ['one', 'two'] });
+		await expect.element(select()).toHaveValue('two');
+		await rerender({ choices: ['one'] });
+		await expect.element(select()).toHaveProperty('selectedIndex', -1);
+		await expect.element(bound()).toHaveTextContent('"two"');
+	});
 
 	it('hands each choice back to the binding', async () => {
 		await render(SelectBound, { start: 'one' });

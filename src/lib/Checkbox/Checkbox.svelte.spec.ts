@@ -11,6 +11,7 @@ import type { CheckboxGroupContext } from '../CheckboxGroup/CheckboxGroupContext
 import Checkbox from './Checkbox.svelte';
 import Checkboxes from './Checkboxes.test.svelte';
 import CheckboxBound from './CheckboxBound.test.svelte';
+import CheckboxSpread from './CheckboxSpread.test.svelte';
 import CheckboxToggled from './CheckboxToggled.test.svelte';
 import type { CheckboxProps } from './types.js';
 
@@ -270,6 +271,44 @@ describe('Checkbox, its attributes', () => {
 			}
 		});
 	}
+});
+
+describe('Checkbox, given no checked', () => {
+	const box = () => page.getByRole('checkbox', { name: 'Box' });
+
+	it('stays as it was clicked when its other props change', async () => {
+		const { rerender } = await render(Checkboxes, { checkboxes: [{ 'aria-label': 'Box' }] });
+		await userEvent.click(box());
+		await rerender({ checkboxes: [{ 'aria-label': 'Box', title: 'Changed' }] });
+		await expect.element(box()).toHaveAttribute('title', 'Changed');
+		await expect.element(box()).toBeChecked();
+		await expect.element(box()).toHaveAttribute('aria-checked', 'true');
+	});
+
+	it('stays as it was clicked when its change handler changes its other props', async () => {
+		await render(CheckboxSpread);
+		// A click from a script runs its handlers with no update between them, unlike a user's.
+		(box().element() as HTMLInputElement).click();
+		await expect.element(box()).toHaveAttribute('title', 'Changed');
+		await expect.element(box()).toBeChecked();
+	});
+
+	it('stays on its defaultChecked when its other props change', async () => {
+		const given = { 'aria-label': 'Box', defaultChecked: true };
+		const { rerender } = await render(Checkboxes, { checkboxes: [given] });
+		await rerender({ checkboxes: [{ ...given, title: 'Changed' }] });
+		await expect.element(box()).toHaveAttribute('title', 'Changed');
+		await expect.element(box()).toBeChecked();
+	});
+
+	it('stays as its checked prop had it once the app takes the prop away', async () => {
+		const { rerender } = await render(Checkboxes, {
+			checkboxes: [{ 'aria-label': 'Box', checked: true }]
+		});
+		await rerender({ checkboxes: [{ 'aria-label': 'Box', title: 'Changed' }] });
+		await expect.element(box()).toHaveAttribute('title', 'Changed');
+		await expect.element(box()).toBeChecked();
+	});
 });
 
 describe('Checkbox, in a group', () => {

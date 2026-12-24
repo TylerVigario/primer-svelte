@@ -11,7 +11,9 @@
 	- the class it gives the wrapper is Select-TextInputWrapper, and that class's rules are in
 	  TextInputBaseWrapper, which draws the wrapper's span.
 	- its value can be bound with `bind:value`, where Primer takes it one way, as React has no
-	  two-way binding.
+	  two-way binding. While the app gives it no value, or one it handed the binding itself, the
+	  browser keeps the choice, as in Primer, and hands the binding the option it falls to when the
+	  options change.
 	- with a placeholder and no defaultValue, it hands the select an empty defaultValue, the
 	  placeholder's value, so the select starts on the placeholder. Primer hands it the
 	  placeholder's text, which no option has as its value, so a required Select, whose placeholder
@@ -32,6 +34,8 @@
 	A native select in Primer's look, with an optional placeholder.
 -->
 <script lang="ts">
+	import { BROWSER } from 'esm-env';
+	import { onMount } from 'svelte';
 	import {
 		formControlInputProps,
 		getFormControlContext,
@@ -47,6 +51,7 @@
 		class: className,
 		defaultValue,
 		disabled: disabledProp,
+		onchange,
 		placeholder,
 		size,
 		required: requiredProp,
@@ -80,9 +85,64 @@
 		);
 	});
 
+	let select: HTMLSelectElement;
+
+	// The value the select last handed its binding itself while the app gave it none, which leaves
+	// it as it is.
+	let taken: { value: SelectProps['value'] } | undefined;
+
+	// Whether the select is on the option of its value: while the app gives it one.
+	const followsValue = $derived.by(() => {
+		if (taken && taken.value === value) return false;
+		taken = undefined;
+		return value !== undefined;
+	});
+
+	// Puts the select on the option of its value, which the server draws selected. Svelte's own
+	// bind:value would leave a select with no value on no option when its options change.
+	function choose() {
+		if (followsValue) select.value = String(value);
+	}
+
+	// Hands the binding the value of the option the select is on, if it is on one.
+	function take() {
+		const option = select.selectedOptions[0];
+		if (!option || (value !== undefined && option.value === String(value))) return;
+		if (!followsValue) taken = { value: option.value };
+		value = option.value;
+	}
+
+	$effect(choose);
+
+	onMount(() => {
+		if (!followsValue) take();
+		const observer = new MutationObserver(() => (followsValue ? choose() : take()));
+		observer.observe(select, {
+			attributeFilter: ['value'],
+			childList: true,
+			subtree: true
+		});
+		return () => observer.disconnect();
+	});
+
+	function handleReset(event: Event) {
+		if (select.form !== event.target) return;
+		// The form puts its inputs back once the reset event has run its course.
+		queueMicrotask(() => {
+			if (!event.defaultPrevented) take();
+		});
+	}
+
+	const handleChange: SelectProps['onchange'] = (event) => {
+		take();
+		onchange?.(event);
+	};
+
 	// Primer's ArrowIndicator adds its own class to the one Select gives it, which is the same, so
 	// the arrow has it twice.
 </script>
+
+<svelte:document onresetcapture={handleReset} />
 
 <TextInputWrapper
 	{block}
@@ -93,7 +153,9 @@
 >
 	<select
 		{...rest}
-		bind:value
+		{...BROWSER ? {} : { value }}
+		bind:this={select}
+		onchange={handleChange}
 		id={fromFormControl.id}
 		aria-describedby={fromFormControl['aria-describedby']}
 		{required}
