@@ -18,7 +18,8 @@ type SelectOwnProps = Omit<
 	 */
 	defaultValue?: string | number | readonly string[];
 	/**
-	 * The value of the option chosen.
+	 * The value of the option chosen, which can be bound with `bind:value`. A choice hands the
+	 * binding the option's value as a string.
 	 */
 	value?: string | number | readonly string[];
 };

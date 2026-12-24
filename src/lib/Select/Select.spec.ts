@@ -44,7 +44,7 @@ describe('Select, drawn on the server', () => {
 	it('draws the option its binding holds selected', () => {
 		const { body } = render(SelectBound, { props: { start: 'two' } });
 		expect(asDrawn(body)).toContain(
-			'<option value="one" data-component="Select.Option">Choice one</option> <option value="two" data-component="Select.Option" selected="">Choice two</option> <option value="three" data-component="Select.Option">Choice three</option>'
+			'<option value="one" data-component="Select.Option">Choice one</option><option value="two" data-component="Select.Option" selected="">Choice two</option><option value="three" data-component="Select.Option">Choice three</option>'
 		);
 	});
 
