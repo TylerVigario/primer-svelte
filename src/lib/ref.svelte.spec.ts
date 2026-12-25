@@ -19,6 +19,7 @@ import {
 	Radio,
 	Select,
 	Stack,
+	StateLabel,
 	Text,
 	Truncate
 } from './index.js';
@@ -55,6 +56,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Select', any(Select), {}, HTMLSelectElement, 'Select'],
 	['Stack', any(Stack), {}, HTMLDivElement, 'Stack'],
 	['Stack.Item', any(Stack.Item), {}, HTMLDivElement, 'StackItem'],
+	['StateLabel', any(StateLabel), { status: 'open' }, HTMLSpanElement, 'StateLabel'],
 	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
 	[
 		'Truncate',
@@ -70,7 +72,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(23);
+		expect(Object.keys(refs)).toHaveLength(24);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();

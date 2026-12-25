@@ -17,6 +17,7 @@
 		Radio,
 		Select,
 		Stack,
+		StateLabel,
 		Text,
 		Truncate
 	} from './index.js';
@@ -46,6 +47,7 @@
 	let select = $state<HTMLSelectElement>();
 	let stack = $state<HTMLDivElement>();
 	let stackItem = $state<HTMLLIElement>();
+	let stateLabel = $state<HTMLSpanElement>();
 	let text = $state<HTMLSpanElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
@@ -72,6 +74,7 @@
 			select,
 			stack,
 			stackItem,
+			stateLabel,
 			text,
 			title,
 			titleArea,
@@ -98,6 +101,7 @@
 	<Label as="button" bind:ref={labelButton} data-testid="labelButton">Label</Label>
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
 	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
+	<StateLabel status="open" bind:ref={stateLabel} data-testid="stateLabel">Open</StateLabel>
 	<Text bind:ref={text} data-testid="text">Text</Text>
 	<Truncate title="Text" bind:ref={truncate} data-testid="truncate">Text</Truncate>
 	<Truncate as={Link} title="Text" bind:ref={truncateLink} data-testid="truncateLink">
