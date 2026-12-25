@@ -9,6 +9,7 @@
 		BranchName,
 		Checkbox,
 		CounterLabel,
+		Details,
 		FormControl,
 		Heading,
 		Label,
@@ -35,6 +36,7 @@
 	let branchNameButton = $state<HTMLButtonElement>();
 	let checkbox = $state<HTMLInputElement>();
 	let counterLabel = $state<HTMLSpanElement>();
+	let details = $state<HTMLDetailsElement>();
 	let formControl = $state<HTMLDivElement>();
 	let heading = $state<HTMLHeadingElement>();
 	let icon = $state<SVGSVGElement>();
@@ -64,6 +66,7 @@
 			branchNameButton,
 			checkbox,
 			counterLabel,
+			details,
 			formControl,
 			heading,
 			icon,
@@ -106,6 +109,9 @@
 	<Heading bind:ref={heading} data-testid="heading">Heading</Heading>
 	<AlertIcon bind:ref={icon} data-testid="icon" />
 	<CounterLabel bind:ref={counterLabel} data-testid="counterLabel">1</CounterLabel>
+	<Details bind:ref={details} data-testid="details">
+		<Details.Summary>Summary</Details.Summary>
+	</Details>
 	<Label bind:ref={label} data-testid="label">Label</Label>
 	<Label as="button" bind:ref={labelButton} data-testid="labelButton">Label</Label>
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>

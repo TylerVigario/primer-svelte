@@ -118,6 +118,27 @@ sends every Portal inside that component to the container it names:
 {@render children()}
 ```
 
+## Opening and closing
+
+`Details` tells the app whether it is open with `bind:open`, and closes on a click outside of it with
+`closeOnOutsideClick`. They do what Primer React's `useDetails` does:
+
+```svelte
+<script>
+	import { Details } from '@tylervigario/primer-svelte';
+
+	let open = $state(false);
+</script>
+
+<Details bind:open closeOnOutsideClick>
+	<Details.Summary>{open ? 'Hide' : 'Show'} the details</Details.Summary>
+	The details
+</Details>
+```
+
+`onClickOutside` is called with each such click. Calling the event's `preventDefault()` there keeps it
+open.
+
 ## Parts given as snippets
 
 Some of Primer React's components pick their parts out of their children:
