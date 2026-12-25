@@ -37,6 +37,8 @@ export { setPortalContext } from './Portal/PortalContext.js';
 export type { PortalContext } from './Portal/PortalContext.js';
 export { registerPortalRoot } from './Portal/portalRoot.js';
 export type { PortalProps } from './Portal/types.js';
+export { ProgressBar } from './ProgressBar/index.js';
+export type { ProgressBarItemProps, ProgressBarProps } from './ProgressBar/types.js';
 export { default as Radio } from './Radio/Radio.svelte';
 export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';

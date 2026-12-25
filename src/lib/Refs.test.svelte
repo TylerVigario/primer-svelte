@@ -13,6 +13,7 @@
 		Label,
 		Link,
 		PageHeader,
+		ProgressBar,
 		Radio,
 		Select,
 		Stack,
@@ -39,6 +40,8 @@
 	let linkButton = $state<HTMLButtonElement>();
 	let pageHeader = $state<HTMLElement>();
 	let parentLink = $state<HTMLAnchorElement>();
+	let progressBar = $state<HTMLSpanElement>();
+	let progressBarItem = $state<HTMLSpanElement>();
 	let radio = $state<HTMLInputElement>();
 	let select = $state<HTMLSelectElement>();
 	let stack = $state<HTMLDivElement>();
@@ -63,6 +66,8 @@
 			linkButton,
 			pageHeader,
 			parentLink,
+			progressBar,
+			progressBarItem,
 			radio,
 			select,
 			stack,
@@ -79,6 +84,9 @@
 {#if show}
 	<Avatar src="data:," bind:ref={avatar} data-testid="avatar" />
 	<Checkbox bind:ref={checkbox} data-testid="checkbox" />
+	<ProgressBar bind:ref={progressBar} data-testid="progressBar">
+		<ProgressBar.Item bind:ref={progressBarItem} data-testid="progressBarItem" />
+	</ProgressBar>
 	<Radio bind:ref={radio} name="radio" value="one" data-testid="radio" />
 	<Select bind:ref={select} data-testid="select">
 		<Select.Option value="one">One</Select.Option>
