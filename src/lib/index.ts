@@ -12,6 +12,8 @@ export { CheckboxGroup } from './CheckboxGroup/index.js';
 export type { CheckboxGroupProps } from './CheckboxGroup/types.js';
 export { default as CounterLabel } from './CounterLabel/CounterLabel.svelte';
 export type { CounterLabelProps } from './CounterLabel/types.js';
+export { Details } from './Details/index.js';
+export type { DetailsProps } from './Details/types.js';
 export { FormControl, useFormControlForwardedProps } from './FormControl/index.js';
 export type {
 	FormControlCaptionProps,

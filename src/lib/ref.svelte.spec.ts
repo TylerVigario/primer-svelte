@@ -11,6 +11,7 @@ import {
 	BranchName,
 	Checkbox,
 	CounterLabel,
+	Details,
 	FormControl,
 	Heading,
 	Label,
@@ -32,6 +33,7 @@ type Told = Record<string, Element | null | undefined>;
 
 const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
 const label = html('<label>Label</label>');
+const summary = html('<summary>Summary</summary>');
 
 // A component as RefOf takes it. Its own type goes, as a list of them all is a union too complex for
 // TypeScript.
@@ -44,6 +46,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['BranchName', any(BranchName), {}, HTMLAnchorElement, 'BranchName'],
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
 	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
+	['Details', any(Details), { children: summary }, HTMLDetailsElement, 'Details'],
 	['FormControl', any(FormControl), { label }, HTMLDivElement, 'FormControl'],
 	['Heading', any(Heading), {}, HTMLHeadingElement, 'Heading'],
 	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
@@ -74,7 +77,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(26);
+		expect(Object.keys(refs)).toHaveLength(27);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();
