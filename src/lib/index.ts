@@ -4,6 +4,8 @@ export { default as AvatarStack } from './AvatarStack/AvatarStack.svelte';
 export type { AvatarStackProps } from './AvatarStack/types.js';
 export { default as BaseStyles } from './BaseStyles/BaseStyles.svelte';
 export type { BaseStylesProps } from './BaseStyles/types.js';
+export { default as BranchName } from './BranchName/BranchName.svelte';
+export type { BranchNameProps } from './BranchName/types.js';
 export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';

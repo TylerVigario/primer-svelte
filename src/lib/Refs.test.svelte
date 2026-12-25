@@ -6,6 +6,7 @@
 <script lang="ts">
 	import {
 		Avatar,
+		BranchName,
 		Checkbox,
 		CounterLabel,
 		FormControl,
@@ -30,6 +31,8 @@
 		$props();
 
 	let avatar = $state<HTMLImageElement>();
+	let branchName = $state<HTMLAnchorElement>();
+	let branchNameButton = $state<HTMLButtonElement>();
 	let checkbox = $state<HTMLInputElement>();
 	let counterLabel = $state<HTMLSpanElement>();
 	let formControl = $state<HTMLDivElement>();
@@ -57,6 +60,8 @@
 	$effect(() =>
 		told({
 			avatar,
+			branchName,
+			branchNameButton,
 			checkbox,
 			counterLabel,
 			formControl,
@@ -86,6 +91,10 @@
 
 {#if show}
 	<Avatar src="data:," bind:ref={avatar} data-testid="avatar" />
+	<BranchName href="#branch" bind:ref={branchName} data-testid="branchName">main</BranchName>
+	<BranchName as="button" bind:ref={branchNameButton} data-testid="branchNameButton">
+		main
+	</BranchName>
 	<Checkbox bind:ref={checkbox} data-testid="checkbox" />
 	<ProgressBar bind:ref={progressBar} data-testid="progressBar">
 		<ProgressBar.Item bind:ref={progressBarItem} data-testid="progressBarItem" />
