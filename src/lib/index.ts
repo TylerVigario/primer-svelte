@@ -58,6 +58,8 @@ export { Stack } from './Stack/index.js';
 export type { StackItemProps, StackProps } from './Stack/types.js';
 export { default as StateLabel } from './StateLabel/StateLabel.svelte';
 export type { StateLabelProps } from './StateLabel/types.js';
+export { SubNav } from './SubNav/index.js';
+export type { SubNavLinkProps, SubNavLinksProps, SubNavProps } from './SubNav/types.js';
 export { default as Text } from './Text/Text.svelte';
 export type { TextProps } from './Text/types.js';
 export { default as Truncate } from './Truncate/Truncate.svelte';

@@ -22,6 +22,7 @@ import {
 	Select,
 	Stack,
 	StateLabel,
+	SubNav,
 	Text,
 	Truncate
 } from './index.js';
@@ -62,6 +63,9 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Stack', any(Stack), {}, HTMLDivElement, 'Stack'],
 	['Stack.Item', any(Stack.Item), {}, HTMLDivElement, 'StackItem'],
 	['StateLabel', any(StateLabel), { status: 'open' }, HTMLSpanElement, 'StateLabel'],
+	['SubNav', any(SubNav), {}, HTMLElement, 'SubNav'],
+	['SubNav.Link', any(SubNav.Link), {}, HTMLAnchorElement, 'SubNav.Link'],
+	['SubNav.Links', any(SubNav.Links), {}, HTMLDivElement, 'SubNav.Links'],
 	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
 	[
 		'Truncate',
@@ -77,7 +81,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(27);
+		expect(Object.keys(refs)).toHaveLength(30);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();
