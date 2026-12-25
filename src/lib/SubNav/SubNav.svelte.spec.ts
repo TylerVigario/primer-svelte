@@ -254,6 +254,8 @@ describe("SubNav, beyond Primer's tests", () => {
 		expect(rule.style.color.toLowerCase()).toBe('highlighttext');
 		expect(rule.style.backgroundColor.toLowerCase()).toBe('highlight');
 		expect(rule.style.borderTopColor.toLowerCase()).toBe('highlight');
-		expect(rule.style.getPropertyValue('forced-color-adjust')).toBe('none');
+		// Safari has no such property, and drops the declaration.
+		const adjust = CSS.supports('forced-color-adjust', 'none') ? 'none' : '';
+		expect(rule.style.getPropertyValue('forced-color-adjust')).toBe(adjust);
 	});
 });
