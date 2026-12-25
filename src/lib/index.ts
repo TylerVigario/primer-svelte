@@ -32,6 +32,8 @@ export type {
 	PageHeaderTitleAreaProps,
 	PageHeaderTitleProps
 } from './PageHeader/types.js';
+export { default as Pagination } from './Pagination/Pagination.svelte';
+export type { PageProps, PaginationProps } from './Pagination/types.js';
 export { default as Portal } from './Portal/Portal.svelte';
 export { setPortalContext } from './Portal/PortalContext.js';
 export type { PortalContext } from './Portal/PortalContext.js';
