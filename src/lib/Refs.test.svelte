@@ -20,6 +20,7 @@
 		Select,
 		Stack,
 		StateLabel,
+		SubNav,
 		Text,
 		Truncate
 	} from './index.js';
@@ -53,6 +54,9 @@
 	let stack = $state<HTMLDivElement>();
 	let stackItem = $state<HTMLLIElement>();
 	let stateLabel = $state<HTMLSpanElement>();
+	let subNav = $state<HTMLElement>();
+	let subNavLink = $state<HTMLAnchorElement>();
+	let subNavLinks = $state<HTMLDivElement>();
 	let text = $state<HTMLSpanElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
@@ -83,6 +87,9 @@
 			stack,
 			stackItem,
 			stateLabel,
+			subNav,
+			subNavLink,
+			subNavLinks,
 			text,
 			title,
 			titleArea,
@@ -117,6 +124,11 @@
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
 	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
 	<StateLabel status="open" bind:ref={stateLabel} data-testid="stateLabel">Open</StateLabel>
+	<SubNav bind:ref={subNav} data-testid="subNav">
+		<SubNav.Links bind:ref={subNavLinks} data-testid="subNavLinks">
+			<SubNav.Link href="#sub" bind:ref={subNavLink} data-testid="subNavLink">Link</SubNav.Link>
+		</SubNav.Links>
+	</SubNav>
 	<Text bind:ref={text} data-testid="text">Text</Text>
 	<Truncate title="Text" bind:ref={truncate} data-testid="truncate">Text</Truncate>
 	<Truncate as={Link} title="Text" bind:ref={truncateLink} data-testid="truncateLink">
