@@ -52,6 +52,8 @@ export { default as Spinner } from './Spinner/Spinner.svelte';
 export type { SpinnerProps } from './Spinner/types.js';
 export { Stack } from './Stack/index.js';
 export type { StackItemProps, StackProps } from './Stack/types.js';
+export { default as StateLabel } from './StateLabel/StateLabel.svelte';
+export type { StateLabelProps } from './StateLabel/types.js';
 export { default as Text } from './Text/Text.svelte';
 export type { TextProps } from './Text/types.js';
 export { default as Truncate } from './Truncate/Truncate.svelte';
