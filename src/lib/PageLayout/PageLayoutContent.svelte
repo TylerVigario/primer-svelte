@@ -19,6 +19,7 @@
 -->
 <script lang="ts">
 	import { getResponsiveAttributes } from '../internal/utils/getResponsiveAttributes.js';
+	import { getPageLayoutContext } from './PageLayoutContext.js';
 	import type { PageLayoutContentProps } from './types.js';
 
 	let {
@@ -33,6 +34,8 @@
 		style,
 		'data-component': dataComponent = 'PageLayout.Content'
 	}: PageLayoutContentProps = $props();
+
+	const layout = getPageLayoutContext();
 </script>
 
 <svelte:element
@@ -42,6 +45,7 @@
 	data-component={dataComponent}
 	{style}
 	class={['ContentWrapper', className]}
+	data-dragging={layout?.paneDragging || undefined}
 	{...getResponsiveAttributes('is-hidden', hidden)}
 >
 	<div class="Content" data-width={width} data-padding={padding}>
@@ -65,6 +69,12 @@
 		flex-basis: 0;
 		flex-grow: 1;
 		flex-shrink: 1;
+
+		/* While the pane is being resized. */
+		&:where([data-dragging]) {
+			contain: layout style paint;
+			pointer-events: none;
+		}
 
 		&:where([data-is-hidden='true']) {
 			display: none;

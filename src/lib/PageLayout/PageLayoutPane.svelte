@@ -4,8 +4,7 @@
 	github.com/primer/react, with the viewport ranges from @primer/primitives'
 	functional/size/viewport.css written out where they are used, as Primer's build writes them.
 
-	It leaves out resizing: `resizable`, `minWidth`, `widthStorageKey`, `currentWidth` and
-	`onResizeEnd`.
+	It leaves out nothing.
 
 	It departs from Primer in that:
 	- its ref is a bindable prop, where React forwards a ref.
@@ -17,9 +16,12 @@
 	  side.
 	- hidden on regular viewports and not on wide ones, it is drawn on wide ones, where Primer's stays
 	  hidden.
+	- it is resized as said in usePaneWidth.svelte.ts and DragHandle.svelte: its `currentWidth` can be
+	  bound, and it does right what Primer's gets wrong.
 	- it notices content that comes to overflow it later, as said in useOverflow.svelte.ts.
 	- its spacing and its named widths come from its stylesheet, as said in PageLayout.svelte. Its
-	  style attribute has its offset and its custom width only, when it is given them.
+	  style attribute has its offset only, and its Pane's what `width`, `minWidth` and resizing make
+	  of its width.
 	- its classes are PaneWrapper and Pane, where Primer's CSS modules give them hashed names, and
 	  Svelte adds its scoping class, which makes each rule one class more specific.
 -->
@@ -34,9 +36,12 @@
 		getResponsiveAttributes,
 		isResponsiveValue
 	} from '../internal/utils/getResponsiveAttributes.js';
+	import DragHandle from './DragHandle.svelte';
 	import HorizontalDivider from './HorizontalDivider.svelte';
+	import { getPageLayoutContext } from './PageLayoutContext.js';
 	import { regionAttributes } from './regionAttributes.js';
 	import type { PageLayoutPaneProps } from './types.js';
+	import { besidePane, defaultMinWidth, usePaneWidth } from './usePaneWidth.svelte.js';
 	import VerticalDivider from './VerticalDivider.svelte';
 	import { withNarrow } from './withNarrow.js';
 
@@ -46,6 +51,11 @@
 		position: responsivePosition = 'end',
 		positionWhenNarrow = 'inherit',
 		width = 'medium',
+		minWidth = defaultMinWidth,
+		resizable = false,
+		widthStorageKey = 'paneWidth',
+		onResizeEnd,
+		currentWidth = $bindable(),
 		padding = 'none',
 		divider: responsiveDivider = 'none',
 		dividerWhenNarrow = 'inherit',
@@ -72,6 +82,37 @@
 
 	let pane: HTMLDivElement | null | undefined = $state();
 	const overflow = useOverflow(() => pane);
+
+	const paneWidth = usePaneWidth(
+		{
+			get width() {
+				return width;
+			},
+			get minWidth() {
+				return minWidth;
+			},
+			get resizable() {
+				return resizable;
+			},
+			get widthStorageKey() {
+				return widthStorageKey;
+			},
+			get onResizeEnd() {
+				return onResizeEnd;
+			},
+			get currentWidth() {
+				return currentWidth;
+			},
+			set currentWidth(next) {
+				currentWidth = next;
+			}
+		},
+		besidePane
+	);
+
+	// Whether it is being resized, which its layout is told of as well.
+	const layout = getPageLayoutContext();
+	let isDragging = $state(false);
 </script>
 
 <div
@@ -100,8 +141,10 @@
 		class="Pane"
 		data-component={dataComponent}
 		data-width={typeof width === 'object' ? 'custom' : width}
+		data-resizable={resizable || undefined}
+		data-dragging={isDragging || undefined}
 		data-padding={padding}
-		style={typeof width === 'object' ? `--pane-width-custom:${width.default}` : undefined}
+		style={paneWidth.style}
 	>
 		{@render children?.()}
 	</div>
@@ -109,13 +152,34 @@
 		variant={isResponsiveValue(divider)
 			? {
 					narrow: 'none',
-					regular: divider.regular || 'none',
-					wide: divider.wide || divider.regular || 'none'
+					regular: resizable ? 'line' : divider.regular || 'none',
+					wide: resizable ? 'line' : divider.wide || divider.regular || 'none'
 				}
-			: { narrow: 'none', regular: divider }}
+			: { narrow: 'none', regular: resizable ? 'line' : divider }}
 		{position}
 		class="PaneVerticalDivider"
-	/>
+	>
+		{#if resizable}
+			<DragHandle
+				aria-valuemin={paneWidth.min}
+				aria-valuemax={paneWidth.max}
+				aria-valuenow={paneWidth.current}
+				onDragStart={(clientX: number, handle: HTMLElement) =>
+					paneWidth.start(clientX, pane!, handle)}
+				onDrag={(value: number, isKeyboard: boolean) =>
+					isKeyboard ? paneWidth.widenBy(value) : paneWidth.dragTo(value)}
+				onDragEnd={paneWidth.end}
+				ondblclick={paneWidth.reset}
+				bind:dragging={
+					() => isDragging,
+					(dragging) => {
+						isDragging = dragging;
+						if (layout) layout.paneDragging = dragging;
+					}
+				}
+			/>
+		{/if}
+	</VerticalDivider>
 </div>
 
 <style>
@@ -235,20 +299,40 @@
 			overflow: auto;
 		}
 
+		&:where([data-resizable]) {
+			--pane-min-width: 256px;
+			--pane-max-width: calc(100vw - var(--pane-max-width-diff));
+
+			width: 100%;
+
+			@media screen and (min-width: 768px) {
+				width: clamp(var(--pane-min-width), var(--pane-width), var(--pane-max-width));
+			}
+		}
+
+		&:where([data-dragging]) {
+			contain: layout style paint;
+			pointer-events: none;
+		}
+
 		&:where([data-width='small']) {
 			--pane-width-size: var(--pane-width-small);
+			--pane-width: 256px;
 		}
 
 		&:where([data-width='medium']) {
 			--pane-width-size: var(--pane-width-medium);
+			--pane-width: 296px;
 		}
 
 		&:where([data-width='large']) {
 			--pane-width-size: var(--pane-width-large);
+			--pane-width: 320px;
 		}
 
 		&:where([data-width='custom']) {
 			--pane-width-size: var(--pane-width-custom);
+			--pane-width: var(--pane-width-custom);
 		}
 
 		&:where([data-padding='none']) {

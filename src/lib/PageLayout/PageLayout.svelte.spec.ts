@@ -1,6 +1,6 @@
 // @primer/react 38.50.0's own tests (packages/react/src/PageLayout/PageLayout.test.tsx), case by case,
-// but for those of what the port leaves out, and tests of the markup, of the stylesheet, beside
-// Primer's own, and of where the port departs from Primer.
+// but for those of resizing, which are in PageLayoutResize.svelte.spec.ts, and tests of the markup, of
+// the stylesheet, beside Primer's own, and of where the port departs from Primer.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
 import { flushSync, hydrate, unmount } from 'svelte';
@@ -208,9 +208,14 @@ describe('PageLayout', () => {
 
 describe("PageLayout, beyond Primer's tests", () => {
 	it.each(Object.entries(layouts))("draws Primer's markup: %s", async (shape, props) => {
+		// So that the widths it is given fit in it.
+		await page.viewport(1600, 800);
 		const { container } = await draw(props);
-		expect(withSortedAttributes(asDrawn(container.innerHTML))).toBe(
-			withSortedAttributes(asPorted(primerMarkup[shape]))
+		// The server doesn't know the viewport the maximum comes from, and says 600.
+		const withoutMaximum = (markup: string) =>
+			withSortedAttributes(markup).replace(/ aria-valuemax="\d+"/g, '');
+		expect(withoutMaximum(asDrawn(container.innerHTML))).toBe(
+			withoutMaximum(asPorted(primerMarkup[shape]))
 		);
 	});
 

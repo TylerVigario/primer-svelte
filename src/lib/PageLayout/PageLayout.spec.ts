@@ -38,9 +38,15 @@ describe('PageLayout, drawn on the server', () => {
 		await expect(body).toMatchFileSnapshot('../../testing/PageLayout.server.txt');
 	});
 
+	it('draws a layout with a pane that can be resized', async () => {
+		const { body } = render(PageLayoutCases, { props: layouts.resizable });
+		await expect(body).toMatchFileSnapshot('../../testing/PageLayoutResizable.server.txt');
+	});
+
 	it('has no style attribute of its own, which a Content Security Policy may refuse', () => {
 		const { body } = render(PageLayoutCases, { props: layouts.large });
 		expect(body).toContain('data-padding="normal"');
 		expect(body).not.toContain('style=');
+		expect(render(PageLayoutCases, { props: layouts.bothResizable }).body).not.toContain('style=');
 	});
 });

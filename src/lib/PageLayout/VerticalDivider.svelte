@@ -20,9 +20,9 @@
 -->
 <script lang="ts">
 	import { getResponsiveAttributes } from '../internal/utils/getResponsiveAttributes.js';
-	import type { DividerProps } from './types.js';
+	import type { VerticalDividerProps } from './types.js';
 
-	let { variant = 'none', class: className, position }: DividerProps = $props();
+	let { variant = 'none', class: className, position, children }: VerticalDividerProps = $props();
 </script>
 
 <div
@@ -30,7 +30,9 @@
 	data-component="PageLayout.VerticalDivider"
 	{...getResponsiveAttributes('variant', variant)}
 	{...getResponsiveAttributes('position', position)}
-></div>
+>
+	{@render children?.()}
+</div>
 
 <style>
 	.VerticalDivider {
