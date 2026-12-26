@@ -372,7 +372,9 @@ describe("resizing a PageLayout, beyond Primer's tests", () => {
 		await draw('Pane', { position: 'start', onResizeEnd });
 		await userEvent.dragAndDrop(slider(), document.querySelector('.ContentWrapper')!, {
 			sourcePosition: { x: 2, y: 5 },
-			targetPosition: { x: 200, y: 5 }
+			targetPosition: { x: 200, y: 5 },
+			// The content takes no pointer while the pane is dragged, which Playwright would wait for.
+			force: true
 		});
 		expect(onResizeEnd).toHaveBeenCalledTimes(1);
 		const width = widthOf('Pane');
@@ -410,10 +412,10 @@ describe("resizing a PageLayout, beyond Primer's tests", () => {
 			const { opacity, backgroundColor } = getComputedStyle(slider(), '::before');
 			return [opacity, backgroundColor];
 		};
-		const { cursor, touchAction, userSelect } = getComputedStyle(slider());
+		const { cursor, touchAction } = getComputedStyle(slider());
 		expect([cursor, touchAction]).toEqual(['col-resize', 'none']);
-		// Safari has it under its own name only.
-		expect(userSelect ?? 'none').toBe('none');
+		// Safari has it under this name only.
+		expect(getComputedStyle(slider()).getPropertyValue('-webkit-user-select')).toBe('none');
 		const [opacity, colour] = look();
 		expect(opacity).toBe('0');
 		await userEvent.hover(slider());

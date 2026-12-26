@@ -115,6 +115,7 @@
 
 		/* Prevent touch scrolling and text selection during drag */
 		touch-action: none;
+		-webkit-user-select: none;
 		user-select: none;
 
 		&:where([data-dragging]) {
