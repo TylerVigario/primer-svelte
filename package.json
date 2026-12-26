@@ -38,6 +38,10 @@
 			"types": "./dist/index.d.ts",
 			"svelte": "./dist/index.js"
 		},
+		"./experimental": {
+			"types": "./dist/experimental/index.d.ts",
+			"svelte": "./dist/experimental/index.js"
+		},
 		"./octicons": {
 			"types": "./dist/octicons/index.d.ts",
 			"svelte": "./dist/octicons/index.js"
