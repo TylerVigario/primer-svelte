@@ -21,6 +21,7 @@
 		Radio,
 		Select,
 		SkeletonBox,
+		SplitPageLayout,
 		Stack,
 		StateLabel,
 		SubNav,
@@ -59,6 +60,8 @@
 	let radio = $state<HTMLInputElement>();
 	let select = $state<HTMLSelectElement>();
 	let sidebar = $state<HTMLDivElement>();
+	let splitPane = $state<HTMLDivElement>();
+	let splitSidebar = $state<HTMLDivElement>();
 	let skeletonAvatar = $state<HTMLDivElement>();
 	let skeletonBox = $state<HTMLDivElement>();
 	let skeletonText = $state<HTMLDivElement>();
@@ -100,6 +103,8 @@
 			radio,
 			select,
 			sidebar,
+			splitPane,
+			splitSidebar,
 			skeletonAvatar,
 			skeletonBox,
 			skeletonText,
@@ -151,6 +156,8 @@
 	<SkeletonBox bind:ref={skeletonBox} data-testid="skeletonBox" />
 	<SkeletonText bind:ref={skeletonText} data-testid="skeletonText" />
 	<StateLabel status="open" bind:ref={stateLabel} data-testid="stateLabel">Open</StateLabel>
+	<SplitPageLayout.Pane bind:ref={splitPane} data-component="splitPane" />
+	<SplitPageLayout.Sidebar bind:ref={splitSidebar} data-component="splitSidebar" />
 	<SubNav bind:ref={subNav} data-testid="subNav">
 		<SubNav.Links bind:ref={subNavLinks} data-testid="subNavLinks">
 			<SubNav.Link href="#sub" bind:ref={subNavLink} data-testid="subNavLink">Link</SubNav.Link>

@@ -121,7 +121,7 @@ export type CustomWidthOptions = {
 
 export type PaneWidth = 'small' | 'medium' | 'large';
 
-/** A named size, or an object with the width in its `default`. */
+/** A named size, or an object with the width in its `default`, and the bounds of a resizable one. */
 export type PaneWidthValue = PaneWidth | CustomWidthOptions;
 
 export type PageLayoutPaneProps = {

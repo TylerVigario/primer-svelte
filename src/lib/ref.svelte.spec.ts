@@ -23,6 +23,7 @@ import {
 	Radio,
 	Select,
 	SkeletonBox,
+	SplitPageLayout,
 	Stack,
 	StateLabel,
 	SubNav,
@@ -74,6 +75,14 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Stack', any(Stack), {}, HTMLDivElement, 'Stack'],
 	['Stack.Item', any(Stack.Item), {}, HTMLDivElement, 'StackItem'],
 	['StateLabel', any(StateLabel), { status: 'open' }, HTMLSpanElement, 'StateLabel'],
+	['SplitPageLayout.Pane', any(SplitPageLayout.Pane), {}, HTMLDivElement, 'SplitPageLayout.Pane'],
+	[
+		'SplitPageLayout.Sidebar',
+		any(SplitPageLayout.Sidebar),
+		{},
+		HTMLDivElement,
+		'SplitPageLayout.Sidebar'
+	],
 	['SubNav', any(SubNav), {}, HTMLElement, 'SubNav'],
 	['SubNav.Link', any(SubNav.Link), {}, HTMLAnchorElement, 'SubNav.Link'],
 	['SubNav.Links', any(SubNav.Links), {}, HTMLDivElement, 'SubNav.Links'],
@@ -93,7 +102,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(38);
+		expect(Object.keys(refs)).toHaveLength(40);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`

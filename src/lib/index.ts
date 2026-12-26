@@ -67,6 +67,15 @@ export { default as SkeletonBox } from './Skeleton/SkeletonBox.svelte';
 export type { SkeletonBoxProps } from './Skeleton/types.js';
 export { default as Spinner } from './Spinner/Spinner.svelte';
 export type { SpinnerProps } from './Spinner/types.js';
+export { SplitPageLayout } from './SplitPageLayout/index.js';
+export type {
+	SplitPageLayoutContentProps,
+	SplitPageLayoutFooterProps,
+	SplitPageLayoutHeaderProps,
+	SplitPageLayoutPaneProps,
+	SplitPageLayoutProps,
+	SplitPageLayoutSidebarProps
+} from './SplitPageLayout/types.js';
 export { Stack } from './Stack/index.js';
 export type { StackItemProps, StackProps } from './Stack/types.js';
 export { default as StateLabel } from './StateLabel/StateLabel.svelte';
