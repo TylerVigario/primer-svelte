@@ -119,11 +119,15 @@ export const skeletonTexts: Record<
 	fraction: { lines: 2.5 }
 };
 
+// The class Primer's CSS modules give what holds several lines.
+const wrapper = 'prc-SkeletonText-SkeletonTextWrapper-gfaKQ';
+
 // The markup of one that has a max-width in its style and no maxWidth, with the max-width, which
 // Primer drops.
 function withMaxWidth(markup: string, shape: string) {
 	if (shape === 'styleMaxWidth') return markup.replace('width:100%', 'width:100%;max-width:200px');
-	if (shape === 'twoStyleMaxWidth') return markup.replace('>', ' style="max-width:200px">');
+	if (shape === 'twoStyleMaxWidth')
+		return markup.replace(`${wrapper}"`, `${wrapper}" style="max-width:200px"`);
 	return markup;
 }
 
@@ -133,7 +137,7 @@ export function asPorted(shape: keyof typeof primerMarkup) {
 	return withStylesInOrder(
 		withMaxWidth(primerMarkup[shape], shape)
 			.replaceAll('prc-SkeletonText-SkeletonText--DvUT prc-Skeleton-skeleton-Hkezl', 'SkeletonText')
-			.replace('prc-SkeletonText-SkeletonTextWrapper-gfaKQ', 'SkeletonTextWrapper')
+			.replace(wrapper, 'SkeletonTextWrapper')
 	);
 }
 
