@@ -2,9 +2,12 @@
 // Primer's stylesheet with the port.
 import primerStyles from './PageLayoutPrimer.css?raw';
 
-/** Primer's stylesheet, to put in the page for its markup. */
+/**
+ * Primer's stylesheet, to put in the page for its markup, but for the height of the sidebar's wrapper,
+ * which PageLayoutSidebar.svelte departs from: several of Primer's stories set it to auto, too.
+ */
 export const primerSheet = Object.assign(document.createElement('style'), {
-	textContent: primerStyles
+	textContent: primerStyles.replace(/(SidebarWrapper-[\w-]+\s*\{[^{}]*?)height:\s*100%;?/, '$1')
 });
 
 // Every property Primer's stylesheet sets, but the custom ones.

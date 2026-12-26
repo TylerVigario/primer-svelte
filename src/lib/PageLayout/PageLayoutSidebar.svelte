@@ -11,6 +11,8 @@
 	- its ref is a bindable prop, where React forwards a ref.
 	- its gap is on the side of the content in right-to-left text too, where Primer's is on the other
 	  side.
+	- it is as tall as the layout, also one that is as tall as what is in it, where Primer's is then only
+	  as tall as its own content.
 	- full screen on narrow viewports, it has no gap, where Primer's keeps it, so that one at the end
 	  is pushed past the edge of the screen by it.
 	- hidden on regular viewports and not on wide ones, it is drawn on wide ones, where Primer's stays
@@ -165,7 +167,6 @@
 		display: flex;
 		flex-direction: row;
 		flex-shrink: 0;
-		height: 100%;
 
 		&:where([data-is-hidden='true']) {
 			display: none;

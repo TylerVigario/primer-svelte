@@ -191,6 +191,31 @@ describe("PageLayout, beyond Primer's tests", () => {
 		);
 	});
 
+	it.each([
+		['as tall as what is in it', undefined],
+		['with a height', 'height: 900px'],
+		['with a least height', 'min-height: 900px']
+	])('has a sidebar as tall as a layout %s', async (_, style) => {
+		const { part } = await draw({ ...all, sidebar: { divider: 'line' } });
+		const root = part('PageLayoutRoot');
+		if (style) root.style.cssText = style;
+		const { paddingTop, paddingBottom, height } = styleOf(root);
+		const inside = parseFloat(height) - parseFloat(paddingTop) - parseFloat(paddingBottom);
+		expect(inside).toBeGreaterThan(60);
+		for (const name of ['SidebarWrapper', 'Sidebar', 'SidebarVerticalDivider'])
+			expect(part(name).getBoundingClientRect().height, name).toBeCloseTo(inside, 0);
+	});
+
+	it('scrolls a sidebar with more in it than a layout with a height has room for', async () => {
+		const { part } = await draw({ ...all, sidebar: { 'aria-label': 'Sidebar' } });
+		part('PageLayoutRoot').style.height = '300px';
+		part('Sidebar').append(
+			Object.assign(document.createElement('div'), { style: 'height: 2000px' })
+		);
+		expect(part('Sidebar').getBoundingClientRect().height).toBeLessThan(300);
+		expect(part('Sidebar').scrollHeight).toBeGreaterThan(2000);
+	});
+
 	describe("beside Primer's own markup and stylesheet", () => {
 		// Where the port departs from Primer, in the viewports that show it.
 		const departs = (shape: string, width: number) =>
