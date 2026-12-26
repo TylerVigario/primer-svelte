@@ -6,6 +6,9 @@
 
 	It leaves out a component as `as`. Svelte draws an element by its name.
 
+	It departs from Primer in that a part hidden on regular viewports and not on wide ones is drawn on
+	wide ones, as said in hiddenDataAttributes.ts, where Primer's stays hidden.
+
 	It departs from Primer where Svelte needs it to:
 	- Its ref is a bindable prop, where React forwards a ref.
 	- Its root has no data-title-size-variant, data-has-nav or data-nav-hidden attributes, which
@@ -277,7 +280,20 @@
 
 		@media (min-width: 48rem) {
 			&[data-has-border='true']:where(
-					:has(> :global([data-component='PH_Navigation'][data-hidden-regular]))
+					:has(
+						> :global(
+							[data-component='PH_Navigation'][data-hidden-regular]:not([data-hidden-wide='false'])
+						)
+					)
+				) {
+				border-block-end: var(--borderWidth-thin) solid var(--borderColor-default);
+				padding-block-end: var(--base-size-8);
+			}
+		}
+
+		@media (min-width: 48rem) and (max-width: calc(87.5rem - 0.02px)) {
+			&[data-has-border='true']:where(
+					:has(> :global([data-component='PH_Navigation'][data-hidden-wide='false']))
 				) {
 				border-block-end: var(--borderWidth-thin) solid var(--borderColor-default);
 				padding-block-end: var(--base-size-8);
@@ -286,7 +302,7 @@
 
 		@media (min-width: 87.5rem) {
 			&[data-has-border='true']:where(
-					:has(> :global([data-component='PH_Navigation'][data-hidden-wide]))
+					:has(> :global([data-component='PH_Navigation'][data-hidden-wide='true']))
 				) {
 				border-block-end: var(--borderWidth-thin) solid var(--borderColor-default);
 				padding-block-end: var(--base-size-8);
@@ -311,13 +327,19 @@
 			}
 		}
 
-		& :global([data-hidden-regular]) {
+		& :global([data-hidden-regular]:where(:not([data-hidden-wide='false']))) {
 			@media (min-width: 48rem) {
 				display: none;
 			}
 		}
 
-		& :global([data-hidden-wide]) {
+		& :global([data-hidden-wide='false']) {
+			@media (min-width: 48rem) and (max-width: calc(87.5rem - 0.02px)) {
+				display: none;
+			}
+		}
+
+		& :global([data-hidden-wide='true']) {
 			@media (min-width: 87.5rem) {
 				display: none;
 			}

@@ -3,6 +3,10 @@
 //
 // It leaves out the prefix Primer gives it to copy Navigation's hidden attributes onto the root,
 // which the port's stylesheet reads from Navigation itself.
+//
+// It departs from Primer in that what is hidden on regular viewports and not on wide ones has a
+// `data-hidden-wide` of "false", by which the port's stylesheet draws it on wide ones. Primer's says
+// nothing of it, and stays hidden.
 import {
 	areAllValuesTheSame,
 	haveRegularAndWideSameValue
@@ -32,8 +36,10 @@ export function getHiddenDataAttributes(
 			'narrow' in responsiveValue ? { [narrow]: responsiveValue.narrow || undefined } : {};
 		const regularMediaQuery =
 			'regular' in responsiveValue ? { [regular]: responsiveValue.regular || undefined } : {};
-		const wideMediaQuery =
-			'wide' in responsiveValue ? { [wide]: responsiveValue.wide || undefined } : {};
+		// `false` only where it undoes `regular`, which hides on wide viewports too.
+		const onWide =
+			responsiveValue.wide || (responsiveValue.regular ? responsiveValue.wide : undefined);
+		const wideMediaQuery = 'wide' in responsiveValue ? { [wide]: onWide } : {};
 
 		// check if all values are the same - this is not a recommended practice but we still should check for it
 		if (areAllValuesTheSame(responsiveValue)) {
