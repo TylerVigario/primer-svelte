@@ -88,6 +88,14 @@ describe('Token', () => {
 		await expect.element(page.getByRole('button')).toBeInTheDocument();
 	});
 
+	it('keeps its remove button from being selected with the text around it', async () => {
+		const { root } = await draw({ onRemove: vi.fn() });
+		const style = getComputedStyle(part(root, 'TokenButton'));
+		expect(style.userSelect).toBe('none');
+		// Safari before 27.3 has only this name for it.
+		expect(style.getPropertyValue('-webkit-user-select')).toBe('none');
+	});
+
 	it('renders button inside the token when the token also has a remove button', async () => {
 		await draw({ as: 'button', onRemove: vi.fn() });
 		expect(page.getByRole('button', { name: /^token/ }).element().tagName).toBe('BUTTON');

@@ -260,6 +260,7 @@
 		color: currentColor;
 		text-decoration: none;
 		cursor: pointer;
+		-webkit-user-select: none;
 		user-select: none;
 		background-color: transparent;
 		border: 0;

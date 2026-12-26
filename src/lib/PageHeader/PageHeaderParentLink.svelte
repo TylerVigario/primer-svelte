@@ -101,6 +101,7 @@
 			font-size: inherit;
 			white-space: nowrap;
 			cursor: pointer;
+			-webkit-user-select: none;
 			user-select: none;
 			background-color: transparent;
 			border: 0;
