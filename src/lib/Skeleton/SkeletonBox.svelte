@@ -19,6 +19,7 @@
 -->
 <script lang="ts">
 	import { untrack } from 'svelte';
+	import { getSizeDeclarations } from '../internal/utils/getSizeDeclarations.js';
 	import type { SkeletonBoxProps } from './types.js';
 
 	let {
@@ -52,19 +53,14 @@
 
 		return () => clearTimeout(timeoutId);
 	});
-
-	const size = $derived(
-		Object.entries({ height, width })
-			.filter(([, value]) => value || value === 0)
-			.map(([name, value]) => `${name}:${typeof value === 'number' ? `${value}px` : value}`)
-	);
 </script>
 
 {#if isVisible}
 	<div
 		bind:this={ref}
 		class={[className, 'SkeletonBox']}
-		style={[...size, style].filter(Boolean).join(';') || undefined}
+		style={[...getSizeDeclarations({ height, width }), style].filter(Boolean).join(';') ||
+			undefined}
 		{...rest}
 		data-component={dataComponent ?? 'SkeletonBox'}
 	>

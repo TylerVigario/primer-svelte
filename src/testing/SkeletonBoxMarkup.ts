@@ -66,7 +66,7 @@ export const skeletonBoxes: Record<
 
 // The markup with each style attribute's declarations in order of name, as a browser that reads them
 // has them: the last of each name, and a length of 0 in pixels.
-function withStylesInOrder(markup: string) {
+export function withStylesInOrder(markup: string) {
 	return markup.replace(/ style="([^"]*)"/g, (_, style: string) => {
 		const declarations = new Map(
 			style

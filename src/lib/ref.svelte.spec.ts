@@ -28,6 +28,7 @@ import {
 	Token,
 	Truncate
 } from './index.js';
+import { SkeletonText } from './experimental/index.js';
 import type { AnyComponent } from '../testing/AnyComponent.js';
 import RefOf from './RefOf.test.svelte';
 import Refs from './Refs.test.svelte';
@@ -63,6 +64,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Radio', any(Radio), { name: 'radio', value: 'one' }, HTMLInputElement, 'Radio'],
 	['Select', any(Select), {}, HTMLSelectElement, 'Select'],
 	['SkeletonBox', any(SkeletonBox), {}, HTMLDivElement, 'SkeletonBox'],
+	['SkeletonText', any(SkeletonText), {}, HTMLDivElement, 'SkeletonText'],
 	['Stack', any(Stack), {}, HTMLDivElement, 'Stack'],
 	['Stack.Item', any(Stack.Item), {}, HTMLDivElement, 'StackItem'],
 	['StateLabel', any(StateLabel), { status: 'open' }, HTMLSpanElement, 'StateLabel'],
@@ -85,7 +87,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(33);
+		expect(Object.keys(refs)).toHaveLength(34);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();

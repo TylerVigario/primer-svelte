@@ -26,6 +26,7 @@
 		Token,
 		Truncate
 	} from './index.js';
+	import { SkeletonText } from './experimental/index.js';
 	import { AlertIcon } from './octicons/index.js';
 
 	let {
@@ -54,6 +55,7 @@
 	let radio = $state<HTMLInputElement>();
 	let select = $state<HTMLSelectElement>();
 	let skeletonBox = $state<HTMLDivElement>();
+	let skeletonText = $state<HTMLDivElement>();
 	let stack = $state<HTMLDivElement>();
 	let stackItem = $state<HTMLLIElement>();
 	let stateLabel = $state<HTMLSpanElement>();
@@ -90,6 +92,7 @@
 			radio,
 			select,
 			skeletonBox,
+			skeletonText,
 			stack,
 			stackItem,
 			stateLabel,
@@ -132,6 +135,7 @@
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
 	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
 	<SkeletonBox bind:ref={skeletonBox} data-testid="skeletonBox" />
+	<SkeletonText bind:ref={skeletonText} data-testid="skeletonText" />
 	<StateLabel status="open" bind:ref={stateLabel} data-testid="stateLabel">Open</StateLabel>
 	<SubNav bind:ref={subNav} data-testid="subNav">
 		<SubNav.Links bind:ref={subNavLinks} data-testid="subNavLinks">

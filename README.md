@@ -78,6 +78,20 @@ An icon sets no `style` attribute: `verticalAlign` is applied by the
 component's stylesheet. So icons keep their alignment under a Content Security
 Policy that refuses inline styles.
 
+## Experimental components
+
+Some of Primer React's components are only in its
+[`experimental` entry](https://github.com/primer/react/blob/main/packages/react/src/experimental/index.ts),
+as Primer may still change them. They are in an entry of that name here too:
+
+```svelte
+<script>
+	import { SkeletonText } from '@tylervigario/primer-svelte/experimental';
+</script>
+
+<SkeletonText lines={3} />
+```
+
 ## Reaching an element
 
 Where a Primer React component takes a `ref`, the component here has a `ref` to bind, which holds
