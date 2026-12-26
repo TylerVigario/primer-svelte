@@ -10,8 +10,8 @@ import Spinner from './Spinner.svelte';
 import type { SpinnerProps } from './types.js';
 
 async function draw(props: SpinnerProps = {}) {
-	const { container, unmount } = await render(Spinner, props);
-	return { container, unmount, svg: () => container.querySelector('svg') };
+	const { container, rerender, unmount } = await render(Spinner, props);
+	return { container, rerender, unmount, svg: () => container.querySelector('svg') };
 }
 
 describe('Spinner', () => {
@@ -185,5 +185,42 @@ describe('Spinner', () => {
 				expect(document.querySelector('svg')).toBeNull();
 			}
 		);
+
+		it.each([undefined, false, 0])(
+			'is drawn at once when its delay becomes %s while it waits, in step with every other',
+			async (delay) => {
+				const { rerender, svg } = await draw({ delay: 'short' });
+				vi.advanceTimersByTime(100);
+				flushSync();
+				expect(svg()).toBeNull();
+				await rerender({ delay });
+				expect(svg()).toBeInTheDocument();
+				expect(vi.getTimerCount()).toBe(0);
+				const other = await draw();
+				expect(svg()!.style.animationDelay).toBe(other.svg()!.style.animationDelay);
+			}
+		);
+
+		it('stays once it is drawn, whatever its delay becomes', async () => {
+			const { rerender, svg } = await draw();
+			const drawn = svg()!;
+			for (const delay of ['short', undefined] as const) {
+				await rerender({ delay });
+				vi.advanceTimersByTime(350);
+				flushSync();
+				expect(svg()).toBe(drawn);
+			}
+		});
+
+		it('keeps its step when its delay is taken away once it is drawn', async () => {
+			const { rerender, svg } = await draw({ delay: 'short' });
+			vi.advanceTimersByTime(300);
+			flushSync();
+			const { animationDelay } = svg()!.style;
+			expect(animationDelay).not.toBe('');
+			vi.advanceTimersByTime(130);
+			await rerender({ delay: undefined });
+			expect(svg()!.style.animationDelay).toBe(animationDelay);
+		});
 	});
 });
