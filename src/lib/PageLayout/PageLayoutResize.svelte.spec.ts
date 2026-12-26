@@ -414,7 +414,7 @@ describe("resizing a PageLayout, beyond Primer's tests", () => {
 		};
 		const { cursor, touchAction } = getComputedStyle(slider());
 		expect([cursor, touchAction]).toEqual(['col-resize', 'none']);
-		// Safari has it under this name only.
+		// Safari before 27.3 has only this name for it.
 		expect(getComputedStyle(slider()).getPropertyValue('-webkit-user-select')).toBe('none');
 		const [opacity, colour] = look();
 		expect(opacity).toBe('0');

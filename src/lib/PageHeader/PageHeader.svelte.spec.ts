@@ -684,6 +684,14 @@ describe('PageHeader, drawn', () => {
 		expect(getComputedStyle(heading).marginTop).toBe('0px');
 	});
 
+	it('keeps the text of a ParentLink drawn as a button from being selected', async () => {
+		const link = await draw(['ParentLink', { as: 'button', type: 'button' }, 'Up']);
+		const style = getComputedStyle(link);
+		expect(style.userSelect).toBe('none');
+		// Safari before 27.3 has only this name for it.
+		expect(style.getPropertyValue('-webkit-user-select')).toBe('none');
+	});
+
 	it('draws the ParentLink as a muted Link, its arrow and text in a row', async () => {
 		const root = await draw([
 			'Root',

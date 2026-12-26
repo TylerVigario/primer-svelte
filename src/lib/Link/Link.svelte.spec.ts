@@ -222,6 +222,8 @@ describe("Link, beyond Primer's tests", () => {
 			expect(style.whiteSpace).toBe('nowrap');
 			expect(style.cursor).toBe('pointer');
 			expect(style.userSelect).toBe('none');
+			// Safari before 27.3 has only this name for it.
+			expect(style.getPropertyValue('-webkit-user-select')).toBe('none');
 			expect(style.backgroundColor).toBe('rgba(0, 0, 0, 0)');
 			expect(style.appearance).toBe('none');
 			expect(style.color).toBe(token('--fgColor-accent', 'color'));

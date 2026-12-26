@@ -166,6 +166,15 @@ describe("Pagination, beyond Primer's tests", () => {
 		expect(style(icon).marginRight).toBe('4px');
 	});
 
+	it('keeps its pages from being selected with the text around them', async () => {
+		const { items } = await draw({ pageCount: 15, currentPage: 8 });
+		for (const item of items()) {
+			expect(style(item).userSelect).toBe('none');
+			// Safari before 27.3 has only this name for it.
+			expect(style(item).getPropertyValue('-webkit-user-select')).toBe('none');
+		}
+	});
+
 	it('draws Previous on the first page as disabled', async () => {
 		const { items } = await draw({ pageCount: 5, currentPage: 1 });
 		expect(style(items()[0]).color).toBe('rgb(129, 139, 152)');

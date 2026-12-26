@@ -116,6 +116,7 @@
 		white-space: nowrap;
 		vertical-align: middle;
 		cursor: pointer;
+		-webkit-user-select: none;
 		user-select: none;
 		background-color: transparent;
 		border-radius: var(--borderRadius-medium);
