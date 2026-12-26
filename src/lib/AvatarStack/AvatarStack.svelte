@@ -18,7 +18,10 @@
 	  size, is cropped to it or leaves the link part empty, and doesn't take the stack's shape.
 	- without a size of its own, it is the size of its Avatars only once it is in the browser. The
 	  server draws it before the Avatars in it, so at 20 pixels.
-	- anything in it that isn't an Avatar has no size, where Primer takes it for one of 20 pixels.
+	- anything in it that isn't an Avatar or a SkeletonAvatar has no size, where Primer takes it for
+	  one of 20 pixels.
+	- a SkeletonAvatar in it is drawn as an Avatar is, in the stack's size and shape, where Primer's is
+	  always round.
 	- without a wide size, it is its regular size on a wide screen, as this port's Avatar is, where
 	  Primer's is 20 pixels.
 	- its stylesheet asks with :has() how many avatars are in it, and picks each by its place, where
@@ -252,7 +255,8 @@
 	}
 
 	/* An avatar in a link fills it. */
-	.AvatarStackBody > :global(* [data-component='Avatar']) {
+	.AvatarStackBody > :global(* [data-component='Avatar']),
+	.AvatarStackBody > :global(* [data-component='SkeletonAvatar']) {
 		width: var(--avatar-stack-size);
 		height: var(--avatar-stack-size);
 	}
@@ -274,15 +278,24 @@
 		box-shadow: 0 0 0 var(--avatar-border-width) transparent;
 	}
 
-	.AvatarStackBody > :global(:not([data-component='Avatar']):not(:has([data-square]))) {
+	.AvatarStackBody
+		> :global(
+			:not([data-component='Avatar'], [data-component='SkeletonAvatar']):not(:has([data-square]))
+		) {
 		border-radius: 50%;
 	}
 
-	.AvatarStack:where([data-shape='square']) > .AvatarStackBody > :global(img) {
+	.AvatarStack:where([data-shape='square']) > .AvatarStackBody > :global(img),
+	.AvatarStack:where([data-shape='square'])
+		> .AvatarStackBody
+		> :global([data-component='SkeletonAvatar']) {
 		box-shadow: 1px 0 rgb(255, 255, 255, 1);
 	}
 
-	.AvatarStack:where([data-shape='square'][data-align-right]) > .AvatarStackBody > :global(img) {
+	.AvatarStack:where([data-shape='square'][data-align-right]) > .AvatarStackBody > :global(img),
+	.AvatarStack:where([data-shape='square'][data-align-right])
+		> .AvatarStackBody
+		> :global([data-component='SkeletonAvatar']) {
 		box-shadow: -1px 0 rgb(255, 255, 255, 1);
 	}
 

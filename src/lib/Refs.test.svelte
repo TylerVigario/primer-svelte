@@ -26,7 +26,7 @@
 		Token,
 		Truncate
 	} from './index.js';
-	import { SkeletonText } from './experimental/index.js';
+	import { SkeletonAvatar, SkeletonText } from './experimental/index.js';
 	import { AlertIcon } from './octicons/index.js';
 
 	let {
@@ -54,6 +54,7 @@
 	let progressBarItem = $state<HTMLSpanElement>();
 	let radio = $state<HTMLInputElement>();
 	let select = $state<HTMLSelectElement>();
+	let skeletonAvatar = $state<HTMLDivElement>();
 	let skeletonBox = $state<HTMLDivElement>();
 	let skeletonText = $state<HTMLDivElement>();
 	let stack = $state<HTMLDivElement>();
@@ -91,6 +92,7 @@
 			progressBarItem,
 			radio,
 			select,
+			skeletonAvatar,
 			skeletonBox,
 			skeletonText,
 			stack,
@@ -134,6 +136,7 @@
 	<Label as="button" bind:ref={labelButton} data-testid="labelButton">Label</Label>
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
 	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
+	<SkeletonAvatar bind:ref={skeletonAvatar} data-testid="skeletonAvatar" />
 	<SkeletonBox bind:ref={skeletonBox} data-testid="skeletonBox" />
 	<SkeletonText bind:ref={skeletonText} data-testid="skeletonText" />
 	<StateLabel status="open" bind:ref={stateLabel} data-testid="stateLabel">Open</StateLabel>
