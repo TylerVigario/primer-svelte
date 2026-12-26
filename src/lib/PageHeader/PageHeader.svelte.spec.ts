@@ -606,6 +606,52 @@ describe('PageHeader, drawn', () => {
 		});
 	});
 
+	it('draws what is hidden on regular viewports on wide ones, where wide says so', async () => {
+		const hidden = { narrow: false, regular: true, wide: false };
+		const root = await draw([
+			'Root',
+			{ hasBorder: true },
+			['ContextArea', { hidden }, 'C'],
+			['TitleArea', { hidden }, ['Title', { hidden: { regular: true, wide: false } }, 'Title']],
+			['LeadingAction', { hidden: { narrow: true, regular: true, wide: false } }, 'LA'],
+			['LeadingVisual', { hidden: { narrow: true, wide: false } }, 'LV'],
+			['TrailingVisual', { hidden: { regular: true, wide: undefined } }, 'TV'],
+			['Actions', { hidden: { regular: true } }, 'A'],
+			['Description', { hidden }, 'D'],
+			['Navigation', { hidden }, 'N']
+		]);
+		const names = [
+			'PageHeader.ContextArea',
+			'TitleArea',
+			'PH_Title',
+			'PH_LeadingAction',
+			'PH_LeadingVisual',
+			'PH_TrailingVisual',
+			'PH_Actions',
+			'PageHeader.Description',
+			'PH_Navigation'
+		];
+		const seen: Record<string, string[]> = { border: [] };
+		for (const width of Object.values(widths)) {
+			await page.viewport(width, 720);
+			seen.border.push(getComputedStyle(root).borderBottomWidth);
+			for (const name of names)
+				(seen[name] ??= []).push(getComputedStyle(part(root, name)).display);
+		}
+		expect(seen).toEqual({
+			'PageHeader.ContextArea': ['flex', 'none', 'none', 'flex'],
+			TitleArea: ['flex', 'none', 'none', 'flex'],
+			PH_Title: ['block', 'none', 'none', 'block'],
+			PH_LeadingAction: ['none', 'none', 'none', 'flex'],
+			PH_LeadingVisual: ['none', 'flex', 'flex', 'flex'],
+			PH_TrailingVisual: ['flex', 'none', 'none', 'none'],
+			PH_Actions: ['flex', 'none', 'none', 'none'],
+			'PageHeader.Description': ['flex', 'none', 'none', 'flex'],
+			PH_Navigation: ['block', 'none', 'none', 'block'],
+			border: ['0px', '1px', '1px', '0px']
+		});
+	});
+
 	it('hides a hidden Title by its data-hidden, outside a PageHeader too', async () => {
 		const heading = await draw(['Title', { hidden: true }, 'T']);
 		expect(heading).toHaveAttribute('data-hidden', 'true');
