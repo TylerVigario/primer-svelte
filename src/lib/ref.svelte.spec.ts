@@ -17,6 +17,7 @@ import {
 	Label,
 	Link,
 	PageHeader,
+	Popover,
 	ProgressBar,
 	Radio,
 	Select,
@@ -59,6 +60,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['ParentLink', any(PageHeader.ParentLink), {}, HTMLAnchorElement, 'PageHeader.ParentLink'],
 	['Title', any(PageHeader.Title), {}, HTMLHeadingElement, 'PH_Title'],
 	['TitleArea', any(PageHeader.TitleArea), {}, HTMLDivElement, 'TitleArea'],
+	['Popover', any(Popover), {}, HTMLDivElement, 'Popover'],
 	['ProgressBar', any(ProgressBar), {}, HTMLSpanElement, 'ProgressBar'],
 	['ProgressBar.Item', any(ProgressBar.Item), {}, HTMLSpanElement, 'ProgressBar.Item'],
 	['Radio', any(Radio), { name: 'radio', value: 'one' }, HTMLInputElement, 'Radio'],
@@ -88,7 +90,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(35);
+		expect(Object.keys(refs)).toHaveLength(36);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();
