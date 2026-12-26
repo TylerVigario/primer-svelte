@@ -22,6 +22,7 @@
 		StateLabel,
 		SubNav,
 		Text,
+		Token,
 		Truncate
 	} from './index.js';
 	import { AlertIcon } from './octicons/index.js';
@@ -60,6 +61,8 @@
 	let text = $state<HTMLSpanElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
+	let token = $state<HTMLSpanElement>();
+	let tokenLink = $state<HTMLAnchorElement | HTMLSpanElement>();
 	let truncate = $state<HTMLDivElement>();
 	let truncateLink = $state<HTMLAnchorElement>();
 
@@ -93,6 +96,8 @@
 			text,
 			title,
 			titleArea,
+			token,
+			tokenLink,
 			truncate,
 			truncateLink
 		})
@@ -130,6 +135,8 @@
 		</SubNav.Links>
 	</SubNav>
 	<Text bind:ref={text} data-testid="text">Text</Text>
+	<Token text="Token" bind:ref={token} data-testid="token" />
+	<Token as="a" text="Token" onRemove={() => {}} bind:ref={tokenLink} data-testid="tokenLink" />
 	<Truncate title="Text" bind:ref={truncate} data-testid="truncate">Text</Truncate>
 	<Truncate as={Link} title="Text" bind:ref={truncateLink} data-testid="truncateLink">
 		Text
