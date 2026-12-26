@@ -1,0 +1,1 @@
+<!--[--><!--[0--><div class="SkeletonBox svelte-i2j9jf" style="height:100px;width:50%" id="now" data-component="SkeletonBox"><!----></div><!--]--><!----> <!--[-1--><!--]--><!----><!--]-->

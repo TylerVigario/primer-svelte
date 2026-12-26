@@ -18,6 +18,7 @@
 		ProgressBar,
 		Radio,
 		Select,
+		SkeletonBox,
 		Stack,
 		StateLabel,
 		SubNav,
@@ -52,6 +53,7 @@
 	let progressBarItem = $state<HTMLSpanElement>();
 	let radio = $state<HTMLInputElement>();
 	let select = $state<HTMLSelectElement>();
+	let skeletonBox = $state<HTMLDivElement>();
 	let stack = $state<HTMLDivElement>();
 	let stackItem = $state<HTMLLIElement>();
 	let stateLabel = $state<HTMLSpanElement>();
@@ -87,6 +89,7 @@
 			progressBarItem,
 			radio,
 			select,
+			skeletonBox,
 			stack,
 			stackItem,
 			stateLabel,
@@ -128,6 +131,7 @@
 	<Label as="button" bind:ref={labelButton} data-testid="labelButton">Label</Label>
 	<Link href="#link" bind:ref={link} data-testid="link">Link</Link>
 	<Link as="button" bind:ref={linkButton} data-testid="linkButton">Link</Link>
+	<SkeletonBox bind:ref={skeletonBox} data-testid="skeletonBox" />
 	<StateLabel status="open" bind:ref={stateLabel} data-testid="stateLabel">Open</StateLabel>
 	<SubNav bind:ref={subNav} data-testid="subNav">
 		<SubNav.Links bind:ref={subNavLinks} data-testid="subNavLinks">
