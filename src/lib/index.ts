@@ -36,6 +36,15 @@ export type {
 	PageHeaderTitleAreaProps,
 	PageHeaderTitleProps
 } from './PageHeader/types.js';
+export { PageLayout } from './PageLayout/index.js';
+export type {
+	PageLayoutContentProps,
+	PageLayoutFooterProps,
+	PageLayoutHeaderProps,
+	PageLayoutPaneProps,
+	PageLayoutProps,
+	PageLayoutSidebarProps
+} from './PageLayout/types.js';
 export { default as Pagination } from './Pagination/Pagination.svelte';
 export type { PageProps, PaginationProps } from './Pagination/types.js';
 export { Popover } from './Popover/index.js';
