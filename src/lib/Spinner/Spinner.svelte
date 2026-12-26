@@ -4,7 +4,8 @@
 
 	It leaves out nothing.
 
-	It departs from Primer where Svelte needs it to:
+	It departs from Primer in that:
+	- it is drawn at once when its delay is taken away while it waits, where Primer's is never drawn.
 	- Svelte adds its scoping class to the span and the svg, and scopes the name of the keyframes.
 	- The animation delay that keeps every spinner turning in step is set with a style directive,
 	  which Svelte applies through the CSSOM, not the style attribute. So a Content Security Policy
@@ -54,20 +55,26 @@
 	const hasHiddenLabel = $derived(srText !== null && ariaLabel === undefined);
 	const labelId = $props.id();
 
-	// Whether to draw it is settled when it is first drawn, as Primer's is.
+	// Once it is drawn it stays, whatever its delay becomes.
 	let isVisible = $state(untrack(() => !delay));
 	let syncDelay = $state(untrack(() => (delay ? 0 : computeSyncDelay())));
 
 	$effect(() => {
-		if (delay) {
-			const delayDuration = typeof delay === 'number' ? delay : delay === 'short' ? 300 : 1000;
-			const timeoutId = setTimeout(() => {
-				isVisible = true;
-				syncDelay = computeSyncDelay();
-			}, delayDuration);
+		const show = () => {
+			isVisible = true;
+			syncDelay = computeSyncDelay();
+		};
 
-			return () => clearTimeout(timeoutId);
+		if (!delay) {
+			// Primer's does nothing here, so one that was waiting is never drawn.
+			if (!untrack(() => isVisible)) show();
+			return;
 		}
+
+		const delayDuration = typeof delay === 'number' ? delay : delay === 'short' ? 300 : 1000;
+		const timeoutId = setTimeout(show, delayDuration);
+
+		return () => clearTimeout(timeoutId);
 	});
 </script>
 

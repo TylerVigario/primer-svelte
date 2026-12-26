@@ -163,14 +163,25 @@ describe('SkeletonBox', () => {
 });
 
 describe("SkeletonBox, beyond Primer's tests", () => {
-	for (const [shape, props] of Object.entries(skeletonBoxes)) {
-		it(`draws Primer's markup: ${shape}`, async () => {
-			const { container } = await render(SkeletonBoxText, props);
-			expect(withSortedAttributes(asDrawn(container.innerHTML))).toBe(
-				withSortedAttributes(asPorted(primerMarkup[shape as keyof typeof primerMarkup]))
-			);
+	describe('its markup', () => {
+		// The clock stands still, so one with a delay still waits, however long the test takes.
+		beforeEach(() => {
+			vi.useFakeTimers();
 		});
-	}
+
+		afterEach(() => {
+			vi.useRealTimers();
+		});
+
+		for (const [shape, props] of Object.entries(skeletonBoxes)) {
+			it(`draws Primer's markup: ${shape}`, async () => {
+				const { container } = await render(SkeletonBoxText, props);
+				expect(withSortedAttributes(asDrawn(container.innerHTML))).toBe(
+					withSortedAttributes(asPorted(primerMarkup[shape as keyof typeof primerMarkup]))
+				);
+			});
+		}
+	});
 
 	it('is a line high and as wide as what it is in, with rounded corners', async () => {
 		const { box, container, style } = await draw();
