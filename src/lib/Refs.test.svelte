@@ -15,6 +15,7 @@
 		Label,
 		Link,
 		PageHeader,
+		Popover,
 		ProgressBar,
 		Radio,
 		Select,
@@ -50,6 +51,7 @@
 	let linkButton = $state<HTMLButtonElement>();
 	let pageHeader = $state<HTMLElement>();
 	let parentLink = $state<HTMLAnchorElement>();
+	let popover = $state<HTMLDivElement>();
 	let progressBar = $state<HTMLSpanElement>();
 	let progressBarItem = $state<HTMLSpanElement>();
 	let radio = $state<HTMLInputElement>();
@@ -88,6 +90,7 @@
 			linkButton,
 			pageHeader,
 			parentLink,
+			popover,
 			progressBar,
 			progressBarItem,
 			radio,
@@ -119,6 +122,7 @@
 		main
 	</BranchName>
 	<Checkbox bind:ref={checkbox} data-testid="checkbox" />
+	<Popover bind:ref={popover} data-testid="popover" />
 	<ProgressBar bind:ref={progressBar} data-testid="progressBar">
 		<ProgressBar.Item bind:ref={progressBarItem} data-testid="progressBarItem" />
 	</ProgressBar>
