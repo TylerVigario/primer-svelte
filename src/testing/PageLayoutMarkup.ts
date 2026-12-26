@@ -42,6 +42,8 @@ const all = (value: Shared & { divider?: 'line' }): PageLayoutCase => ({
 	sidebar: value,
 	footer: value
 });
+const told = { onResizeEnd() {} };
+const customWidth = { min: '200px', default: '300px', max: '400px' } as const;
 const four: PageLayoutCase = { header: {}, content: {}, pane: {}, footer: {} };
 
 export const layouts: Record<string, PageLayoutCase> = {
@@ -203,12 +205,45 @@ export const layouts: Record<string, PageLayoutCase> = {
 		layout: { class: 'mine', style: 'color:red', 'data-component': 'Mine' },
 		...all({ class: 'mine', style: 'color:red', 'data-component': 'Mine' }),
 		pane: { class: 'mine', style: 'color:red', 'data-component': 'Mine', offsetHeader: 8 }
+	},
+	resizable: { content: {}, pane: { resizable: true } },
+	resizableStart: { content: {}, pane: { resizable: true, position: 'start', divider: 'none' } },
+	resizableResponsive: {
+		content: {},
+		pane: {
+			resizable: true,
+			position: { narrow: 'end', regular: 'start' },
+			divider: { narrow: 'filled', regular: 'none', wide: 'none' }
+		}
+	},
+	resizableLine: { content: {}, pane: { resizable: true, divider: 'line' } },
+	resizableLarge: {
+		content: {},
+		pane: { resizable: true, width: 'large', minWidth: 200, padding: 'normal' }
+	},
+	resizableCustom: { content: {}, pane: { resizable: true, width: customWidth } },
+	resizableTold: { content: {}, pane: { resizable: true, currentWidth: 350, ...told } },
+	resizableToldNothing: {
+		content: {},
+		pane: { resizable: true, currentWidth: undefined, ...told }
+	},
+	notResizable: { content: {}, pane: { currentWidth: 350, ...told } },
+	sidebarResizable: { content: {}, sidebar: { resizable: true } },
+	sidebarResizableEnd: { content: {}, sidebar: { resizable: true, position: 'end' } },
+	sidebarResizableCustom: { content: {}, sidebar: { resizable: true, width: customWidth } },
+	sidebarResizableTold: { content: {}, sidebar: { resizable: true, currentWidth: 400, ...told } },
+	bothResizable: {
+		layout: { columnGap: 'condensed' },
+		header: {},
+		content: {},
+		pane: { resizable: true },
+		sidebar: { resizable: true },
+		footer: {}
 	}
 };
 
 // Primer's markup with its CSS modules' hashed class names as this port names them, and without the
-// custom properties whose values the port's stylesheet sets, from the attributes `asDrawn` leaves out,
-// or which only a resizable pane has a use for.
+// custom properties whose values the port's stylesheet sets, from the attributes `asDrawn` leaves out.
 export function asPorted(markup: string) {
 	return withStylesInOrder(
 		markup
@@ -226,6 +261,7 @@ export function asDrawn(markup: string) {
 			.replace(/ svelte-[a-z0-9]+(?=")/g, '')
 			.replace(/> +(?=<)/g, '>')
 			.replace(/ data-(padding|row-gap|column-gap)="[a-z]+"/g, '')
-			.replace(/ data-width="(small|medium|large|custom)"(?=>(Pane|Sidebar)<| style="--pane)/g, '')
-	);
+			.replace(/(class="(?:Pane|Sidebar)"[^>]*) data-width="[a-z]+"/g, '$1')
+			.replace(/--pane-(min-|max-)?width:[^;"]*;?/g, '')
+	).replaceAll(' style=""', '');
 }

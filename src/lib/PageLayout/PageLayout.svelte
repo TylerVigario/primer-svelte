@@ -22,6 +22,7 @@
 	as them all.
 -->
 <script lang="ts">
+	import { setPageLayoutContext } from './PageLayoutContext.js';
 	import type { PageLayoutProps } from './types.js';
 
 	let {
@@ -37,6 +38,9 @@
 		footer,
 		sidebar
 	}: PageLayoutProps = $props();
+
+	const dragging = $state({ paneDragging: false, sidebarDragging: false });
+	setPageLayoutContext(dragging);
 </script>
 
 <div
@@ -49,7 +53,11 @@
 	data-has-sidebar={sidebar ? true : undefined}
 >
 	{@render sidebar?.()}
-	<div class="PageLayoutWrapper" data-width={containerWidth}>
+	<div
+		class="PageLayoutWrapper"
+		data-width={containerWidth}
+		data-dragging={dragging.sidebarDragging || undefined}
+	>
 		{@render header?.()}
 		<div class="PageLayoutContent">{@render children?.()}</div>
 		{@render footer?.()}
@@ -78,6 +86,10 @@
 		--pane-width-small: 100%;
 		--pane-width-medium: 100%;
 		--pane-width-large: 100%;
+		/* As in usePaneWidth.svelte.ts. */
+		--pane-max-width-diff: 511px;
+		/* Sidebar uses a smaller diff since it doesn't need to reserve space for a file tree pane */
+		--sidebar-max-width-diff: 256px;
 
 		@media screen and (min-width: 768px) {
 			--pane-width-small: 240px;
@@ -89,6 +101,10 @@
 			--pane-width-small: 256px;
 			--pane-width-medium: 296px;
 			--pane-width-large: 320px;
+		}
+
+		@media screen and (min-width: 1280px) {
+			--pane-max-width-diff: 959px;
 		}
 
 		/* What a pane's offsetHeader sets. */

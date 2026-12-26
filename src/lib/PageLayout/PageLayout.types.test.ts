@@ -37,6 +37,22 @@ export function shouldAcceptPixelsAsACustomWidth() {
 	];
 }
 
+export function shouldAcceptAWidthTheAppHolds() {
+	return [Pane, Sidebar].map((part) => [
+		part(internal, { resizable: true, currentWidth: 400, onResizeEnd: (width: number) => width }),
+		// Primer's asks for an `onResizeEnd` with it, which an app that binds it has no use for.
+		part(internal, { resizable: true, currentWidth: 400 }),
+		part(internal, {
+			resizable: true,
+			currentWidth: undefined,
+			minWidth: 200,
+			widthStorageKey: 'x'
+		}),
+		// @ts-expect-error it is in pixels, as a number
+		part(internal, { resizable: true, currentWidth: '400px' })
+	]);
+}
+
 export function shouldAcceptOnlyAnElementsName() {
 	return [
 		Content(internal, { as: 'div' }),

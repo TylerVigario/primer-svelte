@@ -142,10 +142,42 @@ export type PageLayoutPaneProps = {
 	/** Label for the pane. Required if the pane overflows and doesn't have `aria-labelledby`. */
 	'aria-label'?: string;
 	/**
-	 * The width of the pane, a named size or `{ min, default, max }`, of which `default` is its width.
+	 * The width of the pane, a named size or `{ min, default, max }`.
+	 *
+	 * When `resizable` is enabled, this defines the default width and the constraints (min/max bounds
+	 * for dragging). Use `currentWidth` to control the displayed width.
 	 * @default 'medium'
 	 */
 	width?: PaneWidthValue;
+	/**
+	 * Minimum width of the pane in pixels when `resizable` is `true`. A custom `width` has its own.
+	 * @default 256
+	 */
+	minWidth?: number;
+	/**
+	 * Whether the pane can be resized by the user, by dragging the divider or with the arrow keys on it.
+	 * Its width is kept in localStorage unless `currentWidth` or `onResizeEnd` is given.
+	 *
+	 * A server can't read localStorage, so what it draws may have another width until the page is
+	 * hydrated. Give it a `currentWidth` the server knows, as from a cookie, to avoid that.
+	 * @default false
+	 */
+	resizable?: boolean;
+	/**
+	 * The localStorage key for the pane's width. Panes with the same key share a width.
+	 * @default 'paneWidth'
+	 */
+	widthStorageKey?: string;
+	/**
+	 * Called with the new width in pixels when it was resized: once a drag ends, or an arrow key is let go.
+	 */
+	onResizeEnd?: (width: number) => void;
+	/**
+	 * The current width in pixels, for an app that keeps the width itself. Bind it with
+	 * `bind:currentWidth`, or pass it and take the new width from `onResizeEnd`. `width` is still the
+	 * default that a double-click goes back to. Leave it `undefined` until the app has a width.
+	 */
+	currentWidth?: number;
 	/**
 	 * The amount of padding inside the pane.
 	 * @default 'none'
@@ -200,10 +232,39 @@ export type PageLayoutSidebarProps = {
 	 */
 	position?: 'start' | 'end';
 	/**
-	 * The width of the sidebar, a named size or `{ min, default, max }`, of which `default` is its width.
+	 * The width of the sidebar, a named size or `{ min, default, max }`.
+	 *
+	 * When `resizable` is enabled, this defines the default width and the constraints (min/max bounds
+	 * for dragging). Use `currentWidth` to control the displayed width.
 	 * @default 'medium'
 	 */
 	width?: PaneWidthValue;
+	/**
+	 * Minimum width of the sidebar in pixels when `resizable` is `true`. A custom `width` has its own.
+	 * @default 256
+	 */
+	minWidth?: number;
+	/**
+	 * Whether the sidebar can be resized by the user, by dragging the divider or with the arrow keys on it.
+	 * Its width isn't kept by default. Bind `currentWidth`, or give it a `widthStorageKey`.
+	 * @default false
+	 */
+	resizable?: boolean;
+	/**
+	 * The localStorage key to keep the sidebar's width under, unless `currentWidth` or `onResizeEnd` is
+	 * given. Without one, localStorage isn't used.
+	 */
+	widthStorageKey?: string;
+	/**
+	 * Called with the new width in pixels when it was resized: once a drag ends, or an arrow key is let go.
+	 */
+	onResizeEnd?: (width: number) => void;
+	/**
+	 * The current width in pixels, for an app that keeps the width itself. Bind it with
+	 * `bind:currentWidth`, or pass it and take the new width from `onResizeEnd`. `width` is still the
+	 * default that a double-click goes back to. Leave it `undefined` until the app has a width.
+	 */
+	currentWidth?: number;
 	/**
 	 * The amount of padding inside the sidebar.
 	 * @default 'none'
@@ -283,4 +344,26 @@ export type DividerProps = {
 	variant?: 'none' | 'line' | 'filled' | ResponsiveValue<'none' | 'line' | 'filled'>;
 	position?: 'start' | 'end' | ResponsiveValue<'start' | 'end'>;
 	class?: ClassValue;
+};
+
+export type VerticalDividerProps = DividerProps & {
+	/** Holds the handle of a pane or sidebar that can be resized. */
+	children?: Snippet;
+};
+
+/** What the handle that resizes a pane takes. */
+export type DragHandleProps = {
+	/** Called once when a drag starts, with the pointer's position and the handle. */
+	onDragStart: (clientX: number, handle: HTMLElement) => void;
+	/** Called for each step, with the pointer's position, or with pixels to widen by for a key. */
+	onDrag: (value: number, isKeyboard: boolean) => void;
+	/** Called when the drag is over, or the key let go. */
+	onDragEnd: () => void;
+	/** Resets the width. */
+	ondblclick?: () => void;
+	'aria-valuemin': number;
+	'aria-valuemax': number;
+	'aria-valuenow': number;
+	/** Whether it is being dragged, or an arrow key held on it. */
+	dragging?: boolean;
 };
