@@ -1,0 +1,71 @@
+/* @primer/react 38.50.0's stylesheets for KeybindingHint and the hidden text in it, as built (MIT, see
+ * LICENSE-PRIMER), for the tests to compare the port with. */
+.prc-KeybindingHint-KeybindingHint-qpYIs {
+	background: none;
+	border: none;
+	box-shadow: none;
+	color: inherit;
+	font-family: inherit;
+	font-size: inherit;
+	line-height: unset;
+	overflow: visible;
+	padding: 0;
+	position: relative;
+	vertical-align: baseline;
+	white-space: nowrap;
+}
+.prc-components-Chord-DdhWN {
+	border: var(--borderWidth-thin, 0.0625rem) solid;
+	border-radius: var(--borderRadius-default, 0.375rem);
+	box-shadow: none;
+	display: inline-flex;
+	font-size: var(--text-body-size-small, 0.75rem);
+	font-weight: var(--base-text-weight-normal, 400);
+	gap: 0.5ch;
+	justify-content: center;
+	line-height: 10px;
+	overflow: hidden;
+	padding: var(--base-size-4, 0.25rem);
+	vertical-align: baseline;
+}
+.prc-components-ChordNormal-Ov9XG {
+	background: var(--bgColor-transparent, #ffffff00);
+	border-color: var(--borderColor-default, #d1d9e0);
+	color: var(--fgColor-muted, #59636e);
+}
+.prc-components-ChordOnEmphasis-O-4BS {
+	background: var(--counter-bgColor-emphasis, #59636e);
+}
+.prc-components-ChordOnEmphasis-O-4BS,
+.prc-components-ChordOnPrimary-J2XUj {
+	border-color: transparent;
+	color: var(--fgColor-onEmphasis, #fff);
+}
+.prc-components-ChordOnPrimary-J2XUj {
+	background: var(--button-primary-bgColor-active, #197935);
+}
+.prc-components-ChordSmall-c-P-x {
+	border-radius: var(--borderRadius-small, 0.1875rem);
+	font-size: 11px;
+	line-height: var(--base-size-8, 0.5rem);
+	min-width: var(--base-size-16, 1rem);
+	padding: var(--base-size-2, 0.125rem);
+}
+.prc-components-ChordNormal-Ov9XG:not(.prc-components-ChordSmall-c-P-x) {
+	border-radius: var(--borderRadius-medium, 0.375rem);
+	font-size: var(--text-body-size-small, 0.75rem);
+	line-height: 10px;
+	min-width: var(--base-size-20, 1.25rem);
+	padding: var(--base-size-4, 0.25rem);
+}
+.prc-src-InternalVisuallyHidden-2YaI6 {
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	clip: rect(0, 0, 0, 0);
+	border-width: 0;
+	white-space: nowrap;
+}
