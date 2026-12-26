@@ -29,8 +29,8 @@ export interface AvatarStackProps {
 	 */
 	shape?: 'circle' | 'square';
 	/**
-	 * The size of the avatars in pixels. When omitted, the smallest `size` of the Avatars inside is
-	 * used, which a page drawn on the server only takes up once it hydrates.
+	 * The size of the avatars in pixels. When omitted, the smallest `size` of the Avatars and
+	 * SkeletonAvatars inside is used, which a page drawn on the server only takes up once it hydrates.
 	 */
 	size?: number | ResponsiveValue<number>;
 	/** Class name for custom styling. */
