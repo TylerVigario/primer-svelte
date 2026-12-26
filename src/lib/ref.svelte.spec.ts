@@ -24,6 +24,7 @@ import {
 	StateLabel,
 	SubNav,
 	Text,
+	Token,
 	Truncate
 } from './index.js';
 import type { AnyComponent } from '../testing/AnyComponent.js';
@@ -67,6 +68,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['SubNav.Link', any(SubNav.Link), {}, HTMLAnchorElement, 'SubNav.Link'],
 	['SubNav.Links', any(SubNav.Links), {}, HTMLDivElement, 'SubNav.Links'],
 	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
+	['Token', any(Token), { text: 'Token', 'data-component': 'Token' }, HTMLSpanElement, 'Token'],
 	[
 		'Truncate',
 		any(Truncate),
@@ -81,7 +83,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(30);
+		expect(Object.keys(refs)).toHaveLength(32);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
 			expect(drawn, name).not.toBeNull();

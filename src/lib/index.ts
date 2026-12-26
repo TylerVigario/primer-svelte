@@ -62,6 +62,8 @@ export { SubNav } from './SubNav/index.js';
 export type { SubNavLinkProps, SubNavLinksProps, SubNavProps } from './SubNav/types.js';
 export { default as Text } from './Text/Text.svelte';
 export type { TextProps } from './Text/types.js';
+export { default as Token } from './Token/Token.svelte';
+export type { TokenProps } from './Token/types.js';
 export { default as Truncate } from './Truncate/Truncate.svelte';
 export type { TruncateProps } from './Truncate/types.js';
 export { default as VisuallyHidden } from './VisuallyHidden/VisuallyHidden.svelte';
