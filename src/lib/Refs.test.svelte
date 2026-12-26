@@ -15,6 +15,7 @@
 		Label,
 		Link,
 		PageHeader,
+		PageLayout,
 		Popover,
 		ProgressBar,
 		Radio,
@@ -50,12 +51,14 @@
 	let link = $state<HTMLAnchorElement>();
 	let linkButton = $state<HTMLButtonElement>();
 	let pageHeader = $state<HTMLElement>();
+	let pane = $state<HTMLDivElement>();
 	let parentLink = $state<HTMLAnchorElement>();
 	let popover = $state<HTMLDivElement>();
 	let progressBar = $state<HTMLSpanElement>();
 	let progressBarItem = $state<HTMLSpanElement>();
 	let radio = $state<HTMLInputElement>();
 	let select = $state<HTMLSelectElement>();
+	let sidebar = $state<HTMLDivElement>();
 	let skeletonAvatar = $state<HTMLDivElement>();
 	let skeletonBox = $state<HTMLDivElement>();
 	let skeletonText = $state<HTMLDivElement>();
@@ -89,12 +92,14 @@
 			link,
 			linkButton,
 			pageHeader,
+			pane,
 			parentLink,
 			popover,
 			progressBar,
 			progressBarItem,
 			radio,
 			select,
+			sidebar,
 			skeletonAvatar,
 			skeletonBox,
 			skeletonText,
@@ -122,6 +127,8 @@
 		main
 	</BranchName>
 	<Checkbox bind:ref={checkbox} data-testid="checkbox" />
+	<PageLayout.Pane bind:ref={pane} data-component="pane" />
+	<PageLayout.Sidebar bind:ref={sidebar} data-component="sidebar" />
 	<Popover bind:ref={popover} data-testid="popover" />
 	<ProgressBar bind:ref={progressBar} data-testid="progressBar">
 		<ProgressBar.Item bind:ref={progressBarItem} data-testid="progressBarItem" />

@@ -17,6 +17,7 @@ import {
 	Label,
 	Link,
 	PageHeader,
+	PageLayout,
 	Popover,
 	ProgressBar,
 	Radio,
@@ -60,6 +61,8 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['ParentLink', any(PageHeader.ParentLink), {}, HTMLAnchorElement, 'PageHeader.ParentLink'],
 	['Title', any(PageHeader.Title), {}, HTMLHeadingElement, 'PH_Title'],
 	['TitleArea', any(PageHeader.TitleArea), {}, HTMLDivElement, 'TitleArea'],
+	['PageLayout.Pane', any(PageLayout.Pane), {}, HTMLDivElement, 'PageLayout.Pane'],
+	['PageLayout.Sidebar', any(PageLayout.Sidebar), {}, HTMLDivElement, 'PageLayout.Sidebar'],
 	['Popover', any(Popover), {}, HTMLDivElement, 'Popover'],
 	['ProgressBar', any(ProgressBar), {}, HTMLSpanElement, 'ProgressBar'],
 	['ProgressBar.Item', any(ProgressBar.Item), {}, HTMLSpanElement, 'ProgressBar.Item'],
@@ -90,9 +93,11 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(36);
+		expect(Object.keys(refs)).toHaveLength(38);
 		for (const [name, element] of Object.entries(refs)) {
-			const drawn = container.querySelector(`[data-testid="${name}"], .${name}`);
+			const drawn = container.querySelector(
+				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
+			);
 			expect(drawn, name).not.toBeNull();
 			expect(element, name).toBe(drawn);
 		}
