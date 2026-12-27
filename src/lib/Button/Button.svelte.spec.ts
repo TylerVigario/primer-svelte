@@ -215,12 +215,15 @@ describe("Button, beside Primer's", () => {
 		[state, 'false']
 	]);
 
-	it.each([
+	const looks = [
 		['', undefined, 'the theme'],
 		...[...states.map((state) => [state, undefined]), ...underlines].map((of) => [...of, 'its own'])
-	])(
-		"is styled as Primer's: state '%s', underlined links %s, with values of %s",
-		async (state, underlined, values) => {
+	];
+
+	// Apart, as all of them at once take WebKit most of the time a test has.
+	it.each(['button', 'icon button'].flatMap((kind) => looks.map((of) => [kind, ...of])))(
+		"is styled as Primer's, %s: state '%s', underlined links %s, with values of %s",
+		async (kind, state, underlined, values) => {
 			if (underlined) document.documentElement.dataset.a11yLinkUnderlines = underlined;
 			const ours = await ownStyles();
 			add('style', document.head).textContent = withStates(
@@ -234,7 +237,9 @@ describe("Button, beside Primer's", () => {
 			const seen = (root: Element) =>
 				[...root.querySelectorAll<HTMLElement>('*')].filter(
 					(element) =>
-						!element.closest('svg *, [class*="VisuallyHidden"], [data-component=Spinner]')
+						!element.closest(
+							'svg *, [class*="VisuallyHidden"], [data-component=Spinner], [popover]'
+						)
 				);
 			const properties = [...getComputedStyle(theirs)];
 
@@ -253,8 +258,9 @@ describe("Button, beside Primer's", () => {
 			}
 
 			for (const [shape, drawn] of Object.entries(buttons)) {
+				if ('alone' in drawn !== (kind === 'icon button')) continue;
 				// Only a variant's colors change with its state, and only a link's underline with the page's.
-				if (state && !/ (default|primary|invisible|danger|link)$/.test(shape)) continue;
+				if (state && !/ (default|primary|invisible|danger|link|dot)$/.test(shape)) continue;
 				if (underlined && !shape.endsWith('link')) continue;
 				const own = drawn.own?.class as string | undefined;
 				const { container, unmount } = await draw({ class: [own, state] }, drawn);

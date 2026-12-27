@@ -80,13 +80,13 @@ Policy that refuses inline styles.
 
 ## Buttons
 
-A `Button` does something on the page, and a `LinkButton` goes to another. What is before or after
-the text, such as an icon, is given as a snippet:
+A `Button` does something on the page, and a `LinkButton` goes to another. An `IconButton` has an icon
+in place of text. Icons, and all else beside the text, are given as snippets:
 
 ```svelte
 <script>
-	import { Button, LinkButton } from '@tylervigario/primer-svelte';
-	import { DownloadIcon } from '@tylervigario/primer-svelte/octicons';
+	import { Button, IconButton, LinkButton } from '@tylervigario/primer-svelte';
+	import { DownloadIcon, SearchIcon } from '@tylervigario/primer-svelte/octicons';
 
 	let saving = $state(false);
 
@@ -102,7 +102,13 @@ the text, such as an icon, is given as a snippet:
 	{#snippet leadingVisual()}<DownloadIcon />{/snippet}
 	Report
 </LinkButton>
+<IconButton aria-label="Search" keybindingHint="/">
+	{#snippet icon()}<SearchIcon />{/snippet}
+</IconButton>
 ```
+
+An `IconButton` is named by its `aria-label`, which it shows in a tooltip along with its
+`keybindingHint`. With a `description`, it shows that instead.
 
 While it is `loading`, a button shows a spinner, keeps the focus, and does nothing when clicked, so
 that it doesn't submit its form twice. Screen readers say its `loadingAnnouncement`.

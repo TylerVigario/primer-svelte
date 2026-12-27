@@ -32,6 +32,8 @@ export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Link } from './Link/Link.svelte';
 export type { LinkProps } from './Link/types.js';
+export { default as IconButton } from './Button/IconButton.svelte';
+export type { IconButtonProps } from './Button/types.js';
 export { default as LinkButton } from './Button/LinkButton.svelte';
 export type { LinkButtonProps } from './Button/types.js';
 export { default as Overlay } from './Overlay/Overlay.svelte';

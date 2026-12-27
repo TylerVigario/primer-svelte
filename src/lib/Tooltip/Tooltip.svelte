@@ -2,9 +2,6 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER): Tooltip in
 	packages/react/src/TooltipV2/Tooltip.tsx, in github.com/primer/react.
 
-	It leaves out TooltipContext, which tells an IconButton inside it that it has a tooltip. No ported
-	component asks.
-
 	It departs from Primer in that:
 	- its children is a snippet that draws the trigger, and is given the attributes to spread on it.
 	  Primer's adds them to a copy of the element inside it, which Svelte has no way to do. So a trigger
@@ -29,7 +26,7 @@
 	import { attachRef } from '../internal/utils/attachRef.js';
 	import { warning } from '../internal/utils/warning.js';
 	import { getKeybindingHints } from './keybindingHints.js';
-	import { setTooltipContext } from './TooltipContext.js';
+	import { setTooltipContext, setTooltipTrigger } from './TooltipContext.js';
 	import TooltipPopup from './TooltipPopup.svelte';
 	import type { TooltipProps } from './types.js';
 	import { useTooltip } from './useTooltip.svelte.js';
@@ -86,6 +83,7 @@
 		},
 		generatedId
 	});
+	setTooltipTrigger();
 
 	const attachedRef = attachRef<HTMLElement>((drawn) => {
 		ref = drawn;

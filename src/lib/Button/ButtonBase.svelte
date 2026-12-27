@@ -2,8 +2,8 @@
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER): packages/react/src/Button/ButtonBase.tsx
 	and ButtonBase.module.css, and the component ConditionalWrapper, in github.com/primer/react.
 
-	It leaves out `icon` and the rules for it, which are IconButton's, a component as `as`, and the look
-	of a disabled button while loading, which Primer has behind a flag that is off.
+	It leaves out a component as `as`, and the look of a disabled button while loading, which Primer has
+	behind a flag that is off.
 
 	It departs from Primer only in that:
 	- a click does nothing while it is loading. Primer's still submits its form, resets it, or follows
@@ -20,7 +20,7 @@
 	  the color of the page (issue 9341).
 	- what it draws around itself to load is a span, and so is what screen readers are told. Primer's are
 	  divs, which end the paragraph a button is in (issue 9342).
-	- its visuals and its trailing action are snippets, where Primer's are components or elements.
+	- its icon, its visuals and its trailing action are snippets, where Primer's are components or elements.
 	- the rule for a shortcut's keys is for those in a button. Primer's is for any on the page.
 	- its ref is a bindable prop, where React forwards a ref.
 	- its classes are ButtonBase, ButtonContent and so on, where Primer's CSS modules give them hashed
@@ -28,7 +28,7 @@
 -->
 <!--
 	@component
-	What Button and LinkButton draw.
+	What Button, IconButton and LinkButton draw.
 -->
 <script lang="ts">
 	import { DEV } from 'esm-env';
@@ -41,6 +41,7 @@
 
 	let {
 		as,
+		icon,
 		children,
 		leadingVisual,
 		trailingVisual,
@@ -77,9 +78,9 @@
 		[loading && announcementId, ariaDescribedBy].filter(Boolean).join(' ') || undefined
 	);
 	// Its text is hidden while a spinner is in its place, so it is named by it. A name of the app's own
-	// is there still, but for a blank aria-label, which browsers take no notice of.
+	// is there still, but for a blank aria-label, which browsers take no notice of. An icon has no text.
 	const labelledBy = $derived(
-		loading && !ariaLabelledBy && !ariaLabel?.trim() ? labelId : ariaLabelledBy
+		loading && !icon && !ariaLabelledBy && !ariaLabel?.trim() ? labelId : ariaLabelledBy
 	);
 
 	const noVisuals = $derived(!leadingVisual && !trailingVisual && !trailingAction);
@@ -143,12 +144,12 @@
 		aria-labelledby={labelledBy}
 		{id}
 		onclick={loading ? (event: MouseEvent) => event.preventDefault() : onclick}
-	><span data-component="buttonContent" data-align={alignContent} class="ButtonContent"
+	>{#if icon}{@render (loading ? spinner : icon)()}{:else}<span data-component="buttonContent" data-align={alignContent} class="ButtonContent"
 		>{#if loading && noVisuals && !hasCount}{@render part('loadingSpinner', spinner, true)}{/if}<!--
 		-->{#if leadingVisual}{@render part('leadingVisual', leadingVisual, loading)}{/if}<!--
 		-->{#if children}<span data-component="text" class="Label" id={loading ? labelId : undefined}>{@render children()}</span>{/if}<!--
 		-->{#if trailingVisual || hasCount}{@render part('trailingVisual', trailingVisual ?? counter, loading && !leadingVisual)}{/if}</span><!--
-		-->{#if trailingAction}{@render part('trailingAction', trailingAction, loading && !leadingVisual && !trailingVisual)}{/if}</svelte:element>
+		-->{#if trailingAction}{@render part('trailingAction', trailingAction, loading && !leadingVisual && !trailingVisual)}{/if}{/if}</svelte:element>
 {/snippet}
 
 <!-- There before it loads, so that the button is the same element once it does, and keeps the focus. -->
@@ -208,7 +209,10 @@
 			transition: none;
 		}
 
-		&:where([data-notification-indicator='button']) {
+		&:where(
+			[data-notification-indicator='button'],
+			[data-notification-indicator='icon'].IconButton
+		) {
 			position: relative;
 		}
 
@@ -217,6 +221,7 @@
 		}
 
 		&:where([data-notification-indicator='button'])::before,
+		&:where([data-notification-indicator='icon'].IconButton)::before,
 		&:where([data-notification-indicator='leadingVisual']) .LeadingVisual::before {
 			position: absolute;
 			display: block;
@@ -231,6 +236,11 @@
 		&:where([data-notification-indicator='button'])::before {
 			top: calc(var(--base-size-4) / -2);
 			right: calc(var(--base-size-4) / -2);
+		}
+
+		&:where([data-notification-indicator='icon'].IconButton)::before {
+			top: calc(50% - var(--base-size-12));
+			right: calc(50% - var(--base-size-12));
 		}
 
 		&:where([data-notification-indicator='leadingVisual']) .LeadingVisual::before {
@@ -257,6 +267,7 @@
 		@media (forced-colors: active) {
 			/* Primer's has no rule for the dot, whose color the browser then replaces with the page's. */
 			&:where([data-notification-indicator='button'])::before,
+			&:where([data-notification-indicator='icon'].IconButton)::before,
 			&:where([data-notification-indicator='leadingVisual']) .LeadingVisual::before {
 				background-color: LinkText;
 			}
@@ -277,6 +288,25 @@
 		& :where(.VisualWrap) {
 			display: flex;
 			pointer-events: none;
+		}
+
+		/* IconButton */
+
+		&:where(.IconButton) {
+			display: inline-grid;
+			width: var(--control-medium-size);
+			min-width: unset;
+			padding: unset;
+			place-content: center;
+			flex-shrink: 0;
+
+			&:where([data-size='small']) {
+				width: var(--control-small-size);
+			}
+
+			&:where([data-size='large']) {
+				width: var(--control-large-size);
+			}
 		}
 
 		/* LinkButton */
@@ -482,6 +512,10 @@
 				background: var(--buttonKeybindingHint-default-bgColor-rest);
 				color: var(--buttonKeybindingHint-default-fgColor-rest);
 				border-color: var(--buttonKeybindingHint-default-borderColor-rest);
+			}
+
+			&:where(.IconButton) {
+				color: var(--fgColor-muted);
 			}
 		}
 
@@ -708,6 +742,10 @@
 				background: var(--buttonKeybindingHint-invisible-bgColor-rest);
 				color: var(--buttonKeybindingHint-invisible-fgColor-rest);
 				border-color: var(--buttonKeybindingHint-invisible-borderColor-rest);
+			}
+
+			&:where(.IconButton) {
+				color: var(--button-invisible-iconColor-rest);
 			}
 		}
 

@@ -1,16 +1,19 @@
-// @primer/react 38.50.0's type tests of Button and LinkButton
+// @primer/react 38.50.0's type tests of Button, IconButton and LinkButton
 // (packages/react/src/Button/__tests__/Button.types.test.tsx), as calls of the port's, which svelte-check
 // checks the way it checks one drawn in markup. Those of a component as `as` are left out, as it is.
 import type { ComponentInternals, Snippet } from 'svelte';
 import type { MouseEventHandler } from 'svelte/elements';
+import type { TooltipTriggerAttributes } from '../Tooltip/types.js';
 import SearchIcon from '../octicons/__generated__/SearchIcon.svelte';
 import Button from './Button.svelte';
+import IconButton from './IconButton.svelte';
 import LinkButton from './LinkButton.svelte';
 
 declare const internal: ComponentInternals;
 declare const icon: Snippet;
 declare const iconOfAButton: Snippet<[string]>;
 declare const words: Snippet;
+declare const trigger: TooltipTriggerAttributes;
 declare const anchor: HTMLAnchorElement;
 declare const button: HTMLButtonElement;
 declare const clickedAnchor: MouseEventHandler<HTMLAnchorElement>;
@@ -95,4 +98,50 @@ export function takesTheAttributesOfItsElement() {
 	Button(internal, { as: 'a', href: '/' });
 	// @ts-expect-error a button takes no href
 	return Button(internal, { href: '/' });
+}
+
+export function iconButtonNeedsAnIconAndAName() {
+	IconButton(internal, { icon, 'aria-label': 'Stop icon' });
+	IconButton(internal, { icon, 'aria-labelledby': 'stop-label' });
+	// @ts-expect-error a name is needed
+	IconButton(internal, { icon });
+	// Primer's refuses both. The port's Tooltip hands its trigger the second.
+	IconButton(internal, { icon, 'aria-label': 'Stop icon', ...trigger });
+	// @ts-expect-error an icon is needed
+	return IconButton(internal, { 'aria-label': 'Stop icon' });
+}
+
+export function iconButtonTakesASnippetForAnIcon() {
+	// @ts-expect-error a component goes in a snippet
+	return IconButton(internal, { icon: SearchIcon, 'aria-label': 'Search' });
+}
+
+export function iconButtonAcceptsSizeVariantAndWhatItsTooltipHas() {
+	IconButton(internal, { icon, 'aria-label': 'Stop icon', size: 'small', variant: 'danger' });
+	IconButton(internal, {
+		icon,
+		'aria-label': 'Stop icon',
+		description: 'Stops it',
+		tooltipDirection: 'ne',
+		keybindingHint: ['Mod+S', 'x'],
+		notificationIndicator: 'icon',
+		type: 'submit',
+		onclick: clickedButton,
+		ref: button
+	});
+	// @ts-expect-error it has no leading visual for a dot to be on
+	IconButton(internal, { icon, 'aria-label': 'Stop', notificationIndicator: 'leadingVisual' });
+	// @ts-expect-error it has nothing beside its icon
+	return IconButton(internal, { icon, 'aria-label': 'Stop', leadingVisual: icon });
+}
+
+export function iconButtonAcceptsTheAttributesOfALink() {
+	IconButton(internal, { as: 'a', href: '/', icon, 'aria-label': 'Home', ref: anchor });
+	// @ts-expect-error a button has no href
+	return IconButton(internal, { href: '/', icon, 'aria-label': 'Home' });
+}
+
+export function onlyAnIconButtonHasADotOnItsIcon() {
+	// @ts-expect-error a Button has no icon of its own
+	return Button(internal, { notificationIndicator: 'icon', children: words });
 }

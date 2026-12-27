@@ -1,6 +1,7 @@
 import type { Snippet } from 'svelte';
 import type { HTMLAttributes, SvelteHTMLElements } from 'svelte/elements';
 import type { LinkElement } from '../Link/types.js';
+import type { TooltipDirection, TooltipKeybindingHint } from '../Tooltip/types.js';
 
 export type ButtonVariant = 'default' | 'primary' | 'invisible' | 'danger' | 'link';
 
@@ -84,9 +85,12 @@ type ButtonOwnProps = {
 };
 
 /** ButtonBase's props, with the attributes that any element takes. */
-export type ButtonBaseProps = ButtonOwnProps &
+export type ButtonBaseProps = Omit<ButtonOwnProps, 'notificationIndicator'> &
 	Omit<HTMLAttributes<HTMLElement>, keyof ButtonOwnProps> & {
 		as: string;
+		/** An IconButton's icon, drawn in place of all that a button can have in it. */
+		icon?: Snippet;
+		notificationIndicator?: 'button' | 'leadingVisual' | 'icon';
 		type?: string;
 		ref?: HTMLElement | null;
 	};
@@ -121,3 +125,80 @@ export type LinkButtonProps<As extends keyof SvelteHTMLElements = 'a'> = ButtonP
 	 */
 	as?: As;
 };
+
+type IconButtonName =
+	| {
+			/** Names the button by what it does. It is shown in its tooltip, unless it has a `description`. */
+			'aria-label': string;
+			/** The id of an element that names it instead, such as the Tooltip it is given one by. */
+			'aria-labelledby'?: string | null;
+	  }
+	| {
+			'aria-label'?: undefined;
+			/**
+			 * The id of an element that names the button, in place of `aria-label` where its name is on the
+			 * page. The button then has no tooltip.
+			 */
+			'aria-labelledby': string;
+	  };
+
+type IconButtonOwnProps = Omit<
+	ButtonOwnProps,
+	| 'alignContent'
+	| 'leadingVisual'
+	| 'trailingVisual'
+	| 'trailingAction'
+	| 'children'
+	| 'count'
+	| 'notificationIndicator'
+> & {
+	/** What is in the center of the button, such as an Octicon. */
+	icon: Snippet;
+	/**
+	 * Displays a dot for new activity, on the button's boundary or on its icon. Screen readers aren't
+	 * told of it: say what it means in the button's label or description.
+	 */
+	notificationIndicator?: 'button' | 'icon';
+	/**
+	 * Disables the tooltip that IconButton draws by default.
+	 *
+	 * @default false
+	 */
+	unsafeDisableTooltip?: boolean;
+	/** Shown in the tooltip in place of the `aria-label`, which still names the button. */
+	description?: string;
+	/**
+	 * The direction of the tooltip.
+	 *
+	 * @default 's'
+	 */
+	tooltipDirection?: TooltipDirection;
+	/**
+	 * Keyboard shortcut shown in the tooltip.
+	 *
+	 * @deprecated Use `keybindingHint` instead.
+	 */
+	keyshortcuts?: string;
+	/**
+	 * Keyboard shortcut shown in the tooltip, or several, of which any will do. It binds no keys, and
+	 * does nothing in a button without a tooltip. See KeybindingHint for how one is written.
+	 */
+	keybindingHint?: TooltipKeybindingHint;
+};
+
+/** An IconButton's props, with the attributes of the element it draws: a button unless `as` names another. */
+export type IconButtonProps<As extends keyof SvelteHTMLElements = 'button'> = Omit<
+	SvelteHTMLElements[As],
+	keyof IconButtonOwnProps | 'children' | 'aria-label' | 'aria-labelledby'
+> &
+	IconButtonOwnProps &
+	IconButtonName & {
+		/**
+		 * The element drawn. It should be a button or an a.
+		 *
+		 * @default 'button'
+		 */
+		as?: As;
+		/** The element drawn, bound with `bind:ref`. */
+		ref?: LinkElement<As> | null;
+	};
