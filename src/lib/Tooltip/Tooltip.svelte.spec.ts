@@ -456,7 +456,12 @@ describe('Tooltip parts', () => {
 		await rerender({ rendered: true });
 		const button = document.getElementById('rendered')!;
 		expect(old.isConnected).toBe(true);
-		await expect.poll(() => old.isConnected).toBe(false);
+		await expect
+			.poll(() => {
+				for (const animation of old.getAnimations()) animation.finish();
+				return old.isConnected;
+			})
+			.toBe(false);
 		await focus(button);
 		expect(isOpen()).toBe(true);
 	});
