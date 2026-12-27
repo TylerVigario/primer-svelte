@@ -1,4 +1,4 @@
-import type { Component, Snippet } from 'svelte';
+import type { Snippet } from 'svelte';
 import type { SvelteHTMLElements } from 'svelte/elements';
 import type { LinkElement } from '../Link/types.js';
 
@@ -35,10 +35,10 @@ type TokenOwnProps = {
 	 */
 	disabled?: boolean | null;
 	/**
-	 * A component that renders before the token text, such as an Octicon. It is not rendered when
-	 * `size` is `'small'`.
+	 * What is drawn before the token text, such as an Octicon. It is not drawn when `size` is
+	 * `'small'`.
 	 */
-	leadingVisual?: Component<Record<never, never>>;
+	leadingVisual?: Snippet;
 };
 
 /** A Token's props, with the attributes of the element it is: a span unless `as` names another. */

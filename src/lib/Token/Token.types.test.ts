@@ -1,14 +1,14 @@
 // @primer/react 38.50.0's type tests (packages/react/src/Token/__tests__/Token.types.test.tsx), case by
 // case but for IssueLabelToken's, as calls of the port's Token, which svelte-check checks the way it
 // checks one drawn in markup.
-import type { ComponentInternals } from 'svelte';
+import type { ComponentInternals, Snippet } from 'svelte';
 import type { MouseEventHandler } from 'svelte/elements';
 import CheckIcon from '../octicons/__generated__/CheckIcon.svelte';
-import Heading from '../Heading/Heading.svelte';
-import StateLabel from '../StateLabel/StateLabel.svelte';
 import Token from './Token.svelte';
 
 declare const internal: ComponentInternals;
+declare const icon: Snippet;
+declare const iconOfAToken: Snippet<[string]>;
 declare const anchor: HTMLAnchorElement;
 declare const button: HTMLButtonElement;
 declare const span: HTMLSpanElement;
@@ -62,7 +62,7 @@ export function acceptsHrefProps() {
 }
 
 export function acceptsLeadingVisualProps() {
-	return Token(internal, { text: 'Token test', leadingVisual: CheckIcon });
+	return Token(internal, { text: 'Token test', leadingVisual: icon });
 }
 
 export function acceptsTrailingVisualProps() {
@@ -113,10 +113,11 @@ export function shouldNotAcceptAWrongTargetsEvent() {
 	return Token(internal, { text: 'Token test', as: 'a', onclick: handleButtonClick });
 }
 
-export function shouldNotAcceptALeadingVisualThatNeedsProps() {
-	Token(internal, { text: 'Token test', leadingVisual: Heading });
-	// @ts-expect-error a StateLabel needs its status, and a leading visual is given nothing
-	return Token(internal, { text: 'Token test', leadingVisual: StateLabel });
+export function shouldNotAcceptALeadingVisualThatIsNoSnippetOrTakesParameters() {
+	// @ts-expect-error a component is drawn in a snippet
+	Token(internal, { text: 'Token test', leadingVisual: CheckIcon });
+	// @ts-expect-error a leading visual is given nothing
+	return Token(internal, { text: 'Token test', leadingVisual: iconOfAToken });
 }
 
 // A link or a button with a remove button is drawn in a span, which is then what its ref gives.
