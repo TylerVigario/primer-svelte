@@ -1,3 +1,5 @@
+export { default as AnchoredOverlay } from './AnchoredOverlay/AnchoredOverlay.svelte';
+export type { AnchorAttributes, AnchoredOverlayProps } from './AnchoredOverlay/types.js';
 export { default as AriaAlert } from './live-region/AriaAlert.svelte';
 export { default as AriaStatus } from './live-region/AriaStatus.svelte';
 export type { AriaAlertProps, AriaStatusProps } from './live-region/types.js';

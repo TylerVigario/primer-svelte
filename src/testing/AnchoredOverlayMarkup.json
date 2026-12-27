@@ -1,0 +1,362 @@
+{
+	"plain": {
+		"anchor": "<button id=\"_r_0_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"closed": {
+		"anchor": "<button id=\"_r_2_\" aria-haspopup=\"true\" aria-expanded=\"false\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": null
+	},
+	"detached": {
+		"anchor": "<button data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"an id for the anchor": {
+		"anchor": "<button id=\"my-anchor\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"outside-top, start": {
+		"anchor": "<button id=\"_r_8_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 236px; --left: 400px;\"></div>"
+	},
+	"outside-top, center": {
+		"anchor": "<button id=\"_r_a_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 236px; --left: 340px;\"></div>"
+	},
+	"outside-top, end": {
+		"anchor": "<button id=\"_r_c_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 236px; --left: 280px;\"></div>"
+	},
+	"outside-right, start": {
+		"anchor": "<button id=\"_r_e_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 300px; --left: 484px;\"></div>"
+	},
+	"outside-right, center": {
+		"anchor": "<button id=\"_r_g_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 286px; --left: 484px;\"></div>"
+	},
+	"outside-right, end": {
+		"anchor": "<button id=\"_r_i_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 272px; --left: 484px;\"></div>"
+	},
+	"outside-bottom, start": {
+		"anchor": "<button id=\"_r_k_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"outside-bottom, center": {
+		"anchor": "<button id=\"_r_m_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 340px;\"></div>"
+	},
+	"outside-bottom, end": {
+		"anchor": "<button id=\"_r_o_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 280px;\"></div>"
+	},
+	"outside-left, start": {
+		"anchor": "<button id=\"_r_q_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 300px; --left: 196px;\"></div>"
+	},
+	"outside-left, center": {
+		"anchor": "<button id=\"_r_s_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 286px; --left: 196px;\"></div>"
+	},
+	"outside-left, end": {
+		"anchor": "<button id=\"_r_u_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 272px; --left: 196px;\"></div>"
+	},
+	"inside-top, start": {
+		"anchor": "<button id=\"_r_10_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-top\" data-visibility-visible=\"\" style=\"--top: 304px; --left: 404px;\"></div>"
+	},
+	"inside-top, center": {
+		"anchor": "<button id=\"_r_12_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-top\" data-visibility-visible=\"\" style=\"--top: 304px; --left: 340px;\"></div>"
+	},
+	"inside-top, end": {
+		"anchor": "<button id=\"_r_14_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-top\" data-visibility-visible=\"\" style=\"--top: 304px; --left: 276px;\"></div>"
+	},
+	"inside-right, start": {
+		"anchor": "<button id=\"_r_16_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-right\" data-visibility-visible=\"\" style=\"--top: 304px; --left: 276px;\"></div>"
+	},
+	"inside-right, center": {
+		"anchor": "<button id=\"_r_18_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-right\" data-visibility-visible=\"\" style=\"--top: 286px; --left: 276px;\"></div>"
+	},
+	"inside-right, end": {
+		"anchor": "<button id=\"_r_1a_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-right\" data-visibility-visible=\"\" style=\"--top: 268px; --left: 276px;\"></div>"
+	},
+	"inside-bottom, start": {
+		"anchor": "<button id=\"_r_1c_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-bottom\" data-visibility-visible=\"\" style=\"--top: 268px; --left: 404px;\"></div>"
+	},
+	"inside-bottom, center": {
+		"anchor": "<button id=\"_r_1e_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-bottom\" data-visibility-visible=\"\" style=\"--top: 268px; --left: 340px;\"></div>"
+	},
+	"inside-bottom, end": {
+		"anchor": "<button id=\"_r_1g_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-bottom\" data-visibility-visible=\"\" style=\"--top: 268px; --left: 276px;\"></div>"
+	},
+	"inside-left, start": {
+		"anchor": "<button id=\"_r_1i_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-left\" data-visibility-visible=\"\" style=\"--top: 304px; --left: 404px;\"></div>"
+	},
+	"inside-left, center": {
+		"anchor": "<button id=\"_r_1k_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-left\" data-visibility-visible=\"\" style=\"--top: 286px; --left: 404px;\"></div>"
+	},
+	"inside-left, end": {
+		"anchor": "<button id=\"_r_1m_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-left\" data-visibility-visible=\"\" style=\"--top: 268px; --left: 404px;\"></div>"
+	},
+	"inside-center, start": {
+		"anchor": "<button id=\"_r_1o_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-center\" data-visibility-visible=\"\" style=\"--top: 304px; --left: 340px;\"></div>"
+	},
+	"inside-center, center": {
+		"anchor": "<button id=\"_r_1q_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-center\" data-visibility-visible=\"\" style=\"--top: 286px; --left: 340px;\"></div>"
+	},
+	"inside-center, end": {
+		"anchor": "<button id=\"_r_1s_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-center\" data-visibility-visible=\"\" style=\"--top: 268px; --left: 340px;\"></div>"
+	},
+	"outside-top, start, with offsets": {
+		"anchor": "<button id=\"_r_1u_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 230px; --left: 407px;\"></div>"
+	},
+	"outside-top, center, with offsets": {
+		"anchor": "<button id=\"_r_20_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 230px; --left: 347px;\"></div>"
+	},
+	"outside-top, end, with offsets": {
+		"anchor": "<button id=\"_r_22_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 230px; --left: 273px;\"></div>"
+	},
+	"outside-right, start, with offsets": {
+		"anchor": "<button id=\"_r_24_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 307px; --left: 490px;\"></div>"
+	},
+	"outside-right, center, with offsets": {
+		"anchor": "<button id=\"_r_26_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 293px; --left: 490px;\"></div>"
+	},
+	"outside-right, end, with offsets": {
+		"anchor": "<button id=\"_r_28_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 265px; --left: 490px;\"></div>"
+	},
+	"outside-bottom, start, with offsets": {
+		"anchor": "<button id=\"_r_2a_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 342px; --left: 407px;\"></div>"
+	},
+	"outside-bottom, center, with offsets": {
+		"anchor": "<button id=\"_r_2c_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 342px; --left: 347px;\"></div>"
+	},
+	"outside-bottom, end, with offsets": {
+		"anchor": "<button id=\"_r_2e_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 342px; --left: 273px;\"></div>"
+	},
+	"outside-left, start, with offsets": {
+		"anchor": "<button id=\"_r_2g_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 307px; --left: 190px;\"></div>"
+	},
+	"outside-left, center, with offsets": {
+		"anchor": "<button id=\"_r_2i_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 293px; --left: 190px;\"></div>"
+	},
+	"outside-left, end, with offsets": {
+		"anchor": "<button id=\"_r_2k_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 265px; --left: 190px;\"></div>"
+	},
+	"inside-top, start, with offsets": {
+		"anchor": "<button id=\"_r_2m_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-top\" data-visibility-visible=\"\" style=\"--top: 310px; --left: 407px;\"></div>"
+	},
+	"inside-top, center, with offsets": {
+		"anchor": "<button id=\"_r_2o_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-top\" data-visibility-visible=\"\" style=\"--top: 310px; --left: 347px;\"></div>"
+	},
+	"inside-top, end, with offsets": {
+		"anchor": "<button id=\"_r_2q_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-top\" data-visibility-visible=\"\" style=\"--top: 310px; --left: 273px;\"></div>"
+	},
+	"inside-right, start, with offsets": {
+		"anchor": "<button id=\"_r_2s_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-right\" data-visibility-visible=\"\" style=\"--top: 307px; --left: 270px;\"></div>"
+	},
+	"inside-right, center, with offsets": {
+		"anchor": "<button id=\"_r_2u_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-right\" data-visibility-visible=\"\" style=\"--top: 293px; --left: 270px;\"></div>"
+	},
+	"inside-right, end, with offsets": {
+		"anchor": "<button id=\"_r_30_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-right\" data-visibility-visible=\"\" style=\"--top: 265px; --left: 270px;\"></div>"
+	},
+	"inside-bottom, start, with offsets": {
+		"anchor": "<button id=\"_r_32_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-bottom\" data-visibility-visible=\"\" style=\"--top: 262px; --left: 407px;\"></div>"
+	},
+	"inside-bottom, center, with offsets": {
+		"anchor": "<button id=\"_r_34_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-bottom\" data-visibility-visible=\"\" style=\"--top: 262px; --left: 347px;\"></div>"
+	},
+	"inside-bottom, end, with offsets": {
+		"anchor": "<button id=\"_r_36_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-bottom\" data-visibility-visible=\"\" style=\"--top: 262px; --left: 273px;\"></div>"
+	},
+	"inside-left, start, with offsets": {
+		"anchor": "<button id=\"_r_38_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-left\" data-visibility-visible=\"\" style=\"--top: 307px; --left: 410px;\"></div>"
+	},
+	"inside-left, center, with offsets": {
+		"anchor": "<button id=\"_r_3a_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-left\" data-visibility-visible=\"\" style=\"--top: 293px; --left: 410px;\"></div>"
+	},
+	"inside-left, end, with offsets": {
+		"anchor": "<button id=\"_r_3c_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-left\" data-visibility-visible=\"\" style=\"--top: 265px; --left: 410px;\"></div>"
+	},
+	"inside-center, start, with offsets": {
+		"anchor": "<button id=\"_r_3e_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-center\" data-visibility-visible=\"\" style=\"--top: 307px; --left: 350px;\"></div>"
+	},
+	"inside-center, center, with offsets": {
+		"anchor": "<button id=\"_r_3g_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-center\" data-visibility-visible=\"\" style=\"--top: 293px; --left: 350px;\"></div>"
+	},
+	"inside-center, end, with offsets": {
+		"anchor": "<button id=\"_r_3i_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"inside-center\" data-visibility-visible=\"\" style=\"--top: 265px; --left: 350px;\"></div>"
+	},
+	"outside-top, in the top left": {
+		"anchor": "<button id=\"_r_3k_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 36px; --left: 0px;\"></div>"
+	},
+	"outside-right, in the top left": {
+		"anchor": "<button id=\"_r_3m_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 0px; --left: 84px;\"></div>"
+	},
+	"outside-bottom, in the top left": {
+		"anchor": "<button id=\"_r_3o_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 36px; --left: 0px;\"></div>"
+	},
+	"outside-left, in the top left": {
+		"anchor": "<button id=\"_r_3q_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 0px; --left: 84px;\"></div>"
+	},
+	"outside-top, in the top right": {
+		"anchor": "<button id=\"_r_3s_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 36px; --left: 800px;\"></div>"
+	},
+	"outside-right, in the top right": {
+		"anchor": "<button id=\"_r_3u_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 0px; --left: 716px;\"></div>"
+	},
+	"outside-bottom, in the top right": {
+		"anchor": "<button id=\"_r_40_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 36px; --left: 800px;\"></div>"
+	},
+	"outside-left, in the top right": {
+		"anchor": "<button id=\"_r_42_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 0px; --left: 716px;\"></div>"
+	},
+	"outside-top, in the bottom left": {
+		"anchor": "<button id=\"_r_44_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 624px; --left: 0px;\"></div>"
+	},
+	"outside-right, in the bottom left": {
+		"anchor": "<button id=\"_r_46_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 660px; --left: 84px;\"></div>"
+	},
+	"outside-bottom, in the bottom left": {
+		"anchor": "<button id=\"_r_48_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 624px; --left: 0px;\"></div>"
+	},
+	"outside-left, in the bottom left": {
+		"anchor": "<button id=\"_r_4a_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 660px; --left: 84px;\"></div>"
+	},
+	"outside-top, in the bottom right": {
+		"anchor": "<button id=\"_r_4c_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 624px; --left: 800px;\"></div>"
+	},
+	"outside-right, in the bottom right": {
+		"anchor": "<button id=\"_r_4e_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 660px; --left: 716px;\"></div>"
+	},
+	"outside-bottom, in the bottom right": {
+		"anchor": "<button id=\"_r_4g_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 624px; --left: 800px;\"></div>"
+	},
+	"outside-left, in the bottom right": {
+		"anchor": "<button id=\"_r_4i_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-left\" data-visibility-visible=\"\" style=\"--top: 660px; --left: 716px;\"></div>"
+	},
+	"no room above or below": {
+		"anchor": "<button id=\"_r_4k_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 220px; --left: 484px;\"></div>"
+	},
+	"no room, seen whole": {
+		"anchor": "<button id=\"_r_4m_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 220px; --left: 484px;\"></div>"
+	},
+	"taller than the page": {
+		"anchor": "<button id=\"_r_4o_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 0px; --left: 484px;\"></div>"
+	},
+	"taller than the page, seen whole": {
+		"anchor": "<button id=\"_r_4q_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-right\" data-visibility-visible=\"\" style=\"--top: 0px; --left: 484px;\"></div>"
+	},
+	"sizes": {
+		"anchor": "<button id=\"_r_4s_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-medium=\"\" data-height-small=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"wide, on the right": {
+		"anchor": "<button id=\"_r_4u_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-large=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 136px; --left: 500px;\"></div>"
+	},
+	"class": {
+		"anchor": "<button id=\"_r_50_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"mine theirs prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"the side in overlayProps": {
+		"anchor": "<button id=\"_r_52_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-top\" data-visibility-visible=\"\" style=\"--top: 236px; --left: 400px;\"></div>"
+	},
+	"overlayProps": {
+		"anchor": "<button id=\"_r_54_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"dialog\" data-component=\"AnchoredOverlay\" aria-label=\"Mine\" aria-modal=\"true\" id=\"mine\" overflow=\"hidden\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" data-max-height-small=\"\" data-overflow-hidden=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px; color: red;\"></div>"
+	},
+	"a place of its own": {
+		"anchor": "<button id=\"_r_56_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 5px; --left: 6px;\"></div>"
+	},
+	"hidden by the app": {
+		"anchor": "<button id=\"_r_58_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" data-visibility-hidden=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"a data-component": {
+		"anchor": "<button id=\"_r_5a_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"Mine\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"pinned": {
+		"anchor": "<button id=\"_r_5c_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 636px; --left: 400px;\"></div>"
+	},
+	"fullscreen, on a wide page": {
+		"anchor": "<button id=\"_r_5e_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-responsive=\"fullscreen\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 336px; --left: 400px;\"></div>"
+	},
+	"fullscreen": {
+		"anchor": "<button id=\"_r_0_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-responsive=\"fullscreen\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 136px; --left: 0px;\"></div>"
+	},
+	"narrow, but anchored": {
+		"anchor": "<button id=\"_r_2_\" aria-haspopup=\"true\" aria-expanded=\"true\" tabindex=\"0\" data-anchor=\"\"></button>",
+		"overlay": "<div role=\"none\" data-component=\"AnchoredOverlay\" data-anchor-position=\"false\" data-width-auto=\"\" data-height-auto=\"\" class=\"prc-Overlay-Overlay-jfs-T\" data-side=\"outside-bottom\" data-visibility-visible=\"\" style=\"--top: 136px; --left: 100px;\"></div>"
+	}
+}
