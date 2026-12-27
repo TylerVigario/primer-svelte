@@ -2,6 +2,7 @@ import { render } from 'svelte/server';
 import { describe, expect, it } from 'vitest';
 import * as experimental from '../experimental/index.js';
 import * as entry from '../index.js';
+import { withoutComments } from '../../testing/RadioGroupMarkup.js';
 import Announce from './Announce.svelte';
 import Announcements from './Announcements.test.svelte';
 import AriaAlert from './AriaAlert.svelte';
@@ -26,9 +27,7 @@ describe('Announce, AriaStatus and AriaAlert, drawn on the server', () => {
 			const { body } = render(Announcements, {
 				props: { kind, words: 'Saved', given: { as: 'span', class: 'mine', hidden: true } }
 			});
-			expect(body.replace(/<!--(\[?-?\d*|\]?)-->/g, '')).toBe(
-				'<span data-testid="container" class="mine">Saved</span>'
-			);
+			expect(withoutComments(body)).toBe('<span data-testid="container" class="mine">Saved</span>');
 		}
 	);
 });

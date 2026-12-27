@@ -4,6 +4,7 @@ import { templateContent, type LiveRegionElement } from '@primer/live-region-ele
 import { hydrate, unmount as unmountApp } from 'svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
+import { withoutComments } from '../../testing/RadioGroupMarkup.js';
 import serverMarkup from '../../testing/Announcements.server.txt?raw';
 import VisuallyHidden from '../VisuallyHidden/VisuallyHidden.svelte';
 import Announcements from './Announcements.test.svelte';
@@ -88,7 +89,7 @@ describe('Announce', () => {
 			given: { class: 'mine', title: 'Title' }
 		});
 		const drawn = container.firstElementChild!;
-		expect(drawn.outerHTML.replace(/<!---->/g, '')).toBe(
+		expect(withoutComments(drawn.outerHTML)).toBe(
 			'<div data-testid="container" class="mine" title="Title">test</div>'
 		);
 	});
@@ -330,7 +331,7 @@ describe('AriaStatus', () => {
 			words: 'test',
 			given: { as: 'span', class: 'mine' }
 		});
-		expect(container.firstElementChild!.outerHTML.replace(/<!---->/g, '')).toBe(
+		expect(withoutComments(container.firstElementChild!.outerHTML)).toBe(
 			'<span data-testid="container" class="mine">test</span>'
 		);
 	});
@@ -367,7 +368,7 @@ describe('AriaAlert', () => {
 			words: 'test',
 			given: { as: 'span', class: 'mine' }
 		});
-		expect(container.firstElementChild!.outerHTML.replace(/<!---->/g, '')).toBe(
+		expect(withoutComments(container.firstElementChild!.outerHTML)).toBe(
 			'<span data-testid="container" class="mine">test</span>'
 		);
 	});
