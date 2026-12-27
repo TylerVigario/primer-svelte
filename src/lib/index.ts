@@ -11,6 +11,8 @@ export { default as BranchName } from './BranchName/BranchName.svelte';
 export type { BranchNameProps } from './BranchName/types.js';
 export { default as Button } from './Button/Button.svelte';
 export type { ButtonProps } from './Button/types.js';
+export { default as ButtonGroup } from './ButtonGroup/ButtonGroup.svelte';
+export type { ButtonGroupProps } from './ButtonGroup/types.js';
 export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';

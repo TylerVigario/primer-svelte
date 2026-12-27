@@ -8,6 +8,7 @@
 		Avatar,
 		BranchName,
 		Button,
+		ButtonGroup,
 		Checkbox,
 		CounterLabel,
 		Details,
@@ -49,6 +50,8 @@
 	let button = $state<HTMLButtonElement>();
 	let buttonAsSummary = $state<HTMLElement>();
 	let buttonAsLink = $state<HTMLAnchorElement>();
+	let buttonGroup = $state<HTMLDivElement>();
+	let buttonGroupAsSection = $state<HTMLElement>();
 	let checkbox = $state<HTMLInputElement>();
 	let counterLabel = $state<HTMLSpanElement>();
 	let details = $state<HTMLDetailsElement>();
@@ -100,6 +103,8 @@
 			button,
 			buttonAsSummary,
 			buttonAsLink,
+			buttonGroup,
+			buttonGroupAsSection,
 			checkbox,
 			counterLabel,
 			details,
@@ -231,4 +236,6 @@
 		{#snippet icon()}<SearchIcon />{/snippet}
 	</IconButton>
 	<LinkButton href="#link" bind:ref={buttonAsLink} data-testid="buttonAsLink">Link</LinkButton>
+	<ButtonGroup bind:ref={buttonGroup} data-testid="buttonGroup" />
+	<ButtonGroup as="section" bind:ref={buttonGroupAsSection} data-testid="buttonGroupAsSection" />
 {/if}

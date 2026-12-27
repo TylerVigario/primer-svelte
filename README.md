@@ -113,6 +113,17 @@ An `IconButton` is named by its `aria-label`, which it shows in a tooltip along 
 While it is `loading`, a button shows a spinner, keeps the focus, and does nothing when clicked, so
 that it doesn't submit its form twice. Screen readers say its `loadingAnnouncement`.
 
+A `ButtonGroup` joins buttons in one row. As a `toolbar`, with a name, it is one tab stop, and the
+arrow keys go from one button to the next:
+
+```svelte
+<ButtonGroup role="toolbar" aria-label="Size">
+	<Button>Small</Button>
+	<Button>Medium</Button>
+	<Button>Large</Button>
+</ButtonGroup>
+```
+
 ## Experimental components
 
 Some of Primer React's components are only in its

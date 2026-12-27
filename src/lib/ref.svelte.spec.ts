@@ -10,6 +10,7 @@ import {
 	Avatar,
 	BranchName,
 	Button,
+	ButtonGroup,
 	Checkbox,
 	CounterLabel,
 	Details,
@@ -56,6 +57,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Avatar', any(Avatar), { src: 'data:,' }, HTMLImageElement, 'Avatar'],
 	['BranchName', any(BranchName), {}, HTMLAnchorElement, 'BranchName'],
 	['Button', any(Button), {}, HTMLButtonElement, 'Button'],
+	['ButtonGroup', any(ButtonGroup), {}, HTMLDivElement, 'ButtonGroup'],
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
 	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
 	['Details', any(Details), { children: summary }, HTMLDetailsElement, 'Details'],
@@ -109,7 +111,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(48);
+		expect(Object.keys(refs)).toHaveLength(50);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
@@ -141,6 +143,7 @@ describe('ref', () => {
 	const redrawn: [string, AnyComponent, string, string][] = [
 		['BranchName', any(BranchName), 'a', 'button'],
 		['Button', any(Button), 'button', 'a'],
+		['ButtonGroup', any(ButtonGroup), 'div', 'section'],
 		['Heading', any(Heading), 'h2', 'h3'],
 		['Label', any(Label), 'span', 'button'],
 		['Link', any(Link), 'a', 'button'],
