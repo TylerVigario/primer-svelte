@@ -54,9 +54,10 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-// Focus an element has from the keyboard, which browsers go by the last key or click for.
+// Focus an element has from the keyboard, which browsers go by the last key or click for. WebKit takes
+// no notice of a modifier such as Shift.
 async function focus(element = trigger()) {
-	await userEvent.keyboard('{Shift}');
+	await userEvent.keyboard('{F8}');
 	element.focus();
 	await tick();
 }
