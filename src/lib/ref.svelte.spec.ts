@@ -9,6 +9,7 @@ import { render } from 'vitest-browser-svelte';
 import {
 	Avatar,
 	BranchName,
+	Button,
 	Checkbox,
 	CounterLabel,
 	Details,
@@ -16,6 +17,7 @@ import {
 	Heading,
 	Label,
 	Link,
+	LinkButton,
 	PageHeader,
 	PageLayout,
 	Popover,
@@ -51,6 +53,7 @@ const any = (component: unknown) => component as AnyComponent;
 const components: [string, AnyComponent, Record<string, unknown>, typeof Element, string][] = [
 	['Avatar', any(Avatar), { src: 'data:,' }, HTMLImageElement, 'Avatar'],
 	['BranchName', any(BranchName), {}, HTMLAnchorElement, 'BranchName'],
+	['Button', any(Button), {}, HTMLButtonElement, 'Button'],
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
 	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
 	['Details', any(Details), { children: summary }, HTMLDetailsElement, 'Details'],
@@ -58,6 +61,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Heading', any(Heading), {}, HTMLHeadingElement, 'Heading'],
 	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
 	['Link', any(Link), {}, HTMLAnchorElement, 'Link'],
+	['LinkButton', any(LinkButton), {}, HTMLAnchorElement, 'LinkButton'],
 	['PageHeader', any(PageHeader), {}, HTMLDivElement, 'PageHeader'],
 	['ParentLink', any(PageHeader.ParentLink), {}, HTMLAnchorElement, 'PageHeader.ParentLink'],
 	['Title', any(PageHeader.Title), {}, HTMLHeadingElement, 'PH_Title'],
@@ -102,7 +106,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(44);
+		expect(Object.keys(refs)).toHaveLength(47);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
@@ -133,9 +137,11 @@ describe('ref', () => {
 
 	const redrawn: [string, AnyComponent, string, string][] = [
 		['BranchName', any(BranchName), 'a', 'button'],
+		['Button', any(Button), 'button', 'a'],
 		['Heading', any(Heading), 'h2', 'h3'],
 		['Label', any(Label), 'span', 'button'],
 		['Link', any(Link), 'a', 'button'],
+		['LinkButton', any(LinkButton), 'a', 'button'],
 		['PageHeader', any(PageHeader), 'div', 'header'],
 		['ParentLink', any(PageHeader.ParentLink), 'a', 'button'],
 		['Title', any(PageHeader.Title), 'h2', 'h1'],
@@ -202,6 +208,7 @@ describe("a component's use of its own element", () => {
 	});
 
 	const checked: [string, AnyComponent, string, 'warn' | 'error'][] = [
+		['Button', any(Button), 'p', 'warn'],
 		['Heading', any(Heading), 'p', 'warn'],
 		['Title', any(PageHeader.Title), 'p', 'warn'],
 		['Link', any(Link), 'span', 'error'],

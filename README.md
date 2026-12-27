@@ -78,6 +78,35 @@ An icon sets no `style` attribute: `verticalAlign` is applied by the
 component's stylesheet. So icons keep their alignment under a Content Security
 Policy that refuses inline styles.
 
+## Buttons
+
+A `Button` does something on the page, and a `LinkButton` goes to another. What is before or after
+the text, such as an icon, is given as a snippet:
+
+```svelte
+<script>
+	import { Button, LinkButton } from '@tylervigario/primer-svelte';
+	import { DownloadIcon } from '@tylervigario/primer-svelte/octicons';
+
+	let saving = $state(false);
+
+	async function save() {
+		saving = true;
+		await fetch('/save', { method: 'POST' });
+		saving = false;
+	}
+</script>
+
+<Button variant="primary" loading={saving} loadingAnnouncement="Saving" onclick={save}>Save</Button>
+<LinkButton href="/report.pdf">
+	{#snippet leadingVisual()}<DownloadIcon />{/snippet}
+	Report
+</LinkButton>
+```
+
+While it is `loading`, a button shows a spinner, keeps the focus, and does nothing when clicked, so
+that it doesn't submit its form twice. Screen readers say its `loadingAnnouncement`.
+
 ## Experimental components
 
 Some of Primer React's components are only in its

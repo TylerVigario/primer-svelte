@@ -7,6 +7,7 @@
 	import {
 		Avatar,
 		BranchName,
+		Button,
 		Checkbox,
 		CounterLabel,
 		Details,
@@ -14,6 +15,7 @@
 		Heading,
 		Label,
 		Link,
+		LinkButton,
 		PageHeader,
 		PageLayout,
 		Popover,
@@ -43,6 +45,9 @@
 	let avatar = $state<HTMLImageElement>();
 	let branchName = $state<HTMLAnchorElement>();
 	let branchNameButton = $state<HTMLButtonElement>();
+	let button = $state<HTMLButtonElement>();
+	let buttonAsSummary = $state<HTMLElement>();
+	let buttonAsLink = $state<HTMLAnchorElement>();
 	let checkbox = $state<HTMLInputElement>();
 	let counterLabel = $state<HTMLSpanElement>();
 	let details = $state<HTMLDetailsElement>();
@@ -90,6 +95,9 @@
 			avatar,
 			branchName,
 			branchNameButton,
+			button,
+			buttonAsSummary,
+			buttonAsLink,
 			checkbox,
 			counterLabel,
 			details,
@@ -212,4 +220,9 @@
 	<PageHeader.ParentLink href="#up" bind:ref={parentLink} data-testid="parentLink">
 		Up
 	</PageHeader.ParentLink>
+	<Button bind:ref={button} data-testid="button">Button</Button>
+	<Details>
+		<Button as="summary" bind:ref={buttonAsSummary} data-testid="buttonAsSummary">Button</Button>
+	</Details>
+	<LinkButton href="#link" bind:ref={buttonAsLink} data-testid="buttonAsLink">Link</LinkButton>
 {/if}
