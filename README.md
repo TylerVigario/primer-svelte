@@ -153,6 +153,34 @@ sends every Portal inside that component to the container it names:
 `onClickOutside` is called with each such click. Calling the event's `preventDefault()` there keeps it
 open.
 
+## Tooltips
+
+`Tooltip` shows text beside a button while the pointer or the keyboard's focus is on it, and gives
+screen readers the same text as the button's description, or as its name with `type="label"`. Primer
+React adds what that takes to the button inside it. A Svelte component can't, so here the app draws the
+button, and spreads on it what the tooltip hands over:
+
+```svelte
+<script>
+	import { Tooltip } from '@tylervigario/primer-svelte';
+</script>
+
+<Tooltip text="Copies the link">
+	{#snippet children(trigger)}
+		<button {...trigger}>Copy</button>
+	{/snippet}
+</Tooltip>
+```
+
+A button with a description of its own, such as an element whose id is `note`, names both:
+
+```svelte
+<button {...trigger} aria-describedby="note {trigger['aria-describedby']}">Copy</button>
+```
+
+`Tooltip.Root`, `Tooltip.Trigger` and `Tooltip.Popup` are for a tooltip that shows more than text, or
+that the app opens and closes, with `bind:open`.
+
 ## Parts given as snippets
 
 Some of Primer React's components pick their parts out of their children:
