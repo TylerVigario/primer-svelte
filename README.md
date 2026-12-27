@@ -219,6 +219,29 @@ A button with a description of its own, such as an element whose id is `note`, n
 `Tooltip.Root`, `Tooltip.Trigger` and `Tooltip.Popup` are for a tooltip that shows more than text, or
 that the app opens and closes, with `bind:open`.
 
+## Announcements
+
+`AriaStatus` has screen readers say what it holds each time that changes, after what they are saying.
+Keep it on the page, and change what is in it:
+
+```svelte
+<script>
+	import { AriaStatus } from '@tylervigario/primer-svelte';
+
+	let message = $state('');
+</script>
+
+<button onclick={() => (message = 'Saved')}>Save</button>
+<AriaStatus>{message}</AriaStatus>
+```
+
+`AriaAlert` is for what can't wait. It is said at once, and when it is first shown too, which
+`AriaStatus` does with `announceOnShow`. Either one inside `VisuallyHidden` is heard but not seen.
+
+They speak through a `<live-region>`,
+[Primer's own](https://github.com/primer/live-region-element), which they add to the page where it has
+none. It stays hidden under a Content Security Policy that refuses inline styles.
+
 ## Parts given as snippets
 
 Some of Primer React's components pick their parts out of their children:
