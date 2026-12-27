@@ -8,7 +8,7 @@ import type { LiveRegionElement } from '@primer/live-region-element';
 import { flushSync, hydrate, unmount as unmountApp } from 'svelte';
 import { cdp, page, server, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render } from 'vitest-browser-svelte';
+import { cleanup, render } from 'vitest-browser-svelte';
 import {
 	asDrawn,
 	asPorted,
@@ -50,6 +50,8 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+	// Before the live region goes, as a button that loads would have another made for it.
+	cleanup();
 	for (const element of added.splice(0)) element.remove();
 	for (const region of document.querySelectorAll('live-region')) region.remove();
 	for (const name of ['data-color-mode', 'data-light-theme', 'data-a11y-link-underlines', 'dir'])
