@@ -6,6 +6,8 @@
 	It leaves out nothing.
 
 	It departs from Primer only in that:
+	- its keys are in the same order in right-to-left text. Primer's are then in reverse, with K before
+	  Control.
 	- it draws the elements that Primer has Text draw, with Text's class and data-component, so that its
 	  stylesheet reaches them: Svelte drops a rule for an element another component draws.
 	- its classes are KeybindingHint, Chord, ChordNormal, ChordOnEmphasis, ChordOnPrimary and ChordSmall,
@@ -43,6 +45,7 @@
 <!-- No whitespace but where Primer has it. The spaces between keys are for screen readers. -->
 <!-- prettier-ignore -->
 <kbd
+	dir="ltr"
 	class={[className, 'KeybindingHint', 'Text']}
 	data-testid="keybinding-hint"
 	data-component="KeybindingHint"

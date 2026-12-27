@@ -14,6 +14,7 @@ import primerStyles from '../../testing/KeybindingHintPrimer.css?raw';
 import KeybindingHint from './KeybindingHint.svelte';
 import KeybindingHintOn from './KeybindingHintOn.test.svelte';
 import type { Platform } from './platform.js';
+import type { KeybindingHintProps } from './types.js';
 
 vi.mock(import('@primer/behaviors/utils'), { spy: true });
 
@@ -189,15 +190,39 @@ describe("KeybindingHint, beyond Primer's tests", () => {
 			expect(drawn.length, shape).toBe(expected.length);
 			drawn.forEach((element, index) => {
 				const [ours, primers] = [getComputedStyle(element), getComputedStyle(expected[index])];
-				for (const name of primers)
+				for (const name of primers) {
+					// What `dir` does for the text around it.
+					if (name === 'unicode-bidi' && element.tagName === 'KBD') continue;
 					expect(ours.getPropertyValue(name), `${shape}: ${name}`).toBe(
 						primers.getPropertyValue(name)
 					);
+				}
 			});
 			await unmount();
 		}
 		theirs.remove();
 		sheet.remove();
+	});
+
+	it.each<[string, KeybindingHintProps, string]>([
+		['a chord', { keys: 'Control+Shift+K' }, '⌃ ⇧ K'],
+		['a sequence', { keys: 'Control+x y' }, '⌃ X Y'],
+		['names', { keys: 'Control+Shift+K', format: 'full' }, 'Control + Shift + K'],
+		['a sequence of names', { keys: 'Control+x y', format: 'full' }, 'Control + X Y']
+	])('has its keys left to right in either direction of text: %s', async (_, props, shown) => {
+		for (const dir of ['ltr', 'rtl']) {
+			const target = document.body.appendChild(document.createElement('div'));
+			target.dir = dir;
+			const { container, unmount } = await render(KeybindingHint, { target, props });
+			const keys = [...container.querySelectorAll('[aria-hidden]')].map((key) => ({
+				text: key.textContent.trim(),
+				left: key.getBoundingClientRect().left
+			}));
+			const fromTheLeft = keys.sort((a, b) => a.left - b.left).map(({ text }) => text);
+			expect(fromTheLeft.join(' '), dir).toBe(shown);
+			await unmount();
+			target.remove();
+		}
 	});
 
 	it('takes over what the server drew, and names the keys of the platform it is seen on', async () => {

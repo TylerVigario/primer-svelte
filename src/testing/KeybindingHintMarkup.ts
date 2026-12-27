@@ -49,10 +49,15 @@ const entities: Record<string, string> = {
 const withoutEntities = (html: string) =>
 	html.replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => entities[entity]);
 
-/** Primer's markup with its CSS modules' hashed class names as this port names them. */
+/**
+ * Primer's markup with its CSS modules' hashed class names as this port names them, and the direction
+ * the port gives it.
+ */
 export function asPorted(html: string) {
 	return withoutEntities(
-		html.replace(/prc-(?:KeybindingHint|components|Text|src)-(\w+)-[\w-]{5}(?=[ "])/g, '$1')
+		html
+			.replace(/prc-(?:KeybindingHint|components|Text|src)-(\w+)-[\w-]{5}(?=[ "])/g, '$1')
+			.replace(/<kbd /g, '<kbd dir="ltr" ')
 	);
 }
 
