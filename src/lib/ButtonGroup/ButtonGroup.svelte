@@ -48,7 +48,8 @@
 
 	const isToolbar = $derived(role === 'toolbar');
 
-	const toolbar = (element: HTMLElement) => startFocusZone(element, FocusKeys.ArrowHorizontal);
+	const toolbar = (element: HTMLElement) =>
+		startFocusZone(element, { bindKeys: FocusKeys.ArrowHorizontal, focusOutBehavior: 'wrap' });
 </script>
 
 <svelte:element

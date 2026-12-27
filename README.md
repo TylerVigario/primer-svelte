@@ -237,6 +237,29 @@ refs, it takes the elements themselves:
 
 `top`, `right`, `bottom` and `left` are its place on the page. Without them it is at the top left.
 
+`AnchoredOverlay` is one beside the button that opens it, which stays beside it as the page changes. Its
+`renderAnchor` draws the button, with the attributes it is given:
+
+```svelte
+<script>
+	import { AnchoredOverlay, Button } from '@tylervigario/primer-svelte';
+
+	let open = $state(false);
+</script>
+
+<AnchoredOverlay bind:open overlayProps={{ role: 'dialog', 'aria-label': 'Filters' }}>
+	{#snippet renderAnchor(anchor)}
+		<Button {...anchor}>Filter</Button>
+	{/snippet}
+	<button onclick={() => (open = false)}>Apply</button>
+</AnchoredOverlay>
+```
+
+The focus stays in it while it is open, where the up and down arrows go from one element to the next. `side`
+and `align` say where it is. With `variant={{ regular: 'anchored', narrow: 'fullscreen' }}` it covers
+narrow screens. An app that opens it from an element of its own gives that as `anchorRef`, in place of
+`renderAnchor`.
+
 ## Tooltips
 
 `Tooltip` shows text beside a button while the pointer or the keyboard's focus is on it, and gives
