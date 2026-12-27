@@ -1,7 +1,7 @@
 <!--
 	A tooltip in parts, whose trigger is in a box. `rendered` has its trigger drawn by `render`, `markup`
-	is what its popup holds, `bound` is a binding of its open, and a trigger that is `fading` is there for
-	a moment after it is gone.
+	is what its popup holds, `bound` is a binding of its open, and a trigger that is `fading` stays
+	after it is gone, until a test ends its fade.
 -->
 <script lang="ts">
 	import type { SvelteHTMLElements } from 'svelte/elements';
@@ -54,7 +54,9 @@
 		{:else if fading}
 			<Tooltip.Trigger>
 				{#snippet render({ children, ...given }: TooltipTriggerRenderProps)}
-					<button {...given} out:fade|global={{ duration: 50 }}>Go{@render children?.()}</button>
+					<button {...given} out:fade|global={{ duration: 60_000 }}>
+						Go{@render children?.()}
+					</button>
 				{/snippet}
 			</Tooltip.Trigger>
 		{:else if hasTrigger}

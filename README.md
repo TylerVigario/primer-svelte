@@ -153,6 +153,44 @@ sends every Portal inside that component to the container it names:
 `onClickOutside` is called with each such click. Calling the event's `preventDefault()` there keeps it
 open.
 
+## Overlays
+
+`Overlay` is a surface over the page, for a menu or a dialog of your own. It is open for as long as it is
+drawn. Focus moves into it as it opens, and back to `returnFocusRef` as it closes. Where Primer React takes
+refs, it takes the elements themselves:
+
+```svelte
+<script>
+	import { Overlay } from '@tylervigario/primer-svelte';
+
+	let open = $state(false);
+	let button = $state();
+
+	const close = () => (open = false);
+</script>
+
+<button bind:this={button} onclick={() => (open = !open)}>Rename</button>
+
+{#if open}
+	<Overlay
+		role="dialog"
+		aria-label="Rename"
+		top={40}
+		left={8}
+		width="small"
+		returnFocusRef={button}
+		ignoreClickRefs={[button]}
+		onEscape={close}
+		onClickOutside={close}
+	>
+		<input aria-label="Name" />
+		<button onclick={close}>Save</button>
+	</Overlay>
+{/if}
+```
+
+`top`, `right`, `bottom` and `left` are its place on the page. Without them it is at the top left.
+
 ## Tooltips
 
 `Tooltip` shows text beside a button while the pointer or the keyboard's focus is on it, and gives
