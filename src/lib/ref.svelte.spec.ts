@@ -15,6 +15,7 @@ import {
 	Details,
 	FormControl,
 	Heading,
+	IconButton,
 	Label,
 	Link,
 	LinkButton,
@@ -42,6 +43,7 @@ type Told = Record<string, Element | null | undefined>;
 
 const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
 const label = html('<label>Label</label>');
+const icon = html('<svg></svg>');
 const summary = html('<summary>Summary</summary>');
 
 // A component as RefOf takes it. Its own type goes, as a list of them all is a union too complex for
@@ -59,6 +61,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Details', any(Details), { children: summary }, HTMLDetailsElement, 'Details'],
 	['FormControl', any(FormControl), { label }, HTMLDivElement, 'FormControl'],
 	['Heading', any(Heading), {}, HTMLHeadingElement, 'Heading'],
+	['IconButton', any(IconButton), { icon, 'aria-label': 'Icon' }, HTMLButtonElement, 'IconButton'],
 	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
 	['Link', any(Link), {}, HTMLAnchorElement, 'Link'],
 	['LinkButton', any(LinkButton), {}, HTMLAnchorElement, 'LinkButton'],
@@ -106,7 +109,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(47);
+		expect(Object.keys(refs)).toHaveLength(48);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`

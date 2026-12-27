@@ -1,5 +1,5 @@
-// Test helpers, outside the package: what Primer draws for a Button and a LinkButton, and how to compare
-// it with what the port draws.
+// Test helpers, outside the package: what Primer draws for a Button, an IconButton and a LinkButton, and
+// how to compare it with what the port draws.
 import markup from './ButtonMarkup.json';
 import { withAttributesInOrder } from './FormControlMarkup.js';
 import { withoutComments } from './RadioGroupMarkup.js';
@@ -7,9 +7,10 @@ import { withoutComments } from './RadioGroupMarkup.js';
 /** What a case puts in one of a button's parts. */
 export type Visual = 'icon' | 'label' | 'keys';
 
-/** A button: a LinkButton if `link`, its own props, and what is in it. */
+/** A button: a LinkButton if `link`, an IconButton if `alone`, its own props, and what is in it. */
 export type ButtonCase = {
 	link?: boolean;
+	alone?: Visual;
 	own?: Record<string, unknown>;
 	text?: string;
 	leading?: Visual;
@@ -27,6 +28,11 @@ const variants = ['default', 'primary', 'invisible', 'danger', 'link'];
 const sizes = ['small', 'medium', 'large'];
 
 const full: ButtonCase = { text: 'Save', leading: 'icon', trailing: 'icon', action: 'icon' };
+
+const iconButton = (own: Record<string, unknown> = {}): ButtonCase => ({
+	alone: 'icon',
+	own: { 'aria-label': 'Search', ...own }
+});
 
 const each = (names: string[], of: (name: string) => ButtonCase) =>
 	Object.fromEntries(names.map((name) => [name, of(name)] as const));
@@ -185,7 +191,54 @@ export const buttons: Record<string, ButtonCase> = {
 		'link variant',
 		each(variants, (variant) => ({ link: true, text: 'Docs', own: { href: '#docs', variant } }))
 	),
-	'link loading': { link: true, text: 'Docs', own: { id: 'mine', href: '#docs', loading: true } }
+	'link loading': { link: true, text: 'Docs', own: { id: 'mine', href: '#docs', loading: true } },
+	...named('icon button', {
+		plain: iconButton(),
+		...each(variants, (variant) => iconButton({ variant, unsafeDisableTooltip: true })),
+		...named(
+			'disabled',
+			each(variants, (variant) => iconButton({ variant, disabled: true }))
+		),
+		...named(
+			'inactive',
+			each(variants, (variant) => iconButton({ variant, inactive: true }))
+		),
+		...each(sizes, (size) => iconButton({ size })),
+		'aria-disabled': iconButton({ 'aria-disabled': true }),
+		attributes: iconButton({
+			id: 'mine',
+			class: 'mine',
+			title: 'Mine',
+			type: 'submit',
+			name: 'find'
+		}),
+		'data-component': iconButton({ 'data-component': 'Mine' }),
+		described: iconButton({ description: 'Finds a food' }),
+		'described by': iconButton({ 'aria-describedby': 'note' }),
+		'described by both': iconButton({ description: 'Finds a food', 'aria-describedby': 'note' }),
+		'labelled by': { alone: 'icon', own: { 'aria-labelledby': 'note' } },
+		direction: iconButton({ tooltipDirection: 'ne' }),
+		shortcut: iconButton({ keybindingHint: 'Control+K' }),
+		shortcuts: iconButton({ keybindingHint: ['Control+K', '/'], description: 'Finds a food' }),
+		keyshortcuts: iconButton({ keyshortcuts: 'Control+K' }),
+		'keyshortcuts without a tooltip': iconButton({
+			keyshortcuts: 'Control+K',
+			unsafeDisableTooltip: true
+		}),
+		'menu open': iconButton({ 'aria-haspopup': 'true', 'aria-expanded': true }),
+		dot: iconButton({ notificationIndicator: 'icon' }),
+		'dot button': iconButton({ notificationIndicator: 'button' }),
+		block: iconButton({ block: true }),
+		link: iconButton({ as: 'a', href: '#docs' }),
+		loading: iconButton({ id: 'mine', loading: true }),
+		'loading described': iconButton({ id: 'mine', loading: true, description: 'Finds a food' }),
+		'loading without a tooltip': iconButton({
+			id: 'mine',
+			loading: true,
+			unsafeDisableTooltip: true
+		}),
+		'not loading': iconButton({ loading: false })
+	})
 };
 
 // What differs from one drawing to the next, and an icon's path, which octicons' own tests compare.
@@ -206,7 +259,7 @@ export function asPorted(html: string) {
 		settled(
 			html
 				.replace(
-					/prc-(?:Button|CounterLabel|VisuallyHidden|KeybindingHint|components)-([a-zA-Z]+)-[\w-]{5}(?=[ "])/g,
+					/prc-(?:Button|CounterLabel|VisuallyHidden|KeybindingHint|TooltipV2|components)-([a-zA-Z]+)-[\w-]{5}(?=[ "])/g,
 					'$1'
 				)
 				.replace(/prc-(?:Spinner|Text|src)-(\w+)-[\w-]{5}(?=[ "])/g, '$1')
@@ -215,7 +268,13 @@ export function asPorted(html: string) {
 					/^<div data-loading-wrapper/,
 					'<div class="ConditionalWrapper" data-loading-wrapper'
 				)
-				.replace(/^<div(.*)<\/div>$/s, '<span$1</span>')
+				.replace(/^<div(.*)<\/div>/s, '<span$1</span>')
+				// An icon button has no text for Primer's to be named by.
+				.replace(
+					/(?<= class="[^"]*IconButton".* )aria-labelledby="mine-label( [^"]+)?" /,
+					(_, tooltip?: string) => (tooltip ? `aria-labelledby="${tooltip.trim()}" ` : '')
+				)
+				.replace(/\b_r_\w+_(?=")/g, 'generated')
 				.replace(/<div( id="[\w-]+-loading-announcement">[^<]*)<\/div>/, '<span$1</span>')
 				.replaceAll('style="vertical-align: text-bottom;"', 'data-vertical-align="text-bottom"')
 				.replaceAll('<kbd ', '<kbd dir="ltr" ')
@@ -229,6 +288,7 @@ export function asDrawn(html: string) {
 		settled(
 			withoutComments(html)
 				.replace(/ svelte-[a-z0-9]+(?=")/g, '')
+				.replace(/(?<=[" ])[cs]\d+(?=")/g, 'generated')
 				.replace(/ class="svelte-[a-z0-9]+"/g, '')
 		)
 	);

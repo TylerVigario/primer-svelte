@@ -15,6 +15,7 @@
 		Heading,
 		Label,
 		Link,
+		IconButton,
 		LinkButton,
 		PageHeader,
 		PageLayout,
@@ -33,7 +34,7 @@
 		Truncate
 	} from './index.js';
 	import { SkeletonAvatar, SkeletonText } from './experimental/index.js';
-	import { AlertIcon } from './octicons/index.js';
+	import { AlertIcon, SearchIcon } from './octicons/index.js';
 	import type { TooltipTriggerAttributes, TooltipTriggerRenderProps } from './Tooltip/types.js';
 
 	let {
@@ -55,6 +56,7 @@
 	let heading = $state<HTMLHeadingElement>();
 	let icon = $state<SVGSVGElement>();
 	let label = $state<HTMLSpanElement>();
+	let iconButton = $state<HTMLButtonElement>();
 	let labelButton = $state<HTMLButtonElement>();
 	let link = $state<HTMLAnchorElement>();
 	let linkButton = $state<HTMLButtonElement>();
@@ -105,6 +107,7 @@
 			heading,
 			icon,
 			label,
+			iconButton,
 			labelButton,
 			link,
 			linkButton,
@@ -224,5 +227,8 @@
 	<Details>
 		<Button as="summary" bind:ref={buttonAsSummary} data-testid="buttonAsSummary">Button</Button>
 	</Details>
+	<IconButton bind:ref={iconButton} aria-label="Icon" data-testid="iconButton">
+		{#snippet icon()}<SearchIcon />{/snippet}
+	</IconButton>
 	<LinkButton href="#link" bind:ref={buttonAsLink} data-testid="buttonAsLink">Link</LinkButton>
 {/if}

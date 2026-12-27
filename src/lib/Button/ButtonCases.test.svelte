@@ -10,10 +10,12 @@
 	import KeybindingHint from '../KeybindingHint/KeybindingHint.svelte';
 	import SearchIcon from '../octicons/__generated__/SearchIcon.svelte';
 	import Button from './Button.svelte';
+	import IconButton from './IconButton.svelte';
 	import LinkButton from './LinkButton.svelte';
 
 	let {
 		link,
+		alone,
 		own,
 		text,
 		leading,
@@ -23,7 +25,9 @@
 	}: ButtonCase & { given?: Record<string, unknown> } = $props();
 
 	// Its own type goes, as a case may be of any element.
-	const Any = $derived((link ? LinkButton : Button) as unknown as AnyComponent);
+	const Any = $derived(
+		(alone ? IconButton : link ? LinkButton : Button) as unknown as AnyComponent
+	);
 
 	const visuals: Record<Visual, Snippet> = { icon, label, keys };
 </script>
@@ -35,6 +39,7 @@
 
 <Any
 	{...own}
+	{...alone && { icon: visuals[alone] }}
 	leadingVisual={leading && visuals[leading]}
 	trailingVisual={trailing && visuals[trailing]}
 	trailingAction={action && visuals[action]}

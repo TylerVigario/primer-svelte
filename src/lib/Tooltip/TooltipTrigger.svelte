@@ -19,7 +19,7 @@
 <script lang="ts" generics="As extends keyof SvelteHTMLElements = 'button'">
 	import type { ClassValue, SvelteHTMLElements } from 'svelte/elements';
 	import { attachRef } from '../internal/utils/attachRef.js';
-	import { getTooltipContext } from './TooltipContext.js';
+	import { getTooltipContext, setTooltipTrigger } from './TooltipContext.js';
 	import type { TooltipTriggerProps } from './types.js';
 
 	let {
@@ -32,6 +32,7 @@
 	}: TooltipTriggerProps<As> = $props();
 
 	const { tooltip } = getTooltipContext('Tooltip.Trigger');
+	setTooltipTrigger();
 
 	const attachedRef = attachRef<HTMLElement>((drawn) => (ref = drawn as typeof ref));
 

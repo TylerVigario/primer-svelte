@@ -29,3 +29,11 @@ export function getTooltipContext(part: string): TooltipContext {
 }
 
 export const setTooltipContext = set;
+
+const [, setTrigger, isTrigger] = createContext<true>();
+
+/** Tells what is drawn inside that it is a tooltip's trigger, for an IconButton to draw none of its own. */
+export const setTooltipTrigger = () => setTrigger(true);
+
+/** Whether this is drawn as a tooltip's trigger. */
+export const isTooltipTrigger = isTrigger;
