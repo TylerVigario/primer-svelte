@@ -29,9 +29,11 @@
 
 {#snippet bold()}<b>node</b>{/snippet}
 
+{#snippet icon()}<GitBranchIcon />{/snippet}
+
 {#snippet drawn()}
 	<Any
-		leadingVisual={visual ? GitBranchIcon : undefined}
+		leadingVisual={visual ? icon : undefined}
 		{...token}
 		text={node ? bold : token.text}
 		bind:ref
