@@ -27,10 +27,12 @@
 		SubNav,
 		Text,
 		Token,
+		Tooltip,
 		Truncate
 	} from './index.js';
 	import { SkeletonAvatar, SkeletonText } from './experimental/index.js';
 	import { AlertIcon } from './octicons/index.js';
+	import type { TooltipTriggerAttributes, TooltipTriggerRenderProps } from './Tooltip/types.js';
 
 	let {
 		show = true,
@@ -76,6 +78,10 @@
 	let titleArea = $state<HTMLDivElement>();
 	let token = $state<HTMLSpanElement>();
 	let tokenLink = $state<HTMLAnchorElement | HTMLSpanElement>();
+	let tooltip = $state<HTMLElement>();
+	let tooltipPopup = $state<HTMLSpanElement>();
+	let tooltipTrigger = $state<HTMLButtonElement>();
+	let tooltipTriggerRendered = $state<HTMLElement>();
 	let truncate = $state<HTMLDivElement>();
 	let truncateLink = $state<HTMLAnchorElement>();
 
@@ -119,6 +125,10 @@
 			titleArea,
 			token,
 			tokenLink,
+			tooltip,
+			tooltipPopup,
+			tooltipTrigger,
+			tooltipTriggerRendered,
 			truncate,
 			truncateLink
 		})
@@ -166,6 +176,23 @@
 	<Text bind:ref={text} data-testid="text">Text</Text>
 	<Token text="Token" bind:ref={token} data-testid="token" />
 	<Token as="a" text="Token" onRemove={() => {}} bind:ref={tokenLink} data-testid="tokenLink" />
+	<Tooltip text="Text" bind:ref={tooltip}>
+		{#snippet children(trigger: TooltipTriggerAttributes)}
+			<button {...trigger} data-testid="tooltip">Button</button>
+		{/snippet}
+	</Tooltip>
+	<Tooltip.Root>
+		<Tooltip.Trigger bind:ref={tooltipTrigger} data-testid="tooltipTrigger">Button</Tooltip.Trigger>
+		<Tooltip.Popup bind:ref={tooltipPopup} data-testid="tooltipPopup">Text</Tooltip.Popup>
+	</Tooltip.Root>
+	<Tooltip.Root>
+		<Tooltip.Trigger bind:ref={tooltipTriggerRendered}>
+			{#snippet render(attributes: TooltipTriggerRenderProps)}
+				<button {...attributes} data-testid="tooltipTriggerRendered">Button</button>
+			{/snippet}
+		</Tooltip.Trigger>
+		<Tooltip.Popup>Text</Tooltip.Popup>
+	</Tooltip.Root>
 	<Truncate title="Text" bind:ref={truncate} data-testid="truncate">Text</Truncate>
 	<Truncate as={Link} title="Text" bind:ref={truncateLink} data-testid="truncateLink">
 		Text
