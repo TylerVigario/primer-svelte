@@ -27,6 +27,8 @@ export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
 export { default as Link } from './Link/Link.svelte';
 export type { LinkProps } from './Link/types.js';
+export { default as Overlay } from './Overlay/Overlay.svelte';
+export type { OverlayHeight, OverlayProps, OverlayWidth } from './Overlay/types.js';
 export { PageHeader } from './PageHeader/index.js';
 export type {
 	PageHeaderChildrenProps,

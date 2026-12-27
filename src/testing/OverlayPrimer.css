@@ -1,0 +1,214 @@
+/* @primer/react 38.50.0's stylesheet for its overlay, as built (MIT, see LICENSE-PRIMER), for the tests to
+ * compare the port with. */
+@keyframes prc-Overlay-overlay-appear-JpFey {
+	0% {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+.prc-Overlay-Overlay-jfs-T {
+	background-color: var(--overlay-bgColor, #fff);
+	border-radius: var(--borderRadius-large, 0.75rem);
+	box-shadow: var(
+		--shadow-floating-small,
+		0 0 0 1px #d1d9e080,
+		0 6px 12px -3px #25292e0a,
+		0 6px 18px 0 #25292e1f
+	);
+	height: auto;
+	max-height: 100vh;
+	max-width: calc(100vw - 2rem);
+	min-width: 192px;
+	overflow: auto;
+	position: absolute;
+	width: auto;
+}
+.prc-Overlay-Overlay-jfs-T:not([data-anchor-position]):not([data-variant='modal']),
+.prc-Overlay-Overlay-jfs-T[data-anchor-position='false'] {
+	bottom: var(--bottom, auto);
+	right: var(--right, auto);
+}
+@media screen and (max-width: calc(48rem - 0.02px)) {
+	.prc-Overlay-Overlay-jfs-T[data-responsive='fullscreen']:not([data-anchor-position]):not(
+			[data-variant='modal']
+		):not([data-variant]),
+	.prc-Overlay-Overlay-jfs-T[data-responsive='fullscreen'][data-anchor-position='false']:not(
+			.prc-Overlay-does-not-exist-pxAm4
+		):not([data-variant]) {
+		left: 0;
+		top: 0;
+	}
+}
+.prc-Overlay-Overlay-jfs-T:not([data-anchor-position]):not([data-variant='modal']):not(
+		[data-variant]
+	),
+.prc-Overlay-Overlay-jfs-T[data-anchor-position='false']:not(.prc-Overlay-does-not-exist-pxAm4):not(
+		[data-variant]
+	) {
+	left: var(--left, auto);
+	top: var(--top, auto);
+}
+.prc-Overlay-Overlay-jfs-T:focus {
+	outline: none;
+}
+@media (forced-colors: active) {
+	.prc-Overlay-Overlay-jfs-T {
+		outline: 1px solid transparent;
+	}
+}
+.prc-Overlay-Overlay-jfs-T:where([data-reflow-container='true']) {
+	max-width: calc(100vw - 2rem);
+}
+.prc-Overlay-Overlay-jfs-T:where([data-overflow-auto]) {
+	overflow: auto;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-overflow-hidden]) {
+	overflow: hidden;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-overflow-scroll]) {
+	overflow: scroll;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-overflow-visible]) {
+	overflow: visible;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-xsmall]) {
+	height: 192px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-small]) {
+	height: 256px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-medium]) {
+	height: 320px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-large]) {
+	height: 432px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-xlarge]) {
+	height: 600px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-auto]),
+.prc-Overlay-Overlay-jfs-T:where([data-height-initial]) {
+	height: auto;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-height-fit-content]) {
+	height: -moz-fit-content;
+	height: fit-content;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-height-xsmall]) {
+	max-height: min(192px, 100vh);
+}
+@supports (height: 100dvh) {
+	.prc-Overlay-Overlay-jfs-T:where([data-max-height-xsmall]) {
+		max-height: min(192px, 100dvh);
+	}
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-height-small]) {
+	max-height: min(256px, 100vh);
+}
+@supports (height: 100dvh) {
+	.prc-Overlay-Overlay-jfs-T:where([data-max-height-small]) {
+		max-height: min(256px, 100dvh);
+	}
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-height-medium]) {
+	max-height: min(320px, 100vh);
+}
+@supports (height: 100dvh) {
+	.prc-Overlay-Overlay-jfs-T:where([data-max-height-medium]) {
+		max-height: min(320px, 100dvh);
+	}
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-height-large]) {
+	max-height: min(432px, 100vh);
+}
+@supports (height: 100dvh) {
+	.prc-Overlay-Overlay-jfs-T:where([data-max-height-large]) {
+		max-height: min(432px, 100dvh);
+	}
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-height-xlarge]) {
+	max-height: min(600px, 100vh);
+}
+@supports (height: 100dvh) {
+	.prc-Overlay-Overlay-jfs-T:where([data-max-height-xlarge]) {
+		max-height: min(600px, 100dvh);
+	}
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-height-fit-content]) {
+	max-height: -moz-fit-content;
+	max-height: fit-content;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-width-small]) {
+	width: 256px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-width-medium]) {
+	width: 320px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-width-large]) {
+	width: 480px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-width-xlarge]) {
+	width: 640px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-width-xxlarge]) {
+	width: 960px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-width-auto]) {
+	width: auto;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-width-small]) {
+	max-width: 256px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-width-medium]) {
+	max-width: 320px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-width-large]) {
+	max-width: 480px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-width-xlarge]) {
+	max-width: 640px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-max-width-xxlarge]) {
+	max-width: 960px;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-visibility-visible]) {
+	visibility: visible;
+}
+.prc-Overlay-Overlay-jfs-T:where([data-visibility-hidden]) {
+	visibility: hidden;
+}
+@media screen and (max-width: calc(48rem - 0.02px)) {
+	.prc-Overlay-Overlay-jfs-T:where([data-responsive='fullscreen']),
+	.prc-Overlay-Overlay-jfs-T[data-component='AnchoredOverlay'][data-responsive='fullscreen'][data-anchor-position='true'],
+	.prc-Overlay-Overlay-jfs-T[data-responsive='fullscreen'][data-anchor-position='true'] {
+		border-radius: unset;
+		height: 100vh;
+		left: 0;
+		margin: 0;
+		max-height: none;
+		max-width: none;
+		padding-bottom: env(safe-area-inset-bottom);
+		position: fixed;
+		top: 0;
+		width: 100vw;
+	}
+	@supports (height: 100dvh) {
+		.prc-Overlay-Overlay-jfs-T:where([data-responsive='fullscreen']),
+		.prc-Overlay-Overlay-jfs-T[data-component='AnchoredOverlay'][data-responsive='fullscreen'][data-anchor-position='true'],
+		.prc-Overlay-Overlay-jfs-T[data-responsive='fullscreen'][data-anchor-position='true'] {
+			height: 100dvh;
+		}
+	}
+}
+@supports (height: 100dvh) {
+	.prc-Overlay-Overlay-jfs-T:where([data-variant='fullscreen']) {
+		height: 100dvh;
+	}
+}
+@media (prefers-reduced-motion: no-preference) {
+	.prc-Overlay-Overlay-jfs-T {
+		animation: prc-Overlay-overlay-appear-JpFey 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+	}
+}
