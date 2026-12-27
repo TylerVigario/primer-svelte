@@ -4,6 +4,7 @@ import type { SvelteHTMLElements } from 'svelte/elements';
 import type { OverlayHeight, OverlayProps, OverlayWidth } from '../lib/Overlay/types.js';
 import { withAttributesInOrder } from './FormControlMarkup.js';
 import markup from './OverlayMarkup.json';
+import { withoutComments } from './RadioGroupMarkup.js';
 
 /** An Overlay's props, but what every one of them needs. */
 export type OverlayCase = Partial<OverlayProps<keyof SvelteHTMLElements>>;
@@ -92,6 +93,6 @@ export function asPorted(html: string) {
 /** The port's markup without Svelte's comments and scoping class. */
 export function asDrawn(html: string) {
 	return withAttributesInOrder(
-		withStylesInOrder(html.replace(/<!--.*?-->/g, '').replace(/ svelte-\w+/g, ''))
+		withStylesInOrder(withoutComments(html).replace(/ svelte-[a-z0-9]+(?=")/g, ''))
 	);
 }

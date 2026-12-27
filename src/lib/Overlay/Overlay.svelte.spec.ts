@@ -43,6 +43,7 @@ beforeEach(async () => {
 });
 
 afterEach(() => {
+	vi.restoreAllMocks();
 	for (const name of ['data-color-mode', 'data-light-theme', 'dir'])
 		document.documentElement.removeAttribute(name);
 	for (const id of ['page-style', 'primer-style']) document.getElementById(id)?.remove();
@@ -210,34 +211,44 @@ describe("Overlay, beyond Primer's tests", () => {
 		}
 	});
 
-	it('fades in, and slides from the side of the anchor it is on', async () => {
-		const { rerender } = await render(OverlayCases, { overlay: { anchorSide: 'outside-bottom' } });
-		const animations = () => drawnOverlay().getAnimations();
+	it('fades in', async () => {
+		await render(OverlayCases);
+		const { animationName, animationDuration, animationTimingFunction } =
+			getComputedStyle(drawnOverlay());
+		expect(animationName).toContain('overlay-appear');
+		expect(animationDuration).toBe('0.2s');
+		expect(animationTimingFunction).toBe('cubic-bezier(0.33, 1, 0.68, 1)');
+		const frames = [...document.styleSheets]
+			.flatMap((sheet) => [...sheet.cssRules])
+			.find((rule) => rule instanceof CSSKeyframesRule && rule.name === animationName);
+		expect((frames as CSSKeyframesRule).findRule('0%')!.style.opacity).toBe('0');
+	});
+
+	it('slides from the side of the anchor it is on', async () => {
+		const animate = vi.spyOn(Element.prototype, 'animate');
+		// Those it has, over or not, but for those it has called off.
 		const slides = () =>
-			animations()
-				.filter((animation) => !(animation instanceof CSSAnimation))
-				.map((animation) => (animation.effect as KeyframeEffect).getKeyframes()[0].transform);
-		const [fade] = animations().filter((animation) => animation instanceof CSSAnimation);
-		expect(fade.effect!.getTiming()).toMatchObject({ duration: 200 });
-		expect((fade.effect as KeyframeEffect).getKeyframes().map(({ opacity }) => opacity)).toEqual([
-			'0',
-			'1'
-		]);
-		expect(slides()).toEqual(['translate(0px, -8px)']);
-		const slide = animations().find((animation) => !(animation instanceof CSSAnimation))!
-			.effect as KeyframeEffect;
+			animate.mock.results
+				.map(({ value }) => value as Animation)
+				.filter(({ playState }) => playState !== 'idle')
+				.map(({ effect }) => effect as KeyframeEffect);
+		const starts = () => slides().map((slide) => slide.getKeyframes()[0].transform);
+		const { rerender } = await render(OverlayCases, { overlay: { anchorSide: 'outside-bottom' } });
+		expect(starts()).toEqual(['translate(0px, -8px)']);
+		const [slide] = slides();
+		expect(slide.target).toBe(drawnOverlay());
 		expect(slide.getTiming()).toMatchObject({
 			duration: 200,
 			easing: 'cubic-bezier(0.33, 1, 0.68, 1)'
 		});
 		expect(slide.getKeyframes()[1].transform).toBe('translate(0px, 0px)');
-		for (const [anchorSide, slide] of [
+		for (const [anchorSide, start] of [
 			['inside-top', 'translate(0px, 8px)'],
 			['outside-right', 'translate(-8px, 0px)'],
 			['inside-left', 'translate(8px, 0px)']
 		] as const) {
 			await rerender({ overlay: { anchorSide } });
-			expect(slides(), anchorSide).toEqual([slide]);
+			expect(starts(), anchorSide).toEqual([start]);
 		}
 		for (const overlay of [
 			{ anchorSide: 'inside-center' },
@@ -245,10 +256,10 @@ describe("Overlay, beyond Primer's tests", () => {
 			{ anchorSide: 'outside-bottom', visibility: 'hidden' }
 		] satisfies OverlayCase[]) {
 			await rerender({ overlay });
-			expect(slides(), JSON.stringify(overlay)).toEqual([]);
+			expect(starts(), JSON.stringify(overlay)).toEqual([]);
 		}
 		await rerender({ overlay: { anchorSide: 'outside-bottom', visibility: 'visible' } });
-		expect(slides()).toEqual(['translate(0px, -8px)']);
+		expect(starts()).toEqual(['translate(0px, -8px)']);
 	});
 
 	describe.runIf(server.browser === 'chromium')('with media it emulates', () => {
@@ -259,8 +270,10 @@ describe("Overlay, beyond Primer's tests", () => {
 
 		it('comes without moving for someone who asks for less motion', async () => {
 			await emulate('prefers-reduced-motion', 'reduce');
+			const animate = vi.spyOn(Element.prototype, 'animate');
 			await render(OverlayCases, { overlay: { anchorSide: 'outside-bottom' } });
-			expect(drawnOverlay().getAnimations()).toEqual([]);
+			expect(animate).not.toHaveBeenCalled();
+			expect(getComputedStyle(drawnOverlay()).animationName).toBe('none');
 		});
 
 		it('has an outline in forced colors, with the focus as without', async () => {
@@ -458,17 +471,17 @@ describe("Overlay, beyond Primer's tests", () => {
 
 	it('keeps its focus, its height and its slide as another of its props changes', async () => {
 		const overlay: OverlayCase = { height: 'initial', anchorSide: 'outside-bottom' };
+		const animate = vi.spyOn(Element.prototype, 'animate');
 		const { rerender } = await render(OverlayPage, { open: true, overlay });
 		(button('More').element() as HTMLElement).focus();
-		const animations = drawnOverlay().getAnimations();
-		const { height } = box();
+		// Not its box, which the slide moves.
+		const height = drawnOverlay().offsetHeight;
 		page.getByText('Are you sure?').element().append(document.createElement('br'), 'Really?');
 		await rerender({ overlay: { ...overlay, title: 'Mine' } });
 		expect(drawnOverlay().title).toBe('Mine');
 		await expect.element(button('More')).toHaveFocus();
-		expect(box().height).toBe(height);
-		// The ones there were, unless they are over.
-		for (const animation of drawnOverlay().getAnimations()) expect(animations).toContain(animation);
+		expect(drawnOverlay().offsetHeight).toBe(height);
+		expect(animate).toHaveBeenCalledOnce();
 	});
 
 	it('closes without an element to hand focus back to', async () => {
