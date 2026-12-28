@@ -33,21 +33,23 @@
 		child?: boolean;
 		text?: string;
 	} = $props();
+
+	// Each is read only where it is given.
+	const { text: labelText, ...labelProps } = $derived(labelGiven!);
+	const { text: captionText, ...captionProps } = $derived(captionGiven!);
+	const { text: validationText, ...validationProps } = $derived(validationGiven!);
 </script>
 
 {#snippet label()}
-	{@const { text, ...given } = labelGiven!}
-	<RadioGroup.Label {...given}>{text}</RadioGroup.Label>
+	<RadioGroup.Label {...labelProps}>{labelText}</RadioGroup.Label>
 {/snippet}
 
 {#snippet caption()}
-	{@const { text, ...given } = captionGiven!}
-	<RadioGroup.Caption {...given}>{text}</RadioGroup.Caption>
+	<RadioGroup.Caption {...captionProps}>{captionText}</RadioGroup.Caption>
 {/snippet}
 
 {#snippet validation()}
-	{@const { text, ...given } = validationGiven!}
-	<RadioGroup.Validation {...given}>{text}</RadioGroup.Validation>
+	<RadioGroup.Validation {...validationProps}>{validationText}</RadioGroup.Validation>
 {/snippet}
 
 {#snippet option(labelText: string, radio: RadioProps)}

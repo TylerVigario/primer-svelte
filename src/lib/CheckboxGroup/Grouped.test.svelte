@@ -36,21 +36,23 @@
 		child?: boolean;
 		text?: string;
 	} = $props();
+
+	// Each is read only where it is given.
+	const { text: labelText, ...labelProps } = $derived(labelGiven!);
+	const { text: captionText, ...captionProps } = $derived(captionGiven!);
+	const { text: validationText, ...validationProps } = $derived(validationGiven!);
 </script>
 
 {#snippet label()}
-	{@const { text, ...given } = labelGiven!}
-	<CheckboxGroup.Label {...given}>{text}</CheckboxGroup.Label>
+	<CheckboxGroup.Label {...labelProps}>{labelText}</CheckboxGroup.Label>
 {/snippet}
 
 {#snippet caption()}
-	{@const { text, ...given } = captionGiven!}
-	<CheckboxGroup.Caption {...given}>{text}</CheckboxGroup.Caption>
+	<CheckboxGroup.Caption {...captionProps}>{captionText}</CheckboxGroup.Caption>
 {/snippet}
 
 {#snippet validation()}
-	{@const { text, ...given } = validationGiven!}
-	<CheckboxGroup.Validation {...given}>{text}</CheckboxGroup.Validation>
+	<CheckboxGroup.Validation {...validationProps}>{validationText}</CheckboxGroup.Validation>
 {/snippet}
 
 {#snippet option(labelText: string, checkbox: CheckboxProps)}

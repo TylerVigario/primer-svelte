@@ -3,7 +3,7 @@
 // install (`prepare`), so the components follow whichever @primer/octicons is installed, and the
 // folder is not committed.
 //
-// Ported from @primer/octicons-react 19.43.1 (MIT, see LICENSE-OCTICONS):
+// Ported from @primer/octicons-react 19.44.0 (MIT, see LICENSE-OCTICONS):
 // lib/octicons_react/script/build.ts, in github.com/primer/octicons.
 //
 // It leaves out:

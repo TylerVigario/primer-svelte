@@ -12,15 +12,18 @@
 	function component(part: PageHeaderPart) {
 		return (part === 'Root' ? PageHeader : PageHeader[part]) as Component<{ children?: Snippet }>;
 	}
+
+	function drawn([part, props, ...children]: PageHeaderElement) {
+		return { Part: component(part), props, children };
+	}
 </script>
 
-{#snippet tree([part, props, ...children]: PageHeaderElement)}
-	{@const Part = component(part)}
+{#snippet tree({ Part, props, children }: ReturnType<typeof drawn>)}
 	<Part {...props}>
 		{#each children as child, index (index)}{#if typeof child === 'string'}{child}{:else}{@render tree(
-					child
+					drawn(child)
 				)}{/if}{/each}
 	</Part>
 {/snippet}
 
-{@render tree(node)}
+{@render tree(drawn(node))}
