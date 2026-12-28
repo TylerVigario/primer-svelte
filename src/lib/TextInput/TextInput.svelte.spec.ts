@@ -137,7 +137,7 @@ describe("TextInput's value", () => {
 	it("is the defaultValue's at first, and once the form is reset", async () => {
 		await render(TextInputPage, { own: { defaultValue: 'Milk', characterLimit: 5 } });
 		await expect.element(bound()).toHaveTextContent('"Milk"');
-		await userEvent.type(input(), 'shake');
+		await userEvent.fill(input(), 'Milkshake');
 		expect(count()).toBe('4 characters over');
 		expect(input().getAttribute('aria-invalid')).toBe('true');
 		await page.getByRole('button', { name: 'Reset' }).click();
@@ -177,12 +177,12 @@ describe('TextInput, as the page hydrates', () => {
 	}
 
 	it('keeps and counts what was typed before', async () => {
-		const remove = await hydrated(() => userEvent.type(input(), 'shake'), {
+		const remove = await hydrated(() => userEvent.fill(input(), 'Milkshake'), {
 			own: limited,
 			act: () => {}
 		});
-		expect(input().value.length).toBe(9);
-		await expect.element(bound()).toHaveTextContent(JSON.stringify(input().value));
+		expect(input().value).toBe('Milkshake');
+		await expect.element(bound()).toHaveTextContent('"Milkshake"');
 		expect(count()).toBe('4 characters over');
 		await remove();
 	});
@@ -421,9 +421,10 @@ describe("TextInput's box", () => {
 
 	it.each(Object.keys(turned))('is the other way round in right-to-left text: %s', async (name) => {
 		await render(TextInputCaseTest, turned[name]);
-		// A spinner turns.
+		// A spinner turns, and Safari's own width for an input is a pixel less in right-to-left text.
 		added.push(document.head.appendChild(document.createElement('style')));
-		added[added.length - 1].textContent = 'svg { animation: none !important; }';
+		added[added.length - 1].textContent =
+			'svg { animation: none !important; } input { width: 150px !important; }';
 		const before = places();
 		document.documentElement.dir = 'rtl';
 		expect(places()).toEqual(before);
