@@ -17,6 +17,10 @@
 	- it takes style as a string, which goes after the width, min-width and max-width it sets.
 	- the deprecated small variant's font-size is var(--text-body-size-small). Primer writes
 	  (--text-body-size-small), which the browser drops, so Primer's keeps the medium size.
+	- on a narrow screen in iOS, which zooms in on a field with smaller text, its text is 16 pixels, the
+	  small size's too. Primer has this after 38.50.0 (primer/react pull request 9172).
+	- the space around its visuals is the other way round in right-to-left text. Primer's stays as it is
+	  in left-to-right text (primer/react issue 9402).
 	- under forced colours, the arrow in a Select takes FieldText. Primer quotes the colour,
 	  'FieldText', which the browser drops.
 -->
@@ -169,9 +173,11 @@
 			align-self: stretch;
 		}
 
-		/* Ensures inputs don't zoom on mobile but are body-font size on desktop */
-		@media screen and (min-width: 48rem) {
-			font-size: var(--text-body-size-medium);
+		/* Ensures inputs don't zoom on mobile iPhone but retain their size elsewhere */
+		@media screen and (max-width: calc(48rem - 0.02px)) {
+			@supports (-webkit-touch-callout: none) {
+				font-size: var(--text-body-size-large);
+			}
 		}
 
 		--inner-action-size: var(--base-size-24); /* Default size */
@@ -181,11 +187,17 @@
 
 			min-height: var(--base-size-28);
 			padding-top: 3px;
-			padding-right: var(--base-size-8);
+			padding-inline-end: var(--base-size-8);
 			padding-bottom: 3px;
-			padding-left: var(--base-size-8);
+			padding-inline-start: var(--base-size-8);
 			font-size: var(--text-body-size-small);
 			line-height: var(--base-size-20);
+
+			@media screen and (max-width: calc(48rem - 0.02px)) {
+				@supports (-webkit-touch-callout: none) {
+					font-size: var(--text-body-size-large);
+				}
+			}
 		}
 
 		&:where([data-size='large']) {
@@ -193,40 +205,46 @@
 
 			height: var(--base-size-40);
 			padding-top: 10px;
-			padding-right: var(--base-size-8);
+			padding-inline-end: var(--base-size-8);
 			padding-bottom: 10px;
-			padding-left: var(--base-size-8);
+			padding-inline-start: var(--base-size-8);
 		}
 
 		/* Deprecated */
 		&:where([data-variant='small']) {
 			min-height: 28px;
 			padding-top: 3px;
-			padding-right: var(--base-size-8);
+			padding-inline-end: var(--base-size-8);
 			padding-bottom: 3px;
-			padding-left: var(--base-size-8);
+			padding-inline-start: var(--base-size-8);
 			font-size: var(--text-body-size-small);
 			line-height: var(--base-size-20);
+
+			@media screen and (max-width: calc(48rem - 0.02px)) {
+				@supports (-webkit-touch-callout: none) {
+					font-size: var(--text-body-size-large);
+				}
+			}
 		}
 
 		/* Deprecated */
 		&:where([data-variant='large']) {
 			padding-top: 10px;
-			padding-right: var(--base-size-8);
+			padding-inline-end: var(--base-size-8);
 			padding-bottom: 10px;
-			padding-left: var(--base-size-8);
+			padding-inline-start: var(--base-size-8);
 			font-size: var(--text-title-size-medium);
 		}
 	}
 
 	.TextInputWrapper {
-		padding-right: 0;
-		padding-left: 0;
+		padding-inline-end: 0;
+		padding-inline-start: 0;
 
 		> :global(input),
 		> :global(select) {
-			padding-right: 0;
-			padding-left: 0;
+			padding-inline-end: 0;
+			padding-inline-start: 0;
 		}
 
 		/* Repeat and position set for form states (success, error, etc) */
@@ -236,7 +254,7 @@
 		background-position: right 8px center;
 
 		& > :global(:not(:last-child)) {
-			margin-right: var(--base-size-8);
+			margin-inline-end: var(--base-size-8);
 		}
 
 		& :global(.TextInput-icon),
@@ -248,12 +266,12 @@
 
 		/* With leading visual */
 		&:where([data-leading-visual]) {
-			padding-left: var(--base-size-8);
+			padding-inline-start: var(--base-size-8);
 		}
 
 		/* With trailing visual */
 		&:where([data-trailing-visual][data-no-trailing-action]) {
-			padding-right: var(--base-size-8);
+			padding-inline-end: var(--base-size-8);
 		}
 
 		/* Only trailing visual */
@@ -261,14 +279,14 @@
 		&:where([data-no-leading-visual][data-trailing-action]) {
 			> :global(input),
 			> :global(select) {
-				padding-left: var(--base-size-8);
+				padding-inline-start: var(--base-size-8);
 			}
 		}
 
 		/* Only leading visual */
 		&:where([data-no-trailing-visual][data-no-trailing-action]) > :global(input),
 		&:where([data-no-trailing-visual][data-no-trailing-action]) > :global(select) {
-			padding-right: var(--base-size-8);
+			padding-inline-end: var(--base-size-8);
 		}
 
 		/* No visuals at all */
@@ -276,19 +294,19 @@
 			> :global(input),
 		&:where([data-no-leading-visual][data-no-trailing-visual][data-no-trailing-action])
 			> :global(select) {
-			padding-left: var(--base-size-12);
-			padding-right: var(--base-size-12);
+			padding-inline-start: var(--base-size-12);
+			padding-inline-end: var(--base-size-12);
 		}
 	}
 
 	/* Large size input */
 	.TextInputWrapper:where([data-size='large']) {
 		&:where([data-leading-visual]) {
-			padding-left: var(--base-size-12);
+			padding-inline-start: var(--base-size-12);
 		}
 
 		&:where([data-trailing-visual][data-no-trailing-action]) {
-			padding-right: var(--base-size-12);
+			padding-inline-end: var(--base-size-12);
 		}
 	}
 

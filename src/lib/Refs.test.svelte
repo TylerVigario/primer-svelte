@@ -31,6 +31,7 @@
 		StateLabel,
 		SubNav,
 		Text,
+		TextInput,
 		Token,
 		Tooltip,
 		Truncate
@@ -91,6 +92,8 @@
 	let subNavLink = $state<HTMLAnchorElement>();
 	let subNavLinks = $state<HTMLDivElement>();
 	let text = $state<HTMLSpanElement>();
+	let textInput = $state<HTMLInputElement>();
+	let textInputAction = $state<HTMLButtonElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
 	let token = $state<HTMLSpanElement>();
@@ -150,6 +153,8 @@
 			subNavLink,
 			subNavLinks,
 			text,
+			textInput,
+			textInputAction,
 			title,
 			titleArea,
 			token,
@@ -203,6 +208,17 @@
 		</SubNav.Links>
 	</SubNav>
 	<Text bind:ref={text} data-testid="text">Text</Text>
+	<TextInput aria-label="Text" bind:ref={textInput} data-testid="textInput">
+		{#snippet trailingAction()}
+			<TextInput.Action
+				aria-label="Search"
+				bind:ref={textInputAction}
+				data-testid="textInputAction"
+			>
+				{#snippet icon()}<SearchIcon />{/snippet}
+			</TextInput.Action>
+		{/snippet}
+	</TextInput>
 	<Token text="Token" bind:ref={token} data-testid="token" />
 	<Token as="a" text="Token" onRemove={() => {}} bind:ref={tokenLink} data-testid="tokenLink" />
 	<Tooltip text="Text" bind:ref={tooltip}>

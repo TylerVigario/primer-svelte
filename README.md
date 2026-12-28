@@ -330,6 +330,38 @@ does an item that opens a submenu, in an `ActionMenu` among the items of another
 `bind:open` opens it from elsewhere, and an item whose `onSelect` prevents the default of its event leaves it
 open.
 
+## Text fields
+
+A `TextInput` is a field for a line of text. Its value can be bound, as with Svelte's own input, and a
+`FormControl` labels it:
+
+```svelte
+<script>
+	import { FormControl, TextInput } from '@tylervigario/primer-svelte';
+	import { XIcon } from '@tylervigario/primer-svelte/octicons';
+
+	let name = $state('');
+</script>
+
+<FormControl>
+	{#snippet label()}<FormControl.Label>Name</FormControl.Label>{/snippet}
+	<TextInput bind:value={name} characterLimit={40}>
+		{#snippet trailingAction()}
+			<TextInput.Action aria-label="Clear the name" onclick={() => (name = '')}>
+				{#snippet icon()}<XIcon />{/snippet}
+			</TextInput.Action>
+		{/snippet}
+	</TextInput>
+</FormControl>
+```
+
+`leadingVisual` and `trailingVisual` are drawn in it before and after its text, and are a snippet or a
+string, such as `$`. With a `characterLimit`, it says how many characters are left, and looks invalid once
+there are too many: the app decides whether to take them.
+
+`required` tells screen readers only, as in Primer React. The browser still sends the form, so that the
+app can show what is missing in a `FormControl.Validation`.
+
 ## Labels
 
 A `LabelGroup` puts labels in a row, each in a `LabelGroup.Item`. With a `visibleChildCount` of `auto` it

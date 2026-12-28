@@ -122,6 +122,8 @@ export { SubNav } from './SubNav/index.js';
 export type { SubNavLinkProps, SubNavLinksProps, SubNavProps } from './SubNav/types.js';
 export { default as Text } from './Text/Text.svelte';
 export type { TextProps } from './Text/types.js';
+export { TextInput } from './TextInput/index.js';
+export type { TextInputActionProps, TextInputProps } from './TextInput/types.js';
 export { default as Token } from './Token/Token.svelte';
 export type { TokenProps } from './Token/types.js';
 export { Tooltip } from './Tooltip/index.js';
