@@ -42,10 +42,9 @@
 	import {
 		formControlInputProps,
 		getFormControlContext,
-		warnOfOwnInputProps
+		warnOfFieldInput
 	} from '../FormControl/FormControlContext.js';
 	import TextInputWrapper from '../internal/components/TextInputWrapper/TextInputWrapper.svelte';
-	import { warning } from '../internal/utils/warning.js';
 	import type { SelectProps } from './types.js';
 
 	let {
@@ -78,15 +77,12 @@
 
 	$effect.pre(() => {
 		if (!formControl) return;
-		warnOfOwnInputProps({ id: rest.id, disabled: disabledProp, required: requiredProp });
-		warning(
-			formControl.layout === 'horizontal' && formControl.hasLeadingVisual,
-			'A leading visual is only rendered for a checkbox or radio form control. If you want to render a leading visual inside of your input, check if your input supports a leading visual.'
-		);
-		warning(
-			formControl.layout !== 'horizontal' && formControl.validationMessageId && !validationStatus,
-			`the input isn't drawn in its validation message's state: pass the message's variant to the input component as validationStatus`
-		);
+		warnOfFieldInput(formControl, {
+			id: rest.id,
+			disabled: disabledProp,
+			required: requiredProp,
+			validationStatus
+		});
 	});
 
 	// The element for this component's own use: an unbound ref is lost once the app spreads new props.

@@ -446,7 +446,8 @@ describe('LabelGroup, with an overlay', () => {
 					dir === 'ltr'
 						? [first.left - box.left, box.right - last.right]
 						: [box.right - first.right, last.left - box.left];
-				return [Math.round(start), Math.round(end), Math.round(last.top - box.top)];
+				// Adding 0 makes a -0, which a distance just below 0 is rounded to, a 0.
+				return [start, end, last.top - box.top].map((distance) => Math.round(distance) + 0);
 			})
 			.toEqual([0, 8, 8]);
 	});
