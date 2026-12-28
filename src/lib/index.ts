@@ -1,3 +1,16 @@
+export { ActionList } from './ActionList/index.js';
+export type {
+	ActionListDescriptionProps,
+	ActionListDividerProps,
+	ActionListGroupHeadingProps,
+	ActionListGroupProps,
+	ActionListHeadingProps,
+	ActionListItemProps,
+	ActionListLinkItemProps,
+	ActionListProps,
+	ActionListTrailingActionProps,
+	ActionListVisualProps
+} from './ActionList/types.js';
 export { default as AnchoredOverlay } from './AnchoredOverlay/AnchoredOverlay.svelte';
 export type { AnchorAttributes, AnchoredOverlayProps } from './AnchoredOverlay/types.js';
 export { default as AriaAlert } from './live-region/AriaAlert.svelte';

@@ -124,6 +124,35 @@ arrow keys go from one button to the next:
 </ButtonGroup>
 ```
 
+## Action lists
+
+`ActionList` is a list of things to do or to choose, and what menus are made of. An item is a button, or a
+link as an `ActionList.LinkItem`, and what is in it is given as snippets:
+
+```svelte
+<script>
+	import { ActionList } from '@tylervigario/primer-svelte';
+	import { PencilIcon } from '@tylervigario/primer-svelte/octicons';
+</script>
+
+<ActionList>
+	{#snippet heading()}<ActionList.Heading as="h2">This file</ActionList.Heading>{/snippet}
+	<ActionList.Item onSelect={rename}>
+		{#snippet leadingVisual()}
+			<ActionList.LeadingVisual><PencilIcon /></ActionList.LeadingVisual>
+		{/snippet}
+		Rename
+	</ActionList.Item>
+	<ActionList.LinkItem href="/history">History</ActionList.LinkItem>
+	<ActionList.Divider />
+	<ActionList.Item variant="danger" onSelect={remove}>Delete</ActionList.Item>
+</ActionList>
+```
+
+With a `role` of `listbox` and a `selectionVariant`, its items are there to be chosen: an item shows and
+says that it is while it is `selected`, which the app changes in the item's `onSelect`. The up and down arrows
+go from one to the next.
+
 ## Experimental components
 
 Some of Primer React's components are only in its

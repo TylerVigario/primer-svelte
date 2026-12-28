@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import {
+		ActionList,
 		Avatar,
 		BranchName,
 		Button,
@@ -44,6 +45,12 @@
 	}: { show?: boolean; told: (refs: Record<string, Element | null | undefined>) => void } =
 		$props();
 
+	let actionItem = $state<HTMLElement>();
+	let actionLinkItem = $state<HTMLAnchorElement>();
+	let actionList = $state<HTMLUListElement>();
+	let actionListAsOl = $state<HTMLOListElement>();
+	let actionListHeading = $state<HTMLHeadingElement>();
+	let actionListTrailing = $state<HTMLButtonElement | HTMLAnchorElement>();
 	let avatar = $state<HTMLImageElement>();
 	let branchName = $state<HTMLAnchorElement>();
 	let branchNameButton = $state<HTMLButtonElement>();
@@ -97,6 +104,12 @@
 
 	$effect(() =>
 		told({
+			actionItem,
+			actionLinkItem,
+			actionList,
+			actionListAsOl,
+			actionListHeading,
+			actionListTrailing,
 			avatar,
 			branchName,
 			branchNameButton,
@@ -238,4 +251,25 @@
 	<LinkButton href="#link" bind:ref={buttonAsLink} data-testid="buttonAsLink">Link</LinkButton>
 	<ButtonGroup bind:ref={buttonGroup} data-testid="buttonGroup" />
 	<ButtonGroup as="section" bind:ref={buttonGroupAsSection} data-testid="buttonGroupAsSection" />
+	<ActionList bind:ref={actionList} data-testid="actionList">
+		{#snippet heading()}
+			<ActionList.Heading as="h2" bind:ref={actionListHeading} data-testid="actionListHeading">
+				List
+			</ActionList.Heading>
+		{/snippet}
+		<ActionList.Item bind:ref={actionItem} data-testid="actionItem">
+			Item
+			{#snippet trailingAction()}
+				<ActionList.TrailingAction
+					label="Pin"
+					bind:ref={actionListTrailing}
+					data-testid="actionListTrailing"
+				/>
+			{/snippet}
+		</ActionList.Item>
+		<ActionList.LinkItem href="#a" bind:ref={actionLinkItem} data-testid="actionLinkItem">
+			Link
+		</ActionList.LinkItem>
+	</ActionList>
+	<ActionList as="ol" bind:ref={actionListAsOl} data-testid="actionListAsOl" />
 {/if}
