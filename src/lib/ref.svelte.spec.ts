@@ -33,6 +33,7 @@ import {
 	StateLabel,
 	SubNav,
 	Text,
+	TextInput,
 	Token,
 	Truncate
 } from './index.js';
@@ -127,6 +128,14 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['SubNav.Link', any(SubNav.Link), {}, HTMLAnchorElement, 'SubNav.Link'],
 	['SubNav.Links', any(SubNav.Links), {}, HTMLDivElement, 'SubNav.Links'],
 	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
+	['TextInput', any(TextInput), { 'data-component': 'Input' }, HTMLInputElement, 'Input'],
+	[
+		'TextInput.Action',
+		any(TextInput.Action),
+		{ icon, 'aria-label': 'Icon' },
+		HTMLButtonElement,
+		'IconButton'
+	],
 	['Token', any(Token), { text: 'Token', 'data-component': 'Token' }, HTMLSpanElement, 'Token'],
 	[
 		'Truncate',
@@ -142,7 +151,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(56);
+		expect(Object.keys(refs)).toHaveLength(58);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
@@ -213,6 +222,25 @@ describe('ref', () => {
 		expect(set.mock.lastCall![0]).toBe(container.querySelector('li'));
 		await rerender({ given: {} });
 		expect(set.mock.lastCall![0]).toBe(container.querySelector('button'));
+	});
+
+	it("gives TextInput.Action's new button as it is given a text, and a tooltip", async () => {
+		const set = vi.fn();
+		const component = any(TextInput.Action);
+		const named = { 'aria-label': 'Search' };
+		const { container, rerender } = await render(RefOf, {
+			component,
+			given: { icon, ...named },
+			set
+		});
+		const text = createRawSnippet(() => ({ render: () => '<b>Search</b>' }));
+		for (const given of [{ children: text }, { children: text, ...named }, { icon, ...named }]) {
+			const before = container.querySelector('button');
+			expect(set.mock.lastCall![0]).toBe(before);
+			await rerender({ given });
+			expect(container.querySelector('button')).not.toBe(before);
+			expect(set.mock.lastCall![0]).toBe(container.querySelector('button'));
+		}
 	});
 
 	it("gives FormControl's new root when its layout changes", async () => {

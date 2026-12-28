@@ -166,6 +166,26 @@ export function warnOfOwnInputProps(own: { id?: unknown; disabled?: unknown; req
 }
 
 /**
+ * Warns, as Primer's FormControl does, of the props a text field or select in it was given itself, and
+ * of a leading visual in the horizontal layout. It also warns of a validation message beside an input
+ * with no validationStatus of its own, which Primer's FormControl hands it from the message.
+ */
+export function warnOfFieldInput(
+	formControl: FormControlContext,
+	own: { id?: unknown; disabled?: unknown; required?: unknown; validationStatus?: unknown }
+) {
+	warnOfOwnInputProps(own);
+	warning(
+		formControl.layout === 'horizontal' && formControl.hasLeadingVisual,
+		'A leading visual is only rendered for a checkbox or radio form control. If you want to render a leading visual inside of your input, check if your input supports a leading visual.'
+	);
+	warning(
+		formControl.layout !== 'horizontal' && formControl.validationMessageId && !own.validationStatus,
+		`the input isn't drawn in its validation message's state: pass the message's variant to the input component as validationStatus`
+	);
+}
+
+/**
  * Warns of a validation message for a checkbox or radio, as Primer's FormControl does, and of a
  * checkbox or radio in the vertical layout, which Primer's FormControl doesn't draw it in.
  */
