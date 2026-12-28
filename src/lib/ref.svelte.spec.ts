@@ -7,15 +7,20 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import {
+	ActionList,
 	Avatar,
 	BranchName,
+	Button,
+	ButtonGroup,
 	Checkbox,
 	CounterLabel,
 	Details,
 	FormControl,
 	Heading,
+	IconButton,
 	Label,
 	Link,
+	LinkButton,
 	PageHeader,
 	PageLayout,
 	Popover,
@@ -40,6 +45,7 @@ type Told = Record<string, Element | null | undefined>;
 
 const html = (markup: string) => createRawSnippet(() => ({ render: () => markup }));
 const label = html('<label>Label</label>');
+const icon = html('<svg></svg>');
 const summary = html('<summary>Summary</summary>');
 
 // A component as RefOf takes it. Its own type goes, as a list of them all is a union too complex for
@@ -49,15 +55,49 @@ const any = (component: unknown) => component as AnyComponent;
 // Each component, what it needs to draw without a warning, the element Primer's ref gives, and its
 // data-component.
 const components: [string, AnyComponent, Record<string, unknown>, typeof Element, string][] = [
+	['ActionList', any(ActionList), {}, HTMLUListElement, 'ActionList'],
+	[
+		'ActionList.Heading',
+		any(ActionList.Heading),
+		{ as: 'h2' },
+		HTMLHeadingElement,
+		'ActionList.Heading'
+	],
+	[
+		'ActionList.Item',
+		any(ActionList.Item),
+		{ 'data-component': 'Item' },
+		HTMLButtonElement,
+		'Item'
+	],
+	[
+		'an inactive ActionList.Item',
+		any(ActionList.Item),
+		{ inactiveText: 'Not now' },
+		HTMLLIElement,
+		'ActionList.Item'
+	],
+	['ActionList.LinkItem', any(ActionList.LinkItem), {}, HTMLAnchorElement, 'Link'],
+	[
+		'ActionList.TrailingAction',
+		any(ActionList.TrailingAction),
+		{ label: 'Pin' },
+		HTMLButtonElement,
+		'Button'
+	],
 	['Avatar', any(Avatar), { src: 'data:,' }, HTMLImageElement, 'Avatar'],
 	['BranchName', any(BranchName), {}, HTMLAnchorElement, 'BranchName'],
+	['Button', any(Button), {}, HTMLButtonElement, 'Button'],
+	['ButtonGroup', any(ButtonGroup), {}, HTMLDivElement, 'ButtonGroup'],
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
 	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
 	['Details', any(Details), { children: summary }, HTMLDetailsElement, 'Details'],
 	['FormControl', any(FormControl), { label }, HTMLDivElement, 'FormControl'],
 	['Heading', any(Heading), {}, HTMLHeadingElement, 'Heading'],
+	['IconButton', any(IconButton), { icon, 'aria-label': 'Icon' }, HTMLButtonElement, 'IconButton'],
 	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
 	['Link', any(Link), {}, HTMLAnchorElement, 'Link'],
+	['LinkButton', any(LinkButton), {}, HTMLAnchorElement, 'LinkButton'],
 	['PageHeader', any(PageHeader), {}, HTMLDivElement, 'PageHeader'],
 	['ParentLink', any(PageHeader.ParentLink), {}, HTMLAnchorElement, 'PageHeader.ParentLink'],
 	['Title', any(PageHeader.Title), {}, HTMLHeadingElement, 'PH_Title'],
@@ -102,7 +142,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(44);
+		expect(Object.keys(refs)).toHaveLength(56);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
@@ -132,10 +172,15 @@ describe('ref', () => {
 	}
 
 	const redrawn: [string, AnyComponent, string, string][] = [
+		['ActionList', any(ActionList), 'ul', 'ol'],
+		['ActionList.LinkItem', any(ActionList.LinkItem), 'a', 'button'],
 		['BranchName', any(BranchName), 'a', 'button'],
+		['Button', any(Button), 'button', 'a'],
+		['ButtonGroup', any(ButtonGroup), 'div', 'section'],
 		['Heading', any(Heading), 'h2', 'h3'],
 		['Label', any(Label), 'span', 'button'],
 		['Link', any(Link), 'a', 'button'],
+		['LinkButton', any(LinkButton), 'a', 'button'],
 		['PageHeader', any(PageHeader), 'div', 'header'],
 		['ParentLink', any(PageHeader.ParentLink), 'a', 'button'],
 		['Title', any(PageHeader.Title), 'h2', 'h1'],
@@ -158,6 +203,17 @@ describe('ref', () => {
 			expect(set.mock.lastCall![0]).toBe(drawn);
 		});
 	}
+
+	it("gives ActionList.Item's new element as it becomes inactive", async () => {
+		const set = vi.fn();
+		const component = any(ActionList.Item);
+		const { container, rerender } = await render(RefOf, { component, set });
+		expect(set.mock.lastCall![0]).toBe(container.querySelector('button'));
+		await rerender({ given: { inactiveText: 'Not now' } });
+		expect(set.mock.lastCall![0]).toBe(container.querySelector('li'));
+		await rerender({ given: {} });
+		expect(set.mock.lastCall![0]).toBe(container.querySelector('button'));
+	});
 
 	it("gives FormControl's new root when its layout changes", async () => {
 		const set = vi.fn();
@@ -202,6 +258,7 @@ describe("a component's use of its own element", () => {
 	});
 
 	const checked: [string, AnyComponent, string, 'warn' | 'error'][] = [
+		['Button', any(Button), 'p', 'warn'],
 		['Heading', any(Heading), 'p', 'warn'],
 		['Title', any(PageHeader.Title), 'p', 'warn'],
 		['Link', any(Link), 'span', 'error'],

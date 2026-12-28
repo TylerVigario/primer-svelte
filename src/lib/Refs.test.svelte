@@ -5,8 +5,11 @@
 -->
 <script lang="ts">
 	import {
+		ActionList,
 		Avatar,
 		BranchName,
+		Button,
+		ButtonGroup,
 		Checkbox,
 		CounterLabel,
 		Details,
@@ -14,6 +17,8 @@
 		Heading,
 		Label,
 		Link,
+		IconButton,
+		LinkButton,
 		PageHeader,
 		PageLayout,
 		Popover,
@@ -31,7 +36,7 @@
 		Truncate
 	} from './index.js';
 	import { SkeletonAvatar, SkeletonText } from './experimental/index.js';
-	import { AlertIcon } from './octicons/index.js';
+	import { AlertIcon, SearchIcon } from './octicons/index.js';
 	import type { TooltipTriggerAttributes, TooltipTriggerRenderProps } from './Tooltip/types.js';
 
 	let {
@@ -40,9 +45,20 @@
 	}: { show?: boolean; told: (refs: Record<string, Element | null | undefined>) => void } =
 		$props();
 
+	let actionItem = $state<HTMLElement>();
+	let actionLinkItem = $state<HTMLAnchorElement>();
+	let actionList = $state<HTMLUListElement>();
+	let actionListAsOl = $state<HTMLOListElement>();
+	let actionListHeading = $state<HTMLHeadingElement>();
+	let actionListTrailing = $state<HTMLButtonElement | HTMLAnchorElement>();
 	let avatar = $state<HTMLImageElement>();
 	let branchName = $state<HTMLAnchorElement>();
 	let branchNameButton = $state<HTMLButtonElement>();
+	let button = $state<HTMLButtonElement>();
+	let buttonAsSummary = $state<HTMLElement>();
+	let buttonAsLink = $state<HTMLAnchorElement>();
+	let buttonGroup = $state<HTMLDivElement>();
+	let buttonGroupAsSection = $state<HTMLElement>();
 	let checkbox = $state<HTMLInputElement>();
 	let counterLabel = $state<HTMLSpanElement>();
 	let details = $state<HTMLDetailsElement>();
@@ -50,6 +66,7 @@
 	let heading = $state<HTMLHeadingElement>();
 	let icon = $state<SVGSVGElement>();
 	let label = $state<HTMLSpanElement>();
+	let iconButton = $state<HTMLButtonElement>();
 	let labelButton = $state<HTMLButtonElement>();
 	let link = $state<HTMLAnchorElement>();
 	let linkButton = $state<HTMLButtonElement>();
@@ -87,9 +104,20 @@
 
 	$effect(() =>
 		told({
+			actionItem,
+			actionLinkItem,
+			actionList,
+			actionListAsOl,
+			actionListHeading,
+			actionListTrailing,
 			avatar,
 			branchName,
 			branchNameButton,
+			button,
+			buttonAsSummary,
+			buttonAsLink,
+			buttonGroup,
+			buttonGroupAsSection,
 			checkbox,
 			counterLabel,
 			details,
@@ -97,6 +125,7 @@
 			heading,
 			icon,
 			label,
+			iconButton,
 			labelButton,
 			link,
 			linkButton,
@@ -212,4 +241,35 @@
 	<PageHeader.ParentLink href="#up" bind:ref={parentLink} data-testid="parentLink">
 		Up
 	</PageHeader.ParentLink>
+	<Button bind:ref={button} data-testid="button">Button</Button>
+	<Details>
+		<Button as="summary" bind:ref={buttonAsSummary} data-testid="buttonAsSummary">Button</Button>
+	</Details>
+	<IconButton bind:ref={iconButton} aria-label="Icon" data-testid="iconButton">
+		{#snippet icon()}<SearchIcon />{/snippet}
+	</IconButton>
+	<LinkButton href="#link" bind:ref={buttonAsLink} data-testid="buttonAsLink">Link</LinkButton>
+	<ButtonGroup bind:ref={buttonGroup} data-testid="buttonGroup" />
+	<ButtonGroup as="section" bind:ref={buttonGroupAsSection} data-testid="buttonGroupAsSection" />
+	<ActionList bind:ref={actionList} data-testid="actionList">
+		{#snippet heading()}
+			<ActionList.Heading as="h2" bind:ref={actionListHeading} data-testid="actionListHeading">
+				List
+			</ActionList.Heading>
+		{/snippet}
+		<ActionList.Item bind:ref={actionItem} data-testid="actionItem">
+			Item
+			{#snippet trailingAction()}
+				<ActionList.TrailingAction
+					label="Pin"
+					bind:ref={actionListTrailing}
+					data-testid="actionListTrailing"
+				/>
+			{/snippet}
+		</ActionList.Item>
+		<ActionList.LinkItem href="#a" bind:ref={actionLinkItem} data-testid="actionLinkItem">
+			Link
+		</ActionList.LinkItem>
+	</ActionList>
+	<ActionList as="ol" bind:ref={actionListAsOl} data-testid="actionListAsOl" />
 {/if}

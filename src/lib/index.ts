@@ -1,3 +1,26 @@
+export { ActionList } from './ActionList/index.js';
+export type {
+	ActionListDescriptionProps,
+	ActionListDividerProps,
+	ActionListGroupHeadingProps,
+	ActionListGroupProps,
+	ActionListHeadingProps,
+	ActionListItemProps,
+	ActionListLinkItemProps,
+	ActionListProps,
+	ActionListTrailingActionProps,
+	ActionListVisualProps
+} from './ActionList/types.js';
+export { ActionMenu } from './ActionMenu/index.js';
+export type {
+	ActionMenuAnchorAttributes,
+	ActionMenuAnchorProps,
+	ActionMenuButtonProps,
+	ActionMenuOverlayProps,
+	ActionMenuProps
+} from './ActionMenu/types.js';
+export { default as AnchoredOverlay } from './AnchoredOverlay/AnchoredOverlay.svelte';
+export type { AnchorAttributes, AnchoredOverlayProps } from './AnchoredOverlay/types.js';
 export { default as AriaAlert } from './live-region/AriaAlert.svelte';
 export { default as AriaStatus } from './live-region/AriaStatus.svelte';
 export type { AriaAlertProps, AriaStatusProps } from './live-region/types.js';
@@ -9,6 +32,10 @@ export { default as BaseStyles } from './BaseStyles/BaseStyles.svelte';
 export type { BaseStylesProps } from './BaseStyles/types.js';
 export { default as BranchName } from './BranchName/BranchName.svelte';
 export type { BranchNameProps } from './BranchName/types.js';
+export { default as Button } from './Button/Button.svelte';
+export type { ButtonProps } from './Button/types.js';
+export { default as ButtonGroup } from './ButtonGroup/ButtonGroup.svelte';
+export type { ButtonGroupProps } from './ButtonGroup/types.js';
 export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';
@@ -28,8 +55,14 @@ export { default as Heading } from './Heading/Heading.svelte';
 export type { HeadingLevels, HeadingProps } from './Heading/types.js';
 export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
+export { LabelGroup } from './LabelGroup/index.js';
+export type { LabelGroupItemProps, LabelGroupProps } from './LabelGroup/types.js';
 export { default as Link } from './Link/Link.svelte';
 export type { LinkProps } from './Link/types.js';
+export { default as IconButton } from './Button/IconButton.svelte';
+export type { IconButtonProps } from './Button/types.js';
+export { default as LinkButton } from './Button/LinkButton.svelte';
+export type { LinkButtonProps } from './Button/types.js';
 export { default as Overlay } from './Overlay/Overlay.svelte';
 export type { OverlayHeight, OverlayProps, OverlayWidth } from './Overlay/types.js';
 export { PageHeader } from './PageHeader/index.js';

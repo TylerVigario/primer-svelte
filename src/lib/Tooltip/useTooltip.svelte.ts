@@ -19,6 +19,7 @@ import { createAttachmentKey } from 'svelte/attachments';
 import { on } from 'svelte/events';
 import { useOnEscapePress } from '../internal/hooks/useOnEscapePress.svelte.js';
 import { lastDrawn } from '../internal/utils/attachRef.js';
+import { followAnchor } from '../internal/utils/followAnchor.js';
 import { invariant } from '../internal/utils/invariant.js';
 import { warning } from '../internal/utils/warning.js';
 import type {
@@ -202,28 +203,8 @@ export function useTooltip(options: Options) {
 
 	$effect(() => {
 		if (!isShown || !popup || !trigger) return;
-		const anchor = trigger;
 		place();
-		const sizes = new ResizeObserver(place);
-		sizes.observe(popup, { box: 'border-box' });
-		// And all it is in, which grows as something above it does.
-		for (let element: Element | null = anchor; element; element = element.parentElement)
-			sizes.observe(element, { box: 'border-box' });
-		const stopListening = [
-			on(window, 'resize', place),
-			on(
-				document,
-				'scroll',
-				(event) => {
-					if ((event.target as Node).contains(anchor)) place();
-				},
-				{ capture: true }
-			)
-		];
-		return () => {
-			sizes.disconnect();
-			for (const stop of stopListening) stop();
-		};
+		return followAnchor(trigger, popup, place);
 	});
 
 	const setTrigger = lastDrawn<HTMLElement>((element) => (trigger = element));
@@ -313,6 +294,8 @@ export function useTooltip(options: Options) {
 		get triggerAttributes() {
 			return triggerAttributes;
 		},
+		/** The attachment in `triggerAttributes`, for an element that is drawn without them. */
+		attachTrigger,
 		attachPopup
 	};
 }

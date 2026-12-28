@@ -21,6 +21,7 @@
 	  text, Primer's remove button touches the text.
 	- in forced colors, such as a Windows contrast theme, a selected token has the system's colors for
 	  what is selected. Primer's looks like the other tokens there.
+	- its leading visual is a snippet, where Primer's is a component.
 	- its leading visual is in a span. Primer's is in a div, which ends the paragraph a token is in.
 	- its text isn't in a text attribute too, which HTML doesn't have.
 	- the width of its border, and the offset of its remove button, are set by the stylesheet below,
@@ -64,7 +65,7 @@
 		as,
 		onRemove,
 		id,
-		leadingVisual: LeadingVisual,
+		leadingVisual,
 		text,
 		size = 'medium',
 		hideRemoveButton,
@@ -140,8 +141,8 @@
 	{...attributes.outer}
 	class={['TokenBase', className, 'Token']}
 >
-	{#if LeadingVisual && size !== 'small'}
-		<span class={['LeadingVisualContainer', { LargeLeadingVisual: size !== 'medium' }]}><LeadingVisual /></span>
+	{#if leadingVisual && size !== 'small'}
+		<span class={['LeadingVisualContainer', { LargeLeadingVisual: size !== 'medium' }]}>{@render leadingVisual()}</span>
 	{/if}
 	<svelte:element this={hasMultipleActionTargets ? tag : 'span'} {...attributes.inner} class="TokenTextContainer">{#if typeof text === 'string'}{text}{:else}{@render text()}{/if}{#if removable}<VisuallyHidden>{removeHint}</VisuallyHidden>{/if}</svelte:element>
 	{#if hasMultipleActionTargets && !inSpan}

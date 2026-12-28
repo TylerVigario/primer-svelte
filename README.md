@@ -78,6 +78,81 @@ An icon sets no `style` attribute: `verticalAlign` is applied by the
 component's stylesheet. So icons keep their alignment under a Content Security
 Policy that refuses inline styles.
 
+## Buttons
+
+A `Button` does something on the page, and a `LinkButton` goes to another. An `IconButton` has an icon
+in place of text. Icons, and all else beside the text, are given as snippets:
+
+```svelte
+<script>
+	import { Button, IconButton, LinkButton } from '@tylervigario/primer-svelte';
+	import { DownloadIcon, SearchIcon } from '@tylervigario/primer-svelte/octicons';
+
+	let saving = $state(false);
+
+	async function save() {
+		saving = true;
+		await fetch('/save', { method: 'POST' });
+		saving = false;
+	}
+</script>
+
+<Button variant="primary" loading={saving} loadingAnnouncement="Saving" onclick={save}>Save</Button>
+<LinkButton href="/report.pdf">
+	{#snippet leadingVisual()}<DownloadIcon />{/snippet}
+	Report
+</LinkButton>
+<IconButton aria-label="Search" keybindingHint="/">
+	{#snippet icon()}<SearchIcon />{/snippet}
+</IconButton>
+```
+
+An `IconButton` is named by its `aria-label`, which it shows in a tooltip along with its
+`keybindingHint`. With a `description`, it shows that instead.
+
+While it is `loading`, a button shows a spinner, keeps the focus, and does nothing when clicked, so
+that it doesn't submit its form twice. Screen readers say its `loadingAnnouncement`.
+
+A `ButtonGroup` joins buttons in one row. As a `toolbar`, with a name, it is one tab stop, and the
+arrow keys go from one button to the next:
+
+```svelte
+<ButtonGroup role="toolbar" aria-label="Size">
+	<Button>Small</Button>
+	<Button>Medium</Button>
+	<Button>Large</Button>
+</ButtonGroup>
+```
+
+## Action lists
+
+`ActionList` is a list of things to do or to choose, and what menus are made of. An item is a button, or a
+link as an `ActionList.LinkItem`, and what is in it is given as snippets:
+
+```svelte
+<script>
+	import { ActionList } from '@tylervigario/primer-svelte';
+	import { PencilIcon } from '@tylervigario/primer-svelte/octicons';
+</script>
+
+<ActionList>
+	{#snippet heading()}<ActionList.Heading as="h2">This file</ActionList.Heading>{/snippet}
+	<ActionList.Item onSelect={rename}>
+		{#snippet leadingVisual()}
+			<ActionList.LeadingVisual><PencilIcon /></ActionList.LeadingVisual>
+		{/snippet}
+		Rename
+	</ActionList.Item>
+	<ActionList.LinkItem href="/history">History</ActionList.LinkItem>
+	<ActionList.Divider />
+	<ActionList.Item variant="danger" onSelect={remove}>Delete</ActionList.Item>
+</ActionList>
+```
+
+With a `role` of `listbox` and a `selectionVariant`, its items are there to be chosen: an item shows and
+says that it is while it is `selected`, which the app changes in the item's `onSelect`. The up and down arrows
+go from one to the next.
+
 ## Experimental components
 
 Some of Primer React's components are only in its
@@ -190,6 +265,93 @@ refs, it takes the elements themselves:
 ```
 
 `top`, `right`, `bottom` and `left` are its place on the page. Without them it is at the top left.
+
+`AnchoredOverlay` is one beside the button that opens it, which stays beside it as the page changes. Its
+`renderAnchor` draws the button, with the attributes it is given:
+
+```svelte
+<script>
+	import { AnchoredOverlay, Button } from '@tylervigario/primer-svelte';
+
+	let open = $state(false);
+</script>
+
+<AnchoredOverlay bind:open overlayProps={{ role: 'dialog', 'aria-label': 'Filters' }}>
+	{#snippet renderAnchor(anchor)}
+		<Button {...anchor}>Filter</Button>
+	{/snippet}
+	<button onclick={() => (open = false)}>Apply</button>
+</AnchoredOverlay>
+```
+
+The focus stays in it while it is open, where the up and down arrows go from one element to the next. `side`
+and `align` say where it is. With `variant={{ regular: 'anchored', narrow: 'fullscreen' }}` it covers
+narrow screens. An app that opens it from an element of its own gives that as `anchorRef`, in place of
+`renderAnchor`.
+
+## Menus
+
+`ActionMenu` is a menu that opens from its button, and closes as an item of its `ActionList` is chosen:
+
+```svelte
+<script>
+	import { ActionList, ActionMenu } from '@tylervigario/primer-svelte';
+</script>
+
+<ActionMenu>
+	<ActionMenu.Button>Edit</ActionMenu.Button>
+	<ActionMenu.Overlay>
+		<ActionList>
+			<ActionList.Item onSelect={copy}>Copy</ActionList.Item>
+			<ActionList.Item onSelect={paste}>Paste</ActionList.Item>
+		</ActionList>
+	</ActionMenu.Overlay>
+</ActionMenu>
+```
+
+A button of another kind goes in an `ActionMenu.Anchor`, which hands it the attributes that open the menu. So
+does an item that opens a submenu, in an `ActionMenu` among the items of another:
+
+```svelte
+<ActionMenu>
+	<ActionMenu.Anchor>
+		{#snippet children(anchor)}<ActionList.Item {...anchor}>
+				Paste special
+			</ActionList.Item>{/snippet}
+	</ActionMenu.Anchor>
+	<ActionMenu.Overlay>
+		<ActionList>
+			<ActionList.Item onSelect={pasteText}>Text only</ActionList.Item>
+		</ActionList>
+	</ActionMenu.Overlay>
+</ActionMenu>
+```
+
+`bind:open` opens it from elsewhere, and an item whose `onSelect` prevents the default of its event leaves it
+open.
+
+## Labels
+
+A `LabelGroup` puts labels in a row, each in a `LabelGroup.Item`. With a `visibleChildCount` of `auto` it
+shows as many as there is room for, and with a number that many at most. A button with how many are left
+shows them all:
+
+```svelte
+<script>
+	import { Label, LabelGroup } from '@tylervigario/primer-svelte';
+
+	let { topics } = $props();
+</script>
+
+<LabelGroup visibleChildCount="auto">
+	{#each topics as topic (topic)}
+		<LabelGroup.Item><Label>{topic}</Label></LabelGroup.Item>
+	{/each}
+</LabelGroup>
+```
+
+They are shown in an overlay, where each label is drawn a second time, so an `id` in it would be there
+twice. With an `overflowStyle` of `inline`, the rest are shown after the others.
 
 ## Tooltips
 
