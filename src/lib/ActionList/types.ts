@@ -258,10 +258,20 @@ type TrailingActionOwnProps = {
 
 type TrailingActionLeftOut = keyof TrailingActionOwnProps | 'children' | 'aria-label';
 
+/**
+ * One element's attributes, without those only the other has.
+ *
+ * Naming those too gives both the same keys. With keys that differ, TypeScript compares each of one's with
+ * each of the other's for the component's type on Svelte 5.57, which are more than it takes.
+ */
+type AttributesOfOne<Attributes, Other> = Omit<Attributes, TrailingActionLeftOut> & {
+	[Key in Exclude<keyof Other, keyof Attributes>]?: never;
+};
+
 /** An ActionList.TrailingAction's props, with the attributes of the button or link it draws. */
 export type ActionListTrailingActionProps = TrailingActionOwnProps &
 	(
-		| (Omit<HTMLButtonAttributes, TrailingActionLeftOut> & {
+		| (AttributesOfOne<HTMLButtonAttributes, HTMLAnchorAttributes> & {
 				/**
 				 * HTML element to render as.
 				 *
@@ -277,7 +287,7 @@ export type ActionListTrailingActionProps = TrailingActionOwnProps &
 				 */
 				loading?: boolean;
 		  })
-		| (Omit<HTMLAnchorAttributes, TrailingActionLeftOut> & {
+		| (AttributesOfOne<HTMLAnchorAttributes, HTMLButtonAttributes> & {
 				as: 'a';
 				/** URL for the action when it is rendered as a link with `as="a"`. */
 				href: string;

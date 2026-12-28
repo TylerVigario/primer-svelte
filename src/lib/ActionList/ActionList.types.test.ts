@@ -100,6 +100,12 @@ export function shouldNameATrailingAction() {
 	return [
 		ActionList.TrailingAction(internal, { label: 'Pin', loading: true, onclick: clickedButton }),
 		ActionList.TrailingAction(internal, { label: 'Pin', as: 'a', href: '/pin', icon: words }),
+		ActionList.TrailingAction(internal, { label: 'Pin', type: 'submit', name: 'pin', id: 'pin' }),
+		ActionList.TrailingAction(internal, { label: 'Pin', as: 'a', href: '/', target: '_blank' }),
+		// @ts-expect-error a link has no attributes of a button's own
+		ActionList.TrailingAction(internal, { label: 'Pin', as: 'a', href: '/', formaction: '/pin' }),
+		// @ts-expect-error a button has no attributes of a link's own
+		ActionList.TrailingAction(internal, { label: 'Pin', target: '_blank' }),
 		// @ts-expect-error an action has a label
 		ActionList.TrailingAction(internal, { icon: words }),
 		// @ts-expect-error a link has an href
