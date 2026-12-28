@@ -294,6 +294,8 @@ export function useTooltip(options: Options) {
 		get triggerAttributes() {
 			return triggerAttributes;
 		},
+		/** The attachment in `triggerAttributes`, for an element that is drawn without them. */
+		attachTrigger,
 		attachPopup
 	};
 }
