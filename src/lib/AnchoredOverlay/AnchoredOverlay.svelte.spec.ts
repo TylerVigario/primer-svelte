@@ -567,6 +567,72 @@ describe("AnchoredOverlay's place", () => {
 		});
 	});
 
+	it('is told of another side and alignment, where it stays for both', async () => {
+		const onPositionChange = vi.fn();
+		const offsets = { anchorOffset: 0, alignmentOffset: 0, onPositionChange };
+		const { rerender } = await render(AnchoredOverlayPage, {
+			open: true,
+			place: absolute(400, 300),
+			given: { side: 'inside-top', align: 'start', ...offsets }
+		});
+		await settled();
+		// The anchor is as large as what is on it, so that each side of it is the same place.
+		const { width, height } = overlay()!.getBoundingClientRect();
+		await rerender({ button: { style: `width: ${width}px; height: ${height}px` } });
+		await settled();
+		const placed = box(overlay());
+		onPositionChange.mockClear();
+
+		await rerender({ given: { side: 'inside-bottom', align: 'start', ...offsets } });
+		await settled();
+		await rerender({ given: { side: 'inside-bottom', align: 'end', ...offsets } });
+		await settled();
+		const { left, top } = placed;
+		expect(onPositionChange.mock.calls).toEqual([
+			[{ position: { left, top, anchorSide: 'inside-bottom', anchorAlign: 'start' } }],
+			[{ position: { left, top, anchorSide: 'inside-bottom', anchorAlign: 'end' } }]
+		]);
+		expect(box(overlay())).toEqual(placed);
+		expect(overlay()).toHaveAttribute('data-side', 'inside-bottom');
+	});
+
+	it('stays, and is not told, where only a rounding error moves it', async () => {
+		const onPositionChange = vi.fn();
+		await render(AnchoredOverlayPage, {
+			open: true,
+			place: absolute(400, 400),
+			given: { side: 'outside-top', align: 'end', onPositionChange }
+		});
+		await settled();
+		expect(onPositionChange).toHaveBeenCalledOnce();
+
+		const drawn = overlay()!;
+		const placed = drawn.style.cssText;
+		const { x, y, width, height } = drawn.getBoundingClientRect();
+		const measure = vi.spyOn(drawn, 'getBoundingClientRect');
+		const resizeBy = async (across: number, down: number) => {
+			measure.mockReturnValue(new DOMRect(x, y, width + across, height + down));
+			window.dispatchEvent(new Event('resize'));
+			await frames(1);
+		};
+
+		// One step of the 32-bit numbers that Safari measures with, which it is off by as it slides in.
+		for (const step of [2 ** -16, -(2 ** -16)]) {
+			await resizeBy(step, 0);
+			await resizeBy(0, step);
+		}
+		expect(measure).toHaveBeenCalled();
+		expect(onPositionChange).toHaveBeenCalledOnce();
+		expect(drawn.style.cssText).toBe(placed);
+
+		// The least that a browser lays out by.
+		await resizeBy(0, 1 / 64);
+		expect(onPositionChange).toHaveBeenCalledTimes(2);
+		await resizeBy(1 / 64, 1 / 64);
+		expect(onPositionChange).toHaveBeenCalledTimes(3);
+		expect(drawn.style.cssText).not.toBe(placed);
+	});
+
 	it('is told by its own names in right-to-left text', async () => {
 		document.documentElement.dir = 'rtl';
 		const onPositionChange = vi.fn();

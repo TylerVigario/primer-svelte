@@ -63,6 +63,16 @@ function getPosition(
 	return { ...position, anchorAlign: opposite[position.anchorAlign] };
 }
 
+/**
+ * Whether it stays where it was. Browsers lay out in steps of 1/64 of a pixel or more, and less than that is
+ * a rounding error, as in what Safari measures while an element slides in.
+ */
+const isSamePlace = (one: AnchorPosition, other: AnchorPosition) =>
+	one.anchorSide === other.anchorSide &&
+	one.anchorAlign === other.anchorAlign &&
+	Math.abs(one.top - other.top) < 1 / 64 &&
+	Math.abs(one.left - other.left) < 1 / 64;
+
 /** Where an element goes beside its anchor, for as long as there are both. */
 export function useAnchoredPosition(settings: UseAnchoredPositionSettings) {
 	let position = $state.raw<AnchorPosition>();
@@ -99,12 +109,7 @@ export function useAnchoredPosition(settings: UseAnchoredPositionSettings) {
 				pins && next.anchorSide.endsWith('top')
 					? parseFloat(getComputedStyle(placed).height)
 					: undefined;
-			const isSame =
-				position &&
-				(['top', 'left', 'anchorSide', 'anchorAlign'] as const).every(
-					(name) => position![name] === next[name]
-				);
-			if (isSame) return;
+			if (position && isSamePlace(position, next)) return;
 			position = next;
 			settings.onPositionChange?.(next);
 		}
