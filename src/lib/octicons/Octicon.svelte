@@ -1,5 +1,5 @@
 <!--
-	Ported from @primer/octicons-react 19.43.1 (MIT, see LICENSE-OCTICONS):
+	Ported from @primer/octicons-react 19.44.0 (MIT, see LICENSE-OCTICONS):
 	lib/octicons_react/src/renderOcticon.tsx, in github.com/primer/octicons.
 
 	It leaves out nothing.

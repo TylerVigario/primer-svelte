@@ -21,21 +21,23 @@
 		leadingVisual: visualGiven = false,
 		text
 	}: FormControlCase & { text?: string } = $props();
+
+	// Each is read only where it is given.
+	const { text: labelText, ...labelProps } = $derived(labelGiven!);
+	const { text: captionText, ...captionProps } = $derived(captionGiven!);
+	const { text: validationText, ...validationProps } = $derived(validationGiven!);
 </script>
 
 {#snippet label()}
-	{@const { text, ...given } = labelGiven!}
-	<FormControl.Label {...given}>{text}</FormControl.Label>
+	<FormControl.Label {...labelProps}>{labelText}</FormControl.Label>
 {/snippet}
 
 {#snippet caption()}
-	{@const { text, ...given } = captionGiven!}
-	<FormControl.Caption {...given}>{text}</FormControl.Caption>
+	<FormControl.Caption {...captionProps}>{captionText}</FormControl.Caption>
 {/snippet}
 
 {#snippet validation()}
-	{@const { text, ...given } = validationGiven!}
-	<FormControl.Validation {...given}>{text}</FormControl.Validation>
+	<FormControl.Validation {...validationProps}>{validationText}</FormControl.Validation>
 {/snippet}
 
 {#snippet leadingVisual()}

@@ -1,4 +1,4 @@
-// @primer/octicons-react 19.43.1's own tests (lib/octicons_react/src/__tests__/octicon.tsx and
+// @primer/octicons-react 19.44.0's own tests (lib/octicons_react/src/__tests__/octicon.tsx and
 // aliases.tsx), case by case.
 // Where Primer's have a style attribute, these have data-vertical-align and the stylesheet's
 // alignment, and Svelte's scoping class joins the icon's classes (Octicon.svelte says why).
