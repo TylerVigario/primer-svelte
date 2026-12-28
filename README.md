@@ -289,6 +289,47 @@ and `align` say where it is. With `variant={{ regular: 'anchored', narrow: 'full
 narrow screens. An app that opens it from an element of its own gives that as `anchorRef`, in place of
 `renderAnchor`.
 
+## Menus
+
+`ActionMenu` is a menu that opens from its button, and closes as an item of its `ActionList` is chosen:
+
+```svelte
+<script>
+	import { ActionList, ActionMenu } from '@tylervigario/primer-svelte';
+</script>
+
+<ActionMenu>
+	<ActionMenu.Button>Edit</ActionMenu.Button>
+	<ActionMenu.Overlay>
+		<ActionList>
+			<ActionList.Item onSelect={copy}>Copy</ActionList.Item>
+			<ActionList.Item onSelect={paste}>Paste</ActionList.Item>
+		</ActionList>
+	</ActionMenu.Overlay>
+</ActionMenu>
+```
+
+A button of another kind goes in an `ActionMenu.Anchor`, which hands it the attributes that open the menu. So
+does an item that opens a submenu, in an `ActionMenu` among the items of another:
+
+```svelte
+<ActionMenu>
+	<ActionMenu.Anchor>
+		{#snippet children(anchor)}<ActionList.Item {...anchor}>
+				Paste special
+			</ActionList.Item>{/snippet}
+	</ActionMenu.Anchor>
+	<ActionMenu.Overlay>
+		<ActionList>
+			<ActionList.Item onSelect={pasteText}>Text only</ActionList.Item>
+		</ActionList>
+	</ActionMenu.Overlay>
+</ActionMenu>
+```
+
+`bind:open` opens it from elsewhere, and an item whose `onSelect` prevents the default of its event leaves it
+open.
+
 ## Tooltips
 
 `Tooltip` shows text beside a button while the pointer or the keyboard's focus is on it, and gives

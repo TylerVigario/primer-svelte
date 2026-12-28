@@ -11,6 +11,14 @@ export type {
 	ActionListTrailingActionProps,
 	ActionListVisualProps
 } from './ActionList/types.js';
+export { ActionMenu } from './ActionMenu/index.js';
+export type {
+	ActionMenuAnchorAttributes,
+	ActionMenuAnchorProps,
+	ActionMenuButtonProps,
+	ActionMenuOverlayProps,
+	ActionMenuProps
+} from './ActionMenu/types.js';
 export { default as AnchoredOverlay } from './AnchoredOverlay/AnchoredOverlay.svelte';
 export type { AnchorAttributes, AnchoredOverlayProps } from './AnchoredOverlay/types.js';
 export { default as AriaAlert } from './live-region/AriaAlert.svelte';

@@ -85,7 +85,7 @@ export function asPorted(html: string) {
 		withStylesInOrder(
 			html
 				.replace(/prc-Overlay-Overlay-[\w-]{5}(?=[ "])/g, 'Overlay')
-				.replace(/ overflow="\w+"/g, '')
+				.replace(/(?<=<div[^>]*) overflow="\w+"/g, '')
 		)
 	);
 }
