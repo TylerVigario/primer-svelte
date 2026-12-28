@@ -31,8 +31,19 @@ instead.
 git clone https://github.com/TylerVigario/primer-svelte.git
 cd primer-svelte
 npm ci
-npm run ci
+npm run dev           # the showcase, src/routes
+npm run ci            # lint, types, unit tests and the package build
+npm run test:browser  # component tests in Chromium and WebKit
 ```
+
+The library is `src/lib`, and `src/lib/index.ts` is what the package exports.
+`npm run build` builds the showcase, then `svelte-package` writes `dist` with its
+type definitions and `publint` checks the package.
+
+The Octicon components are written from `@primer/octicons` by
+`scripts/octicons.ts`, which `npm ci` runs, into `src/lib/octicons/__generated__`,
+which is not committed. After changing `@primer/octicons` by hand, run
+`npm run octicons`.
 
 `npm ci` sets up two git hooks. `commit-msg` checks each message against the
 convention below. `pre-push` runs `npm run ci`: lint, types, unit tests and the
@@ -85,4 +96,9 @@ locally, `--browser.trace=retain-on-failure` adds the trace.
   with one, `true` to run it and `false` to skip it. `npm approve-scripts` and
   `npm deny-scripts` write it.
 - **Releases are not made by pull request.** The release workflow records the
-  version and the changelog.
+  version and the changelog. The version comes from the commits since the last
+  tag: `feat` raises the minor version and `fix` the patch, and before 1.0 a
+  breaking change raises the minor as well.
+- **The README and the guide change with the component.** The README lists every
+  component the package exports, and [the guide](docs/guide.md) shows the ones
+  that are written differently in Svelte than in React.
