@@ -28,6 +28,14 @@ export { default as Avatar } from './Avatar/Avatar.svelte';
 export type { AvatarProps } from './Avatar/types.js';
 export { default as AvatarStack } from './AvatarStack/AvatarStack.svelte';
 export type { AvatarStackProps } from './AvatarStack/types.js';
+export { Banner } from './Banner/index.js';
+export type {
+	BannerDescriptionProps,
+	BannerPrimaryActionProps,
+	BannerProps,
+	BannerSecondaryActionProps,
+	BannerTitleProps
+} from './Banner/types.js';
 export { default as BaseStyles } from './BaseStyles/BaseStyles.svelte';
 export type { BaseStylesProps } from './BaseStyles/types.js';
 export { default as BranchName } from './BranchName/BranchName.svelte';

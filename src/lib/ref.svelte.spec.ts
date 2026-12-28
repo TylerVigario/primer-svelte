@@ -9,6 +9,7 @@ import { render } from 'vitest-browser-svelte';
 import {
 	ActionList,
 	Avatar,
+	Banner,
 	BranchName,
 	Button,
 	ButtonGroup,
@@ -87,6 +88,21 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 		'Button'
 	],
 	['Avatar', any(Avatar), { src: 'data:,' }, HTMLImageElement, 'Avatar'],
+	['Banner', any(Banner), { title: 'Saved' }, HTMLElement, 'Banner'],
+	[
+		'Banner.PrimaryAction',
+		any(Banner.PrimaryAction),
+		{},
+		HTMLButtonElement,
+		'Banner.PrimaryAction'
+	],
+	[
+		'Banner.SecondaryAction',
+		any(Banner.SecondaryAction),
+		{},
+		HTMLButtonElement,
+		'Banner.SecondaryAction'
+	],
 	['BranchName', any(BranchName), {}, HTMLAnchorElement, 'BranchName'],
 	['Button', any(Button), {}, HTMLButtonElement, 'Button'],
 	['ButtonGroup', any(ButtonGroup), {}, HTMLDivElement, 'ButtonGroup'],
