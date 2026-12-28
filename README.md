@@ -330,6 +330,29 @@ does an item that opens a submenu, in an `ActionMenu` among the items of another
 `bind:open` opens it from elsewhere, and an item whose `onSelect` prevents the default of its event leaves it
 open.
 
+## Labels
+
+A `LabelGroup` puts labels in a row, each in a `LabelGroup.Item`. With a `visibleChildCount` of `auto` it
+shows as many as there is room for, and with a number that many at most. A button with how many are left
+shows them all:
+
+```svelte
+<script>
+	import { Label, LabelGroup } from '@tylervigario/primer-svelte';
+
+	let { topics } = $props();
+</script>
+
+<LabelGroup visibleChildCount="auto">
+	{#each topics as topic (topic)}
+		<LabelGroup.Item><Label>{topic}</Label></LabelGroup.Item>
+	{/each}
+</LabelGroup>
+```
+
+They are shown in an overlay, where each label is drawn a second time, so an `id` in it would be there
+twice. With an `overflowStyle` of `inline`, the rest are shown after the others.
+
 ## Tooltips
 
 `Tooltip` shows text beside a button while the pointer or the keyboard's focus is on it, and gives

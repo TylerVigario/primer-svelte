@@ -55,6 +55,8 @@ export { default as Heading } from './Heading/Heading.svelte';
 export type { HeadingLevels, HeadingProps } from './Heading/types.js';
 export { default as Label } from './Label/Label.svelte';
 export type { LabelColorOptions, LabelProps } from './Label/types.js';
+export { LabelGroup } from './LabelGroup/index.js';
+export type { LabelGroupItemProps, LabelGroupProps } from './LabelGroup/types.js';
 export { default as Link } from './Link/Link.svelte';
 export type { LinkProps } from './Link/types.js';
 export { default as IconButton } from './Button/IconButton.svelte';
