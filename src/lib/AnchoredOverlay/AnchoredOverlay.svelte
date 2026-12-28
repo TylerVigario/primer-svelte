@@ -24,8 +24,7 @@
 	  9358).
 	- a click on the anchor closes it too where the app gives an `ignoreClickRefs` in `overlayProps`. In
 	  Primer's these replace the anchor, whose click then closes it and opens it again (issue 9359).
-	- an anchor that is `aria-disabled`, as a loading Button is, doesn't open it. In Primer a key does,
-	  and a click if it isn't a Button that loads (issue 8971).
+	- an anchor that is `aria-disabled` doesn't open it, as said in useOverlayAnchor.svelte.ts.
 	- renderAnchor is a snippet. Its anchorRef, and the refs in its settings, are the elements
 	  themselves, where React's refs hold them.
 	- its ref is a bindable prop, where Primer's is in `overlayProps`.
@@ -48,11 +47,11 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import IconButton from '../Button/IconButton.svelte';
 	import { useAnchoredPosition } from '../internal/hooks/useAnchoredPosition.svelte.js';
-	import { attachRef } from '../internal/utils/attachRef.js';
+	import { useOverlayAnchor } from '../internal/hooks/useOverlayAnchor.svelte.js';
 	import { XIcon } from '../octicons/index.js';
 	import Overlay from '../Overlay/Overlay.svelte';
 	import OverlayFocus from './OverlayFocus.svelte';
-	import type { AnchorAttributes, AnchoredOverlayProps } from './types.js';
+	import type { AnchoredOverlayProps } from './types.js';
 
 	let {
 		open = $bindable(),
@@ -103,40 +102,23 @@
 	let overlay = $state.raw<HTMLDivElement | null>();
 	const anchor = $derived(renderAnchor ? drawnAnchor : anchorRef);
 
-	const attachedAnchor = attachRef<HTMLElement>((drawn) => {
-		drawnAnchor = drawn;
-		anchorRef = drawn;
-	});
-
-	const anchorAttributes: AnchorAttributes = $derived({
-		id: anchorId ?? generatedId,
-		'aria-haspopup': 'true',
-		'aria-expanded': isOpen,
-		tabindex: 0,
-		onclick: handleAnchorClick,
-		onkeydown: handleAnchorKeydown,
-		...attachedAnchor
-	});
-
-	const isDisabled = () => drawnAnchor?.getAttribute('aria-disabled') === 'true';
-
-	function handleAnchorClick(event: MouseEvent) {
-		if (event.defaultPrevented || event.button !== 0) return;
-		if (isOpen) {
-			close('anchor-click');
-		} else if (!isDisabled()) {
+	const button = useOverlayAnchor({
+		get id() {
+			return anchorId ?? generatedId;
+		},
+		get isOpen() {
+			return isOpen;
+		},
+		onOpen(gesture, event) {
 			setOpen(true);
-			onOpen?.('anchor-click');
+			onOpen?.(gesture, event);
+		},
+		onClose: close,
+		onDraw(drawn) {
+			drawnAnchor = drawn;
+			anchorRef = drawn;
 		}
-	}
-
-	function handleAnchorKeydown(event: KeyboardEvent) {
-		if (event.defaultPrevented || isOpen || isDisabled()) return;
-		if (!['ArrowDown', 'ArrowUp', ' ', 'Enter'].includes(event.key)) return;
-		setOpen(true);
-		onOpen?.('anchor-key-press', event);
-		event.preventDefault();
-	}
+	});
 
 	const anchored = useAnchoredPosition({
 		get anchor() {
@@ -189,7 +171,7 @@
 
 {#snippet icon()}<XIcon />{/snippet}
 
-{@render renderAnchor?.(anchorAttributes)}
+{@render renderAnchor?.(button.attributes)}
 
 {#if isOpen}
 	<Overlay
