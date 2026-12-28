@@ -33,7 +33,8 @@
 
 		function settle() {
 			const isVisible = drawn.checkVisibility();
-			if (isVisible || !actions.refs[own]) {
+			const current = actions.refs[own];
+			if (current !== drawn && (isVisible || !current)) {
 				actions.refs[own] = drawn;
 				ref = drawn;
 			}

@@ -18,6 +18,8 @@ import {
 import primerStyles from '../../testing/BannerPrimer.css?raw';
 import serverMarkup from '../../testing/Banner.server.txt?raw';
 import buttonStyles from '../../testing/ButtonPrimer.css?raw';
+import type { AnyComponent } from '../../testing/AnyComponent.js';
+import RefOf from '../RefOf.test.svelte';
 import BannerCaseTest from './BannerCase.test.svelte';
 import BannerPage from './BannerPage.test.svelte';
 import BannerTitled from './BannerTitled.test.svelte';
@@ -342,6 +344,16 @@ describe('Banner, where it departs from Primer', () => {
 		await change({ hasPrimary: false });
 		expect(refs().primary).toBeNull();
 	});
+
+	it.each([Banner.PrimaryAction, Banner.SecondaryAction])(
+		'hands an action to a function binding once',
+		async (component) => {
+			const set = vi.fn();
+			await render(RefOf, { component: component as AnyComponent, set });
+			await frames();
+			expect(set.mock.calls).toEqual([[document.querySelector('[data-component^="Banner."]')]]);
+		}
+	);
 
 	it('keeps the ref of an action that comes before the one it replaces has faded', async () => {
 		const { refs, change } = await open({ isFading: true });
