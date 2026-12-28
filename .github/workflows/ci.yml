@@ -7,7 +7,8 @@ name: CI
 #   Types check           svelte-check over the library and its showcase.
 #   Unit tests            vitest's server project: plain TypeScript, in Node.
 #   Component tests       vitest's client project: components rendered in
-#                         Chromium and WebKit, through Playwright.
+#                         Chromium and WebKit, through Playwright. It runs in
+#                         parts, side by side, and this passes once all have.
 #   Package builds        the showcase builds, svelte-package writes dist with
 #                         its type definitions, and publint checks the package
 #                         a consumer would install. The release builds it the
@@ -92,10 +93,17 @@ jobs:
       - run: npm ci
       - run: npm run test:unit
 
+  # Vitest shares the test files out among the parts, each on a runner of its own. When
+  # the parts get slow, add a number to the list: the names and the split follow it.
   browser:
-    name: Component tests
+    name: Component tests, part ${{ matrix.part }} of ${{ strategy.job-total }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      # One part's failure leaves the others to finish, so a run reports every failed test.
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -109,18 +117,35 @@ jobs:
       # system libraries they need. Chromium as its headless shell only: the
       # tests never open a window.
       - run: npx --no-install playwright install --with-deps --only-shell chromium webkit
-      - run: npm run test:browser
+      - run: npm run test:browser -- --shard=${{ matrix.part }}/${{ strategy.job-total }}
       # A failed test's screenshot and Playwright trace, in both browsers.
       # A trace opens at https://trace.playwright.dev.
       - name: Keep what the failed tests left
         if: failure()
         uses: actions/upload-artifact@v7.0.2
         with:
-          name: component-test-failures-${{ github.run_attempt }}
+          name: component-test-failures-${{ matrix.part }}-${{ github.run_attempt }}
           path: .vitest/
           # .vitest is a hidden directory, which the action skips unless told.
           include-hidden-files: true
           retention-days: 7
+
+  # The check main requires, whatever the number of parts.
+  browser-all:
+    name: Component tests
+    needs: browser
+    # Always, or a failed or cancelled part would skip this job, and a skipped job counts
+    # as a pass.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every part passed
+        env:
+          RESULT: ${{ needs.browser.result }}
+        run: |
+          echo "The parts together: $RESULT"
+          [ "$RESULT" = success ]
 
   build:
     name: Package builds
