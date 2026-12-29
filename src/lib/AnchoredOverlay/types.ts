@@ -103,7 +103,7 @@ export type AnchoredOverlayProps = AnchorProps &
 		 * Whether the overlay stays in the part of the page that is seen. Otherwise it can go on to where
 		 * the page is scrolled to.
 		 *
-		 * @default false
+		 * @default false, or true for an ActionMenu in a Dialog
 		 */
 		displayInViewport?: boolean;
 		/**

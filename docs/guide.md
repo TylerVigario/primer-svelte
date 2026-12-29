@@ -15,6 +15,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Text fields](#text-fields)
 - [Labels](#labels)
 - [Opening and closing](#opening-and-closing)
+- [Dialogs](#dialogs)
 - [Overlays](#overlays)
 - [Drawing elsewhere on the page](#drawing-elsewhere-on-the-page)
 - [Tooltips](#tooltips)
@@ -305,9 +306,91 @@ twice. With an `overflowStyle` of `inline`, the rest are shown after the others.
 `onClickOutside` is called with each such click. Calling the event's `preventDefault()` there keeps it
 open.
 
+## Dialogs
+
+A `Dialog` is open for as long as it is drawn, so an `{#if}` opens it, and `onClose` is for the app to take it
+off the page. It is called with `'close-button'`, or with `'escape'` for that key or a press outside of it:
+
+```svelte
+<script>
+	import { Button, Dialog, TextInput } from '@tylervigario/primer-svelte';
+
+	let { rename } = $props();
+
+	let open = $state(false);
+	let name = $state('');
+	let input = $state();
+
+	const close = () => (open = false);
+
+	function save(event) {
+		event.preventDefault();
+		rename(name);
+		close();
+	}
+</script>
+
+<Button onclick={() => (open = true)}>Rename</Button>
+
+{#if open}
+	<Dialog
+		title="Rename the branch"
+		subtitle="Links to the old name go to the new one."
+		width="large"
+		initialFocusRef={input}
+		onClose={close}
+		footerButtons={[
+			{ content: 'Cancel', onclick: close },
+			{ content: 'Rename', buttonType: 'primary', type: 'submit', form: 'rename' }
+		]}
+	>
+		<form id="rename" onsubmit={save}>
+			<TextInput aria-label="New name" block bind:value={name} bind:ref={input} />
+		</form>
+	</Dialog>
+{/if}
+```
+
+It is the browser's own modal [`<dialog>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog),
+where Primer React draws a `div` in a Portal, and the look and the options are Primer React's. What follows from
+that:
+
+- Write it beside the button that opens it, and not inside of a paragraph or a button.
+- Everything outside of it is out of reach while it is open, for screen readers too. Put a message about what is
+  in it, such as a `Banner` or an [`AriaStatus`](#announcements), inside of it.
+- Menus, tooltips and other overlays in it are drawn inside of it, above what is in it. An overlay of another
+  library that draws at the end of the page is under it.
+
+The focus goes to its close button as it opens, unless `initialFocusRef` has an element, or a button of the footer
+has `autofocus`. It goes back to where it was as the dialog closes, or to `returnFocusRef`.
+
+With a `<form>` in it, a press outside of it doesn't close it, so that nobody loses what they have filled in. A
+button of the footer submits that form with its `id` as `form`, as above, and so does Enter in a field.
+
+The parts go in snippets of their own, for more than the words of a title:
+
+```svelte
+<Dialog onClose={close}>
+	{#snippet header()}
+		<Dialog.Header>
+			<Stack direction="horizontal" justify="space-between">
+				<Dialog.Title>Rename the branch</Dialog.Title>
+				<Dialog.CloseButton />
+			</Stack>
+		</Dialog.Header>
+	{/snippet}
+	What is in it
+	{#snippet footer()}
+		<Dialog.Footer>
+			<Dialog.Buttons buttons={[{ content: 'Rename', onclick: save }]} />
+		</Dialog.Footer>
+	{/snippet}
+</Dialog>
+```
+
 ## Overlays
 
-`Overlay` is a surface over the page, for a menu or a dialog of your own. It is open for as long as it is
+`Overlay` is a surface over the page, for a menu or a small window of your own. It is open for as long as it is
 drawn. Focus moves into it as it opens, and back to `returnFocusRef` as it closes. Where Primer React takes
 refs, it takes the elements themselves:
 
