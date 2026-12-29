@@ -18,6 +18,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Overlays](#overlays)
 - [Drawing elsewhere on the page](#drawing-elsewhere-on-the-page)
 - [Tooltips](#tooltips)
+- [Banners](#banners)
 - [Announcements](#announcements)
 
 ## Base styles
@@ -413,6 +414,62 @@ A button with a description of its own, such as an element whose id is `note`, n
 
 `Tooltip.Root`, `Tooltip.Trigger` and `Tooltip.Popup` are for a tooltip that shows more than text, or
 that the app opens and closes, with `bind:open`.
+
+## Banners
+
+A `Banner` takes its title and its description as text or as snippets, and its actions as snippets:
+
+```svelte
+<script>
+	import { Banner } from '@tylervigario/primer-svelte';
+
+	let { failed, retry, close } = $props();
+
+	const focus = (banner) => banner.focus();
+</script>
+
+{#if failed}
+	<Banner
+		title="The report wasn't saved"
+		description="Try again in a minute."
+		variant="critical"
+		onDismiss={close}
+		{@attach focus}
+	>
+		{#snippet primaryAction()}
+			<Banner.PrimaryAction onclick={retry}>Try again</Banner.PrimaryAction>
+		{/snippet}
+	</Banner>
+{/if}
+```
+
+Screen readers don't say a banner that comes onto the page. Give it the focus, as above, if the user can't
+go on without knowing what it says. If they can, leave the focus where it is, and have an
+[`AriaStatus`](#announcements) that is on the page already say the same words:
+
+```svelte
+<script>
+	import { AriaStatus, Banner, VisuallyHidden } from '@tylervigario/primer-svelte';
+
+	let message = $state('');
+</script>
+
+<VisuallyHidden><AriaStatus as="span">{message}</AriaStatus></VisuallyHidden>
+{#if message}
+	<Banner title={message} variant="success" onDismiss={() => (message = '')} />
+{/if}
+```
+
+`onDismiss` is for the app to take the banner off the page. Move the focus to a useful place as you do,
+such as the heading of the page, as the button that had it goes too.
+
+A `Banner.Title` among its children, in place of `title`, is for a heading that isn't an `h2`.
+
+An action is drawn twice, and one of the two is shown: beside the text the main action is last, and below
+it first. Its `ref` and its `id` are the shown button's, so give the elements in it no `id`.
+
+By default a banner takes its width from what it is in, and not from its words. In a flex row, give it
+`flex: 1`.
 
 ## Announcements
 
