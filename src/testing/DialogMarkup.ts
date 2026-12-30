@@ -142,11 +142,10 @@ export const dialogs: Record<string, DialogCase> = {
 export const asPorted = (html: string) => {
 	const dialog = html.slice(html.indexOf('<div', 1)).replace(/<\/div>$/, '');
 	const isDescribed = dialog.includes('data-component="Dialog.Subtitle"');
-	const ported = dialog
+	const ported = (isDescribed ? dialog : dialog.replace(/ aria-describedby="[^"]*"/, ''))
 		.replace(/^<div/, '<dialog')
 		.replace(/<\/div>$/, '</dialog>')
 		.replace(/prc-(?:Dialog|ScrollableRegion)-(\w+)-[\w-]{5}(?=[ "])/g, '$1')
-		.replace(isDescribed ? /(?!)/ : / aria-describedby="[^"]*"/, '')
 		// What Primer's focus trap and focus zone write, and where its tooltip was.
 		.replace(' data-focus-trap="active"', '')
 		.replace(/<span class="sentinel"[^>]*><\/span>/g, '')
