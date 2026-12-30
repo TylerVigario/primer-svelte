@@ -209,9 +209,9 @@ describe("Link, beyond Primer's tests", () => {
 			}
 		});
 
-		it("drawn as a button, sheds the button's own look and takes its text size from around it", async () => {
+		it("drawn as a button, sheds the button's own look and takes its font and text size from around it", async () => {
 			const { link } = await draw({ as: 'button', type: 'button', text: 'Go' });
-			link.parentElement!.style.fontSize = '40px';
+			link.parentElement!.style.font = '40px monospace';
 			const style = getComputedStyle(link);
 			expect(style.display).toBe('inline-block');
 			for (const side of ['Top', 'Right', 'Bottom', 'Left'] as const) {
@@ -219,6 +219,7 @@ describe("Link, beyond Primer's tests", () => {
 				expect(style[`border${side}Width`]).toBe('0px');
 			}
 			expect(style.fontSize).toBe('40px');
+			expect(style.fontFamily).toBe('monospace');
 			expect(style.whiteSpace).toBe('nowrap');
 			expect(style.cursor).toBe('pointer');
 			expect(style.userSelect).toBe('none');

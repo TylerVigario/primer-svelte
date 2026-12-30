@@ -947,6 +947,14 @@ describe("ActionList, beyond Primer's tests", () => {
 		});
 	});
 
+	it('has the font of what it is in on its buttons and its links', async () => {
+		const { container } = await draw([one, { ...two, link: true, own: { href: '#two' } }]);
+		container.style.fontFamily = 'monospace';
+		const rows = [...document.querySelectorAll('.ActionListContent')];
+		expect(rows.map((row) => row.tagName)).toEqual(['BUTTON', 'A']);
+		for (const row of rows) expect(getComputedStyle(row).fontFamily).toBe('monospace');
+	});
+
 	describe('its descriptions', () => {
 		const weights = () =>
 			[...document.querySelectorAll('.ItemLabel')].map(

@@ -360,7 +360,9 @@ describe("Select, beyond Primer's tests", () => {
 			expect(box.paddingRight).toBe('0px');
 			expect(box.cursor).toBe('text');
 
+			wrapper.style.fontFamily = 'monospace';
 			const field = getComputedStyle(select);
+			expect(field.fontFamily).toBe('monospace');
 			expect(field.appearance).toBe('none');
 			expect(field.borderTopStyle).toBe('none');
 			expect(field.backgroundColor).toBe(box.backgroundColor);

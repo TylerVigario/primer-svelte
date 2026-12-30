@@ -11,6 +11,8 @@
 	  hashed names, and Svelte adds its scoping class, which makes each rule one class more specific.
 	- the class it gives the wrapper is Select-TextInputWrapper, and that class's rules are in
 	  TextInputBaseWrapper, which draws the wrapper's span.
+	- it has the font of what it is in, where Primer's has the browser's own for a select (primer/react
+	  issue 9555).
 	- its value can be bound with `bind:value`, where Primer takes it one way, as React has no
 	  two-way binding. While the app gives it no value, or one it handed the binding itself, the
 	  browser keeps the choice, as in Primer, and hands the binding the option it falls to when the
@@ -211,6 +213,7 @@
 		margin-top: 1px;
 		margin-bottom: 1px;
 		margin-left: 1px;
+		font-family: inherit;
 		font-size: inherit;
 		color: currentColor;
 
