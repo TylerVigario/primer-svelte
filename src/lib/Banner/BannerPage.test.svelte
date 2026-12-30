@@ -12,7 +12,7 @@
 		hasPrimary?: boolean;
 		isThere?: boolean;
 		isHidden?: boolean;
-		/** Whether the main action is one that fades as it goes. */
+		/** Whether the main action is one that fades as it goes, for a minute. */
 		isFading?: boolean;
 		focusAtOnce?: boolean;
 		told?: (refs: { banner: unknown; primary: unknown; secondary: unknown }) => void;
@@ -45,7 +45,7 @@
 		<Banner title="Storage is almost full" {...own} bind:ref={bannerRef}>
 			{#snippet primaryAction()}
 				{#if isFading}
-					<span out:fade={{ duration: 100 }}>
+					<span out:fade={{ duration: 60_000 }}>
 						<Banner.PrimaryAction bind:ref={primaryRef}>Buying</Banner.PrimaryAction>
 					</span>
 				{:else if hasPrimary}

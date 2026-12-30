@@ -360,6 +360,7 @@ describe('Banner, where it departs from Primer', () => {
 		expect(refs().primary?.textContent.trim()).toBe('Buying');
 		await change({ isFading: false });
 		expect(document.body.textContent).toContain('Buying');
+		for (const fading of document.getAnimations()) fading.finish();
 		await expect.poll(() => document.body.textContent).not.toContain('Buying');
 		await frames();
 		expect(refs().primary?.textContent.trim()).toBe('Buy');
