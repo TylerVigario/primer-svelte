@@ -3,9 +3,7 @@
 	packages/react/src/ActionMenu/ActionMenu.tsx, what packages/react/src/hooks/useMenuInitialFocus.ts does,
 	and ActionMenu.module.css, in github.com/primer/react.
 
-	It leaves out:
-	- Primer's `__SLOT__` marker, by which other components find it among their children.
-	- that a menu in a Dialog stays in the part of the page that is seen, as Dialog isn't ported.
+	It leaves out Primer's `__SLOT__` marker, by which other components find it among their children.
 
 	It departs from Primer in that:
 	- in right-to-left text, a submenu is on the left of its item. Primer's is on the right there too
@@ -28,6 +26,7 @@
 	import { MediaQuery } from 'svelte/reactivity';
 	import { setActionListContainerContext } from '../ActionList/ActionListContext.svelte.js';
 	import AnchoredOverlay from '../AnchoredOverlay/AnchoredOverlay.svelte';
+	import { getDialogContext } from '../Dialog/DialogContext.js';
 	import { menuOf, type ActionMenuCloseGesture } from './ActionMenuContext.js';
 	import { isRtl, itemAt, startMenuKeys } from './menuKeys.js';
 	import type { ActionMenuOverlayProps } from './types.js';
@@ -47,6 +46,7 @@
 	}: ActionMenuOverlayProps = $props();
 
 	const menu = menuOf('ActionMenu.Overlay');
+	const isInDialog = getDialogContext() !== undefined;
 
 	// The width at which Overlay covers the screen.
 	const narrow = new MediaQuery('(max-width: calc(48rem - 0.02px))');
@@ -104,7 +104,7 @@
 	{align}
 	side={side ?? (menu.isSubmenu ? submenuSide : 'outside-bottom')}
 	{variant}
-	{displayInViewport}
+	displayInViewport={displayInViewport ?? isInDialog}
 	{onPositionChange}
 	{width}
 	{height}

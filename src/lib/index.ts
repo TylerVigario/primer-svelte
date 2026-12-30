@@ -52,6 +52,23 @@ export { default as CounterLabel } from './CounterLabel/CounterLabel.svelte';
 export type { CounterLabelProps } from './CounterLabel/types.js';
 export { Details } from './Details/index.js';
 export type { DetailsProps } from './Details/types.js';
+export { Dialog } from './Dialog/index.js';
+export type {
+	DialogBodyProps,
+	DialogButtonProps,
+	DialogButtonsProps,
+	DialogCloseButtonProps,
+	DialogCloseGesture,
+	DialogFooterProps,
+	DialogHeaderProps,
+	DialogHeight,
+	DialogNarrowPosition,
+	DialogPosition,
+	DialogProps,
+	DialogSubtitleProps,
+	DialogTitleProps,
+	DialogWidth
+} from './Dialog/types.js';
 export { FormControl, useFormControlForwardedProps } from './FormControl/index.js';
 export type {
 	FormControlCaptionProps,

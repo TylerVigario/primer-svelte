@@ -133,6 +133,19 @@ describe('Overlay', () => {
 		await expect.element(dialog()).not.toBeInTheDocument();
 	});
 
+	it('is left open by an Escape that ends what is being composed', async () => {
+		const told = vi.fn();
+		await render(OverlayPage, { told });
+		await button('open overlay').click();
+		// Safari's has only the key code.
+		for (const init of [{ isComposing: true }, { keyCode: 229 }])
+			document.activeElement!.dispatchEvent(
+				new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, ...init })
+			);
+		expect(told).not.toHaveBeenCalled();
+		await expect.element(dialog()).toBeVisible();
+	});
+
 	it('should close the top most overlay on escape', async () => {
 		const told = vi.fn();
 		await render(OverlayPage, { told });
