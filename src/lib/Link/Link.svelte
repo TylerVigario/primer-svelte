@@ -4,10 +4,13 @@
 
 	It leaves out a component as `as`. Svelte draws an element by its name.
 
-	It departs from Primer only in that its ref is a bindable prop, where React forwards a ref, and
-	its class is Link, where Primer's CSS modules give it a hashed name. Its rules keep the
-	specificity of Primer's: Svelte puts its scoping class inside Primer's :where() and :is(), and
-	the page's data-a11y-link-underlines, outside Link, is marked global.
+	It departs from Primer in that:
+	- as a button, it has the font of what it is in. Primer's then has the browser's own (primer/react
+	  issue 9555).
+	- its ref is a bindable prop, where React forwards a ref.
+	- its class is Link, where Primer's CSS modules give it a hashed name. Its rules keep the
+	  specificity of Primer's: Svelte puts its scoping class inside Primer's :where() and :is(), and
+	  the page's data-a11y-link-underlines, outside Link, is marked global.
 -->
 <!--
 	@component
@@ -82,6 +85,7 @@
 		&:is(button) {
 			display: inline-block;
 			padding: 0;
+			font-family: inherit;
 			font-size: inherit;
 			white-space: nowrap;
 			cursor: pointer;

@@ -29,6 +29,9 @@ afterEach(() => {
 		document.documentElement.removeAttribute(name);
 });
 
+// What the port has otherwise: Primer's items that are buttons have the browser's own font.
+const mended = `[class*='-ActionListContent-'] { font-family: inherit; }`;
+
 const pseudos = [undefined, '::before', '::after'];
 
 // An animation has the name Primer's CSS modules give it, and a spinner's is where the clock has it. The
@@ -56,7 +59,7 @@ const elements = (root: ParentNode) => [
 /** Draws a list beside Primer's, each in a box of the same width. */
 async function drawBoth(shape: string, width = '300px') {
 	add('style', document.head).textContent =
-		`* { box-sizing: border-box; } ${buttonStyles} ${tooltipStyles} ${listStyles}`;
+		`* { box-sizing: border-box; } ${buttonStyles} ${tooltipStyles} ${listStyles} ${mended}`;
 	const { container } = await render(ActionListCase, lists[shape]);
 	const theirs = add('div');
 	theirs.innerHTML = primerMarkup[shape];

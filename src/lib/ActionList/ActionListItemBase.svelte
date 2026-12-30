@@ -33,6 +33,8 @@
 	  follow the text. Primer's are as in left-to-right text (its pull request 8853 for the first two).
 	- its colors while inactive or disabled ask for a class of its own, so that hovering anything on the page
 	  doesn't have the browser look at all that is in it (its pull request 8682).
+	- it has the font of what it is in also where it is a button. Primer's then has the browser's own
+	  (primer/react issue 9555).
 	- its stylesheet asks its description, with :has(), whether it is beside or below its text.
 	- its parts are snippets, where Primer's item finds them among its children.
 	- its ref is a bindable prop, where React forwards a ref.
@@ -632,6 +634,7 @@
 			position: relative;
 			display: grid;
 			width: 100%;
+			font-family: inherit;
 			color: var(--control-fgColor-rest);
 			text-align: start;
 			-webkit-user-select: none;
