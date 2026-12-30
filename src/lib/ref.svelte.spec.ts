@@ -36,6 +36,7 @@ import {
 	StateLabel,
 	SubNav,
 	Text,
+	Textarea,
 	TextInput,
 	Token,
 	Truncate
@@ -160,6 +161,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['SubNav.Link', any(SubNav.Link), {}, HTMLAnchorElement, 'SubNav.Link'],
 	['SubNav.Links', any(SubNav.Links), {}, HTMLDivElement, 'SubNav.Links'],
 	['Text', any(Text), {}, HTMLSpanElement, 'Text'],
+	['Textarea', any(Textarea), {}, HTMLTextAreaElement, 'Textarea'],
 	['TextInput', any(TextInput), { 'data-component': 'Input' }, HTMLInputElement, 'Input'],
 	[
 		'TextInput.Action',

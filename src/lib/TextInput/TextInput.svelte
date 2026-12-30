@@ -1,7 +1,8 @@
 <!--
 	Ported from @primer/react 38.50.0 (MIT, see LICENSE-PRIMER):
-	packages/react/src/TextInput/TextInput.tsx and TextInput.module.css, with the components
-	TextInputInnerVisualSlot and UnstyledTextInput, in github.com/primer/react.
+	packages/react/src/TextInput/TextInput.tsx, with the components TextInputInnerVisualSlot and
+	UnstyledTextInput, in github.com/primer/react. Its count, with the rules of TextInput.module.css, is in
+	CharacterCount.
 
 	It leaves out:
 	- `icon`, which Primer has deprecated for leadingVisual.
@@ -57,14 +58,9 @@
 		getFormControlContext,
 		warnOfFieldInput
 	} from '../FormControl/FormControlContext.js';
+	import CharacterCount from '../internal/components/CharacterCount.svelte';
 	import TextInputWrapper from '../internal/components/TextInputWrapper/TextInputWrapper.svelte';
-	import {
-		characters,
-		getCharacterCountState,
-		SCREEN_READER_DELAY
-	} from '../internal/utils/characterCounter.js';
-	import AriaStatus from '../live-region/AriaStatus.svelte';
-	import { AlertFillIcon } from '../octicons/index.js';
+	import { getCharacterCountState } from '../internal/utils/characterCounter.js';
 	import Spinner from '../Spinner/Spinner.svelte';
 	import type { TextInputProps } from './types.js';
 
@@ -264,23 +260,13 @@
 </TextInputWrapper>
 
 {#if counter && limit !== undefined}
-	<InternalVisuallyHidden>
-		<AriaStatus as="span" delayMs={SCREEN_READER_DELAY}>{counter.message}</AriaStatus>
-	</InternalVisuallyHidden>
-	<InternalVisuallyHidden id={limitId}>
-		You can enter up to {limit}
-		{characters(limit)}
-	</InternalVisuallyHidden>
-	<span
-		aria-hidden="true"
-		id={countId}
-		class={['CharacterCounter', { 'CharacterCounter--error': counter.isOverLimit }]}
+	<CharacterCount
+		{counter}
+		{limit}
+		{limitId}
+		{countId}
 		data-component="TextInput.CharacterCounter"
-		data-size="small"
-	>
-		{#if counter.isOverLimit}<AlertFillIcon size={16} />{/if}
-		{counter.message}
-	</span>
+	/>
 {/if}
 
 <style>
@@ -323,19 +309,5 @@
 		:global(.SpinnerVisible) {
 			visibility: visible;
 		}
-	}
-
-	/* TextInput.module.css, with the rule for small text of Text.module.css */
-	.CharacterCounter {
-		display: flex;
-		align-items: center;
-		gap: var(--control-xsmall-gap);
-		font-size: var(--text-body-size-small);
-		line-height: var(--text-body-lineHeight-small);
-		color: var(--fgColor-muted);
-	}
-
-	.CharacterCounter--error {
-		color: var(--fgColor-danger);
 	}
 </style>
