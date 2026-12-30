@@ -388,6 +388,59 @@ The parts go in snippets of their own, for more than the words of a title:
 </Dialog>
 ```
 
+### Asking before an action
+
+A `ConfirmationDialog` is a small `Dialog` with a cancel button and a confirm button. `useConfirm` asks with one
+from the script. Call it as the component starts, and call what it returns wherever the component asks:
+
+```svelte
+<script>
+	import { Button, useConfirm } from '@tylervigario/primer-svelte';
+
+	let { deleteBranch } = $props();
+
+	const confirm = useConfirm();
+
+	async function remove() {
+		const isSure = await confirm({
+			title: 'Delete the branch?',
+			content: "The commits that are only in it can't be restored.",
+			confirmButtonContent: 'Delete',
+			confirmButtonType: 'danger'
+		});
+		if (isSure) await deleteBranch();
+	}
+</script>
+
+<Button variant="danger" onclick={remove}>Delete</Button>
+```
+
+Anything but the confirm button is a no. So is the component leaving the page, such as when the user goes back to
+the page before it: the question goes with it.
+
+`content` is the message, which describes the dialog for screen readers. A snippet from the component's markup
+works too, for more than words, and stays up to date with the component's state. `title` and what is on the
+buttons take one as well.
+
+Draw a `ConfirmationDialog` yourself to keep it open while the action runs:
+
+```svelte
+{#if isAsking}
+	<ConfirmationDialog
+		title="Delete the branch?"
+		confirmButtonContent="Delete"
+		confirmButtonType="danger"
+		confirmButtonLoading={isDeleting}
+		onClose={(gesture) => {
+			if (gesture === 'confirm') remove();
+			else isAsking = false;
+		}}
+	>
+		The commits that are only in it can't be restored.
+	</ConfirmationDialog>
+{/if}
+```
+
 ## Overlays
 
 `Overlay` is a surface over the page, for a menu or a small window of your own. It is open for as long as it is

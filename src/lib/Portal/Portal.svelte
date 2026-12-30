@@ -20,13 +20,9 @@
 <script lang="ts">
 	import { BROWSER } from 'esm-env';
 	import { getAllContexts, mount, unmount, untrack } from 'svelte';
+	import { findPortalRoot } from './findPortalRoot.js';
 	import PortalChildren from './PortalChildren.svelte';
 	import { getPortalContext } from './PortalContext.js';
-	import {
-		DEFAULT_PORTAL_CONTAINER_NAME,
-		ensureDefaultPortal,
-		getPortalRoot
-	} from './portalRoot.js';
 	import type { PortalProps } from './types.js';
 
 	let { children, onMount, containerName }: PortalProps = $props();
@@ -52,14 +48,7 @@
 
 	$effect(() => {
 		if (!host) return;
-		if (name === undefined) ensureDefaultPortal();
-		const root = getPortalRoot(name ?? DEFAULT_PORTAL_CONTAINER_NAME);
-		if (!root) {
-			throw new Error(
-				`Portal container '${name}' is not yet registered. Container must be registered with registerPortalRoot before use.`
-			);
-		}
-		root.appendChild(host);
+		findPortalRoot(name).appendChild(host);
 		return () => host.remove();
 	});
 

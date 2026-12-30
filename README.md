@@ -82,13 +82,13 @@ On GitHub, this page describes `main`, which can have components that are not on
 | Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons` |
 | Messages             | `Banner`                                                                                                          |
 | Loading              | `ProgressBar`, `SkeletonBox`, `Spinner`                                                                           |
-| Overlays and details | `AnchoredOverlay`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`                                 |
+| Overlays and details | `AnchoredOverlay`, `ConfirmationDialog`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`           |
 | Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                       |
 | Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`   |
 
-Not ported yet: `ActionBar`, `Autocomplete`, `Breadcrumbs`, `ConfirmationDialog`, `NavList`,
-`RelativeTime`, `SegmentedControl`, `SelectPanel`, `Textarea`, `Timeline`, `ToggleSwitch`,
-`TreeView` and `UnderlineNav`.
+Not ported yet: `ActionBar`, `Autocomplete`, `Breadcrumbs`, `NavList`, `RelativeTime`,
+`SegmentedControl`, `SelectPanel`, `Textarea`, `Timeline`, `ToggleSwitch`, `TreeView` and
+`UnderlineNav`.
 
 ## Documentation
 

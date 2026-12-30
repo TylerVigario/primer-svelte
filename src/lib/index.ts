@@ -48,6 +48,13 @@ export { default as Checkbox } from './Checkbox/Checkbox.svelte';
 export type { CheckboxProps } from './Checkbox/types.js';
 export { CheckboxGroup } from './CheckboxGroup/index.js';
 export type { CheckboxGroupProps } from './CheckboxGroup/types.js';
+export { default as ConfirmationDialog } from './ConfirmationDialog/ConfirmationDialog.svelte';
+export type {
+	ConfirmationDialogGesture,
+	ConfirmationDialogProps,
+	ConfirmOptions
+} from './ConfirmationDialog/types.js';
+export { useConfirm } from './ConfirmationDialog/useConfirm.js';
 export { default as CounterLabel } from './CounterLabel/CounterLabel.svelte';
 export type { CounterLabelProps } from './CounterLabel/types.js';
 export { Details } from './Details/index.js';
