@@ -367,7 +367,7 @@ describe('Textarea in a FormControl', () => {
 	});
 });
 
-it("calls the app's handlers", async () => {
+it("calls the app's handlers for a textarea", async () => {
 	const oninput = vi.fn();
 	const onfocus = vi.fn();
 	await render(Textarea, { oninput, onfocus });
