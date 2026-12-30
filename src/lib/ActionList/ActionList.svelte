@@ -6,7 +6,6 @@
 	- `disableItemGap`, which does something only in a NavList, and behind a feature flag.
 	- ActionList.ContainerContext and ActionList.GroupContext, which are for components that have a list
 	  inside them. This library's use them, and don't export them.
-	- the styles of what NavList has in its items, which isn't ported.
 
 	It departs from Primer in that:
 	- a listbox or a tree with a `selectionVariant` of "multiple" says that more than one of its items can be

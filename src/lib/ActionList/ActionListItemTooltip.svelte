@@ -7,21 +7,23 @@
 -->
 <!--
 	@component
-	The whole of an item's description, while it is cut short. It is hidden from screen readers, which are
-	told the description by the item.
+	The whole of an item's description, while it is cut short, or what a NavList's item has as its
+	`tooltipText`, with an id. It is hidden from screen readers, which are told either by the item.
 -->
 <script lang="ts">
 	import { setTooltipContext } from '../Tooltip/TooltipContext.js';
 	import TooltipPopup from '../Tooltip/TooltipPopup.svelte';
 	import { useTooltip } from '../Tooltip/useTooltip.svelte.js';
 
-	let { button, text }: { button: HTMLElement; text: string } = $props();
+	let { id, button, text }: { id?: string; button: HTMLElement | null; text: string } = $props();
 
 	const generatedId = $props.id();
 	let open = $state(false);
 
 	const tooltip = useTooltip({
-		id: generatedId,
+		get id() {
+			return id ?? generatedId;
+		},
 		type: 'description',
 		direction: 'e',
 		delay: 'medium',
@@ -34,9 +36,15 @@
 			open = next;
 		}
 	});
-	setTooltipContext({ tooltip, id: undefined, generatedId });
+	setTooltipContext({
+		tooltip,
+		get id() {
+			return id;
+		},
+		generatedId
+	});
 
-	$effect(() => tooltip.attachTrigger(button));
+	$effect(() => (button ? tooltip.attachTrigger(button) : undefined));
 </script>
 
 <TooltipPopup direction="e">{text}</TooltipPopup>

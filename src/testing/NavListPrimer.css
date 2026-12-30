@@ -1,0 +1,15 @@
+/* @primer/react 38.50.0's stylesheet for NavList, as built (MIT, see LICENSE-PRIMER), for the tests to compare the port with. */
+.prc-NavList-Heading--JQMj {
+	margin-block-end: var(--base-size-8, 0.5rem);
+	margin-inline-start: calc(
+		var(--control-medium-paddingInline-condensed, 0.5rem) + var(--base-size-8, 0.5rem)
+	);
+}
+.prc-NavList-GroupHeading-mN50z > a {
+	color: var(--fgColor-default, #1f2328);
+	text-decoration: inherit;
+}
+.prc-NavList-GroupHeading-mN50z > a:hover {
+	-webkit-text-decoration: underline;
+	text-decoration: underline;
+}

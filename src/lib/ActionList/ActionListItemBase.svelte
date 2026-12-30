@@ -7,7 +7,6 @@
 	It leaves out:
 	- `as` on an Item, and `groupId`, `renderItem` and `handleAddItem`, which do nothing in Primer.
 	- a component as `as` on a LinkItem. Svelte draws an element by its name.
-	- what NavList has for the items in its items, and its tooltips, which isn't ported.
 
 	It departs from Primer in that:
 	- in a list whose role is "list", its items are the buttons they are in one without a role. Primer's
@@ -35,7 +34,11 @@
 	  doesn't have the browser look at all that is in it (its pull request 8682).
 	- it has the font of what it is in also where it is a button. Primer's then has the browser's own
 	  (primer/react issue 9555).
+	- a NavList's section that is closed around the current item has the outline that marks an active item in
+	  Windows' high contrast mode. Primer's has none there (primer/react issue 9562).
 	- its stylesheet asks its description, with :has(), whether it is beside or below its text.
+	- how far a NavList's nested item is set in comes from its stylesheet. Primer's is an inline style,
+	  which a `style` of the app's takes the place of (primer/react issue 9561).
 	- its parts are snippets, where Primer's item finds them among its children.
 	- its ref is a bindable prop, where React forwards a ref.
 	- its classes have their Primer names, where Primer's CSS modules give them hashed ones, and Svelte
@@ -43,7 +46,7 @@
 -->
 <!--
 	@component
-	What ActionList.Item and ActionList.LinkItem draw.
+	What ActionList.Item, ActionList.LinkItem and NavList.Item draw.
 -->
 <script lang="ts">
 	import type { Component } from 'svelte';
@@ -92,6 +95,8 @@
 		description,
 		trailingVisual,
 		trailingAction,
+		subItem,
+		tooltipText,
 		ref = $bindable(),
 		...rest
 	}: ActionListItemBaseProps = $props();
@@ -157,6 +162,8 @@
 	const labelId = $derived(`${itemId}--label`);
 	const descriptionId = $derived(`${itemId}--description`);
 	const warningId = $derived(inactive && isPopupList ? `${itemId}--warning-message` : undefined);
+	const hasOwnTooltip = $derived(Boolean(tooltipText) && !inactive);
+	const tooltipId = $derived(`${itemId}--tooltip`);
 	const trailingVisualId = createPartId(() => `${itemId}--trailing-visual`);
 
 	const labelledBy = $derived.by(() => {
@@ -165,8 +172,9 @@
 		return isTrailingVisualShown ? `${labelId} ${trailingVisualId.current}` : labelId;
 	});
 	const describedBy = $derived(
-		[ariaDescribedBy, description && descriptionId, warningId].filter(Boolean).join(' ') ||
-			undefined
+		[ariaDescribedBy, description && descriptionId, warningId, hasOwnTooltip && tooltipId]
+			.filter(Boolean)
+			.join(' ') || undefined
 	);
 
 	let cutText = $state<string>();
@@ -181,7 +189,7 @@
 		},
 		setOwnTrailingVisualId: trailingVisualId.setOwn,
 		get hasTooltip() {
-			return isButton;
+			return isButton && !hasOwnTooltip;
 		},
 		setCutText: (text) => (cutText = text),
 		setActionLoading: (isLoading) => (isActionLoading = isLoading)
@@ -288,6 +296,7 @@
 	data-active={active ? true : undefined}
 	data-inactive={inactive ? true : undefined}
 	data-is-disabled={disabled ? true : undefined}
+	data-has-subitem={subItem ? true : undefined}
 	data-has-description={hasDescription}
 	data-has-trailing-action={hasTrailingAction ? true : undefined}
 	data-trailing-action-loading={isActionLoading ? true : undefined}
@@ -297,7 +306,10 @@
 	{:else if link === undefined}
 		<button type="button" {...interactive} {...rest} class="ActionListContent" data-size={size}>
 			{@render content()}
-		</button>{#if drawn && cutText}<ActionListItemTooltip button={drawn} text={cutText} />{/if}
+		</button>{#if drawn && cutText && !hasOwnTooltip}<ActionListItemTooltip
+				button={drawn}
+				text={cutText}
+			/>{/if}
 	{:else if inactive}
 		<span {...interactive} onclick={undefined} class="ActionListContent" data-size={size}>
 			{@render content()}
@@ -312,7 +324,11 @@
 			data-size={size}
 			children={content}
 		/>
-	{/if}{#if hasTrailingAction}{@render trailingAction?.()}{/if}
+	{/if}{#if hasOwnTooltip}<ActionListItemTooltip
+			id={tooltipId}
+			button={drawn}
+			text={tooltipText ?? ''}
+		/>{/if}{#if hasTrailingAction}{@render trailingAction?.()}{/if}{@render subItem?.()}
 </li>
 
 <style>
@@ -339,7 +355,7 @@
 			}
 		}
 
-		&:not([data-is-disabled]) {
+		&:not([data-is-disabled], [data-has-subitem]) {
 			@media (hover: hover) {
 				&:hover,
 				&:active {
@@ -493,6 +509,29 @@
 						visibility: hidden;
 					}
 				}
+			}
+		}
+
+		/* if item has subitem, move hover styles to ActionListContent */
+		&[data-has-subitem] {
+			/* first child */
+			& > :global(.ActionListContent) {
+				z-index: 1;
+
+				@media (hover: hover) {
+					&:hover {
+						cursor: pointer;
+						background-color: var(--control-transparent-bgColor-hover);
+					}
+				}
+
+				&:active {
+					background-color: var(--control-transparent-bgColor-active);
+				}
+			}
+
+			& .Spacer {
+				display: block;
 			}
 		}
 
@@ -680,6 +719,51 @@
 			&:global([data-size='large']) {
 				padding-block: var(--control-large-paddingBlock);
 			}
+
+			/* collapsible item [aria-expanded] */
+			&:global([aria-expanded='true'] .ExpandIcon) {
+				transform: scaleY(-1);
+			}
+
+			&:global([aria-expanded='false'] .ExpandIcon) {
+				transform: scaleY(1);
+			}
+
+			&:global([aria-expanded='false']) {
+				& ~ :global(.SubGroup) {
+					display: none;
+				}
+			}
+		}
+
+		/* the active indicator on a collapsed item with the active one in it */
+		&[data-active] > :global(.ActionListContent[aria-expanded='false']) {
+			background: var(--control-transparent-bgColor-selected);
+
+			/* provides a visual indication of the current item for Windows high-contrast mode */
+			&:not(:focus-visible) {
+				outline: 2px solid transparent;
+			}
+
+			& .ItemLabel {
+				font-weight: var(--base-text-weight-semibold);
+			}
+
+			& .ActionListSubContent::before {
+				visibility: hidden;
+			}
+
+			/* accent line */
+			&::after {
+				position: absolute;
+				inset-block-start: var(--base-size-4);
+				inset-inline-start: calc(-1 * var(--base-size-8));
+				width: var(--base-size-4);
+				height: calc(100% - var(--base-size-8));
+				content: '';
+				background: var(--borderColor-accent-emphasis);
+				border-radius: var(--borderRadius-medium);
+			}
 		}
 	}
 
@@ -698,12 +782,18 @@
 		& > :global(:not(:last-child)) {
 			margin-inline-end: var(--control-medium-gap);
 		}
+
+		/* the chevron of a NavList's item, after a trailing visual of the app's */
+		& > :global(.TrailingVisual ~ .TrailingVisual) {
+			grid-area: trailingAction;
+		}
 	}
 
 	/* place children on grid */
 	/* spacer used to create depth for nested lists */
 	.Spacer {
 		display: none;
+		width: max(0px, var(--subitem-depth) * 8px);
 		grid-area: spacer;
 	}
 

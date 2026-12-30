@@ -95,6 +95,17 @@ export { default as IconButton } from './Button/IconButton.svelte';
 export type { IconButtonProps } from './Button/types.js';
 export { default as LinkButton } from './Button/LinkButton.svelte';
 export type { LinkButtonProps } from './Button/types.js';
+export { NavList } from './NavList/index.js';
+export type {
+	NavListGroupExpandProps,
+	NavListGroupHeadingProps,
+	NavListGroupItem,
+	NavListGroupProps,
+	NavListHeadingProps,
+	NavListItemProps,
+	NavListProps,
+	NavListSubNavProps
+} from './NavList/types.js';
 export { default as Overlay } from './Overlay/Overlay.svelte';
 export type { OverlayHeight, OverlayProps, OverlayWidth } from './Overlay/types.js';
 export { PageHeader } from './PageHeader/index.js';

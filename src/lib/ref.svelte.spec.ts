@@ -24,6 +24,7 @@ import {
 	Label,
 	Link,
 	LinkButton,
+	NavList,
 	PageHeader,
 	PageLayout,
 	Popover,
@@ -132,6 +133,22 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Label', any(Label), {}, HTMLSpanElement, 'Label'],
 	['Link', any(Link), {}, HTMLAnchorElement, 'Link'],
 	['LinkButton', any(LinkButton), {}, HTMLAnchorElement, 'LinkButton'],
+	['NavList', any(NavList), {}, HTMLElement, 'NavList'],
+	['NavList.Item', any(NavList.Item), {}, HTMLAnchorElement, 'NavList.Item'],
+	[
+		'a NavList.Item with a SubNav',
+		any(NavList.Item),
+		{ subNav: html('<ul></ul>') },
+		HTMLButtonElement,
+		'NavList.Item'
+	],
+	[
+		'NavList.GroupExpand',
+		any(NavList.GroupExpand),
+		{ items: [{ text: 'One' }], 'data-component': 'More' },
+		HTMLButtonElement,
+		'More'
+	],
 	['PageHeader', any(PageHeader), {}, HTMLDivElement, 'PageHeader'],
 	['ParentLink', any(PageHeader.ParentLink), {}, HTMLAnchorElement, 'PageHeader.ParentLink'],
 	['Title', any(PageHeader.Title), {}, HTMLHeadingElement, 'PH_Title'],
@@ -185,7 +202,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(58);
+		expect(Object.keys(refs)).toHaveLength(62);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
@@ -224,6 +241,7 @@ describe('ref', () => {
 		['Label', any(Label), 'span', 'button'],
 		['Link', any(Link), 'a', 'button'],
 		['LinkButton', any(LinkButton), 'a', 'button'],
+		['NavList.Item', any(NavList.Item), 'a', 'button'],
 		['PageHeader', any(PageHeader), 'div', 'header'],
 		['ParentLink', any(PageHeader.ParentLink), 'a', 'button'],
 		['Title', any(PageHeader.Title), 'h2', 'h1'],
