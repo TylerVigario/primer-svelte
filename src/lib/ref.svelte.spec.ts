@@ -14,6 +14,7 @@ import {
 	Button,
 	ButtonGroup,
 	Checkbox,
+	ConfirmationDialog,
 	CounterLabel,
 	Details,
 	Dialog,
@@ -108,6 +109,13 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['Button', any(Button), {}, HTMLButtonElement, 'Button'],
 	['ButtonGroup', any(ButtonGroup), {}, HTMLDivElement, 'ButtonGroup'],
 	['Checkbox', any(Checkbox), {}, HTMLInputElement, 'Checkbox'],
+	[
+		'ConfirmationDialog',
+		any(ConfirmationDialog),
+		{ title: 'Delete it?', onClose: () => {} },
+		HTMLDialogElement,
+		'ConfirmationDialog'
+	],
 	['CounterLabel', any(CounterLabel), {}, HTMLSpanElement, 'CounterLabel'],
 	['Details', any(Details), { children: summary }, HTMLDetailsElement, 'Details'],
 	['Dialog', any(Dialog), { onClose: () => {} }, HTMLDialogElement, 'Dialog'],
