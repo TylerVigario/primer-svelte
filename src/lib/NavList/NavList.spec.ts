@@ -1,6 +1,7 @@
 import { render } from 'svelte/server';
 import { afterEach, describe, expect, it } from 'vitest';
 import { served } from '../../testing/NavListMarkup.js';
+import { withoutComments } from '../../testing/RadioGroupMarkup.js';
 import { where } from '../../testing/where.svelte.js';
 import NavListCase from './NavListCase.test.svelte';
 import NavListSite from './NavListSite.test.svelte';
@@ -24,8 +25,8 @@ describe('NavList on the server', () => {
 		where.path = path;
 		const { body } = render(NavListSite);
 		const drawn = [
-			...body.matchAll(
-				/<button[^>]* aria-expanded="(\w+)".*?ItemLabel[^>]*>(?:<!--.*?-->|\s)*(\w+)/gs
+			...withoutComments(body).matchAll(
+				/<button[^>]* aria-expanded="(\w+)".*?ItemLabel[^>]*>\s*(\w+)/gs
 			)
 		].map(([, isOpen, name]) => [name, isOpen === 'true']);
 		expect(Object.fromEntries(drawn)).toEqual(sections);
