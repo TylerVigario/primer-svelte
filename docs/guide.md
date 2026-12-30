@@ -259,6 +259,23 @@ A `TextInput` is a field for a line of text. Its value can be bound, as with Sve
 string, such as `$`. With a `characterLimit`, it says how many characters are left, and looks invalid once
 there are too many: the app decides whether to take them.
 
+A `Textarea` is a field for several lines, whose value is bound in the same way. It has room for as many
+lines and characters as its `rows` and `cols` say, and `block` makes it as wide as what it is in. With
+`autoSize` it is as high as its text instead, between a `minHeight` and a `maxHeight`:
+
+```svelte
+<script>
+	import { FormControl, Textarea } from '@tylervigario/primer-svelte';
+
+	let notes = $state('');
+</script>
+
+<FormControl>
+	{#snippet label()}<FormControl.Label>Notes</FormControl.Label>{/snippet}
+	<Textarea bind:value={notes} autoSize minHeight={80} maxHeight={320} characterLimit={500} />
+</FormControl>
+```
+
 `required` tells screen readers only, as in Primer React. The browser still sends the form, so that the
 app can show what is missing in a `FormControl.Validation`.
 

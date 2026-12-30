@@ -15,6 +15,8 @@
 	  their stylesheets, and the rules for the input, select or textarea inside it are written as
 	  :global() under its own class: Svelte drops a rule for an element another component draws.
 	- it takes style as a string, which goes after the width, min-width and max-width it sets.
+	- one with a textarea sized by its text is a grid, which gets narrower than the width the port gives
+	  such a textarea where there is less room. Primer gives it none.
 	- the deprecated small variant's font-size is var(--text-body-size-small). Primer writes
 	  (--text-body-size-small), which the browser drops, so Primer's keeps the medium size.
 	- on a narrow screen in iOS, which zooms in on a field with smaller text, its text is 16 pixels, the
@@ -128,6 +130,12 @@
 
 		> :global(textarea) {
 			padding: var(--base-size-12);
+		}
+
+		/* As wide as the textarea, or as there is room for. */
+		&:where(:not([data-block]):has(> :global(textarea[data-auto-size='true']))) {
+			display: inline-grid;
+			grid-template-columns: minmax(0, max-content);
 		}
 
 		&:where([data-contrast]) {
