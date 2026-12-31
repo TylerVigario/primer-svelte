@@ -18,6 +18,10 @@
 	- an item whose `aria-current` is "false" isn't marked as the current one in the menu (issue 9571).
 	- while counters are loading, the items in the menu that have none show none (issue 9570).
 	- an item in the menu doesn't repeat the id that it has in the row (issue 9574).
+	- in Safari, the menu's button goes as items are removed and the others have room. Primer's can
+	  stay there, with nothing in its menu, until something else on the page is drawn again
+	  (issue 9576).
+	- in Safari, the row doesn't scroll to an item that gets the focus just as the row has no more room for it.
 	- the space after the arrow of the menu's button is the same in right-to-left text.
 	- there can be only one current item among the ones that components of the app's draw too. Primer's looks
 	  only at its own children.
@@ -221,6 +225,9 @@
 
 		&[data-has-overflow='true'] {
 			--UnderlineNav_moreButton-display: flex;
+
+			/* Starts it again once nothing overflows, which Safari doesn't notice by itself as items are removed */
+			animation-name: none;
 		}
 	}
 

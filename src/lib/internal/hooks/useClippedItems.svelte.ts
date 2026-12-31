@@ -60,7 +60,11 @@ export function useClippedItems<Item>(): ClippedItems<Item> {
 				{ root, threshold: [0, 0.95] }
 			);
 			for (const element of untrack(() => [...all.keys()])) observer.observe(element);
+			// Safari scrolls to what has just got the focus, also where that is on a line that is cut off by then.
+			const stay = () => (root.scrollTop = 0);
+			root.addEventListener('scroll', stay);
 			return () => {
+				root.removeEventListener('scroll', stay);
 				observer?.disconnect();
 				observer = undefined;
 			};

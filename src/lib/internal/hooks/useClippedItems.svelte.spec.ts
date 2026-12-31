@@ -53,6 +53,23 @@ it('useClippedItems follows the items there are before its container, and those 
 	expect([...last.followed]).toEqual([]);
 });
 
+it('useClippedItems keeps its container from scrolling while it is followed', () => {
+	const scrolled = { scrollTop: 0 };
+	const container = document.createElement('div');
+	Object.defineProperty(container, 'scrollTop', {
+		set: (top: number) => void (scrolled.scrollTop = top)
+	});
+	const stop = useClippedItems().follow(container);
+	const scroll = () => {
+		scrolled.scrollTop = 48;
+		container.dispatchEvent(new Event('scroll'));
+		return scrolled.scrollTop;
+	};
+	expect(scroll()).toBe(0);
+	stop();
+	expect(scroll()).toBe(48);
+});
+
 it('useClippedItems has the items that are cut off by more than 5%, in the order of the page', () => {
 	const items = useClippedItems<string>();
 	items.follow(row);

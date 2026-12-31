@@ -483,6 +483,19 @@ describe("UnderlineNav, beyond Primer's tests", () => {
 			expect(line(d).width).toBe('2px');
 		});
 
+		it('has a button that goes with the last item in it, which the stylesheet is not to keep', async () => {
+			// On a page where nothing else changes, Safari goes on with an animation that has shown the button.
+			const isLookedFor = () => getComputedStyle(nav()).animationName !== 'none';
+			const { rerender } = await drawNarrow();
+			expect(isLookedFor()).toBe(false);
+			await rerender({ first: ['A', 'B'] });
+			await expect.poll(placed).toBe('A B');
+			expect(isLookedFor()).toBe(true);
+			await rerender({ first: letters });
+			await expect.poll(placed).toBe('A B | C D E');
+			expect(isLookedFor()).toBe(false);
+		});
+
 		it('has the counters that there are, a zero among them', async () => {
 			const counters = [undefined, undefined, 0, null, 'many'];
 			await render(UnderlineNavCase, {
@@ -536,6 +549,14 @@ describe("UnderlineNav, beyond Primer's tests", () => {
 			await rerender({ width: 300 });
 			await expect.poll(placed).toBe('A | B C D E');
 			await expect.element(named('button', 'More items')).toHaveFocus();
+		});
+
+		it("doesn't have the row scroll to an item that is cut off", async () => {
+			await drawNarrow();
+			nav().scrollTop = 48;
+			expect(nav().scrollTop).toBe(48);
+			await expect.poll(() => nav().scrollTop).toBe(0);
+			expect(placed()).toBe('A B | C D E');
 		});
 
 		it('stays where it is as other items go into the menu', async () => {
