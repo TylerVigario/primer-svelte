@@ -40,6 +40,7 @@
 		disabled,
 		tooltipDirection,
 		unsafeDisableTooltip = false,
+		_privateDisableTooltip = false,
 		keyshortcuts,
 		keybindingHint,
 		class: className,
@@ -86,7 +87,7 @@
 		type={description ? 'description' : 'label'}
 		direction={tooltipDirection}
 		keybindingHint={keybindingHint ?? keyshortcuts}
-		_privateDisableTooltip={hasOpenPopup}
+		_privateDisableTooltip={_privateDisableTooltip || hasOpenPopup}
 		children={button}
 	/>
 {:else}

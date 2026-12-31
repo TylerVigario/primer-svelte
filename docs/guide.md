@@ -14,6 +14,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Menus](#menus)
 - [Navigation lists](#navigation-lists)
 - [Underlined navigation](#underlined-navigation)
+- [Breadcrumbs](#breadcrumbs)
 - [Text fields](#text-fields)
 - [Labels](#labels)
 - [Opening and closing](#opening-and-closing)
@@ -325,6 +326,34 @@ best kept to text, without an `id` in it.
 
 `loadingCounters` keeps the place of the counters until they are known. Icons are hidden where the row is
 narrower than `hideIconsBreakpoint`, which is `medium`, or 768 pixels, unless it is given.
+
+## Breadcrumbs
+
+`Breadcrumbs` has the links to the pages above this one, and then this one, which is `selected`:
+
+```svelte
+<script>
+	import { Breadcrumbs } from '@tylervigario/primer-svelte';
+
+	// Such as [{ name: 'Home', href: '/' }, { name: 'Teams', href: '/teams' }]
+	let { pages } = $props();
+</script>
+
+<Breadcrumbs overflow="menu">
+	{#each pages as { name, href }, index (href)}
+		<Breadcrumbs.Item {href} selected={index === pages.length - 1}>{name}</Breadcrumbs.Item>
+	{/each}
+</Breadcrumbs>
+```
+
+Without `overflow` they go on as many lines as they need. With `menu`, the first ones are in a menu, where there are
+more than four or there is no room for them. With `menu-with-root`, the first one stays before the menu.
+
+A `Breadcrumbs.Item` is one link. Primer React's takes something beside the link too, such as a button in the same
+crumb, which this one doesn't.
+
+It takes the width that what it is in has. In a box that is only as wide as its content, the crumbs that went in the
+menu stay there as there comes to be more room.
 
 ## Text fields
 

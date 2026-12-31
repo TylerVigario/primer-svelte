@@ -40,6 +40,8 @@ export { default as BaseStyles } from './BaseStyles/BaseStyles.svelte';
 export type { BaseStylesProps } from './BaseStyles/types.js';
 export { default as BranchName } from './BranchName/BranchName.svelte';
 export type { BranchNameProps } from './BranchName/types.js';
+export { Breadcrumbs } from './Breadcrumbs/index.js';
+export type { BreadcrumbsItemProps, BreadcrumbsProps } from './Breadcrumbs/types.js';
 export { default as Button } from './Button/Button.svelte';
 export type { ButtonProps } from './Button/types.js';
 export { default as ButtonGroup } from './ButtonGroup/ButtonGroup.svelte';

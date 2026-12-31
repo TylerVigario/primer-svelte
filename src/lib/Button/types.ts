@@ -165,6 +165,13 @@ type IconButtonOwnProps = Omit<
 	 * @default false
 	 */
 	unsafeDisableTooltip?: boolean;
+	/**
+	 * Keeps the tooltip closed, for a part of this library whose button opens something that isn't of a kind
+	 * that `aria-haspopup` has.
+	 *
+	 * @internal
+	 */
+	_privateDisableTooltip?: boolean;
 	/** Shown in the tooltip in place of the `aria-label`, which still names the button. */
 	description?: string;
 	/**

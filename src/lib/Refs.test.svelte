@@ -17,6 +17,7 @@
 		Heading,
 		Label,
 		Link,
+		Breadcrumbs,
 		IconButton,
 		LinkButton,
 		NavList,
@@ -79,6 +80,7 @@
 	let navListSubNav = $state<HTMLUListElement>();
 	let underlineNav = $state<HTMLElement>();
 	let underlineNavItem = $state<HTMLAnchorElement>();
+	let breadcrumbsItem = $state<HTMLAnchorElement>();
 	let pageHeader = $state<HTMLElement>();
 	let pane = $state<HTMLDivElement>();
 	let parentLink = $state<HTMLAnchorElement>();
@@ -146,6 +148,7 @@
 			'NavList.SubNav': navListSubNav,
 			underlineNav,
 			underlineNavItem,
+			breadcrumbsItem,
 			pageHeader,
 			pane,
 			parentLink,
@@ -307,6 +310,11 @@
 			View
 		</UnderlineNav.Item>
 	</UnderlineNav>
+	<Breadcrumbs>
+		<Breadcrumbs.Item href="#a" bind:ref={breadcrumbsItem} data-testid="breadcrumbsItem">
+			Item
+		</Breadcrumbs.Item>
+	</Breadcrumbs>
 	<NavList bind:ref={navList} data-testid="navList">
 		<NavList.Item href="#a" bind:ref={navListItem} data-testid="navListItem">Item</NavList.Item>
 		<NavList.Item bind:ref={navListSection} data-testid="navListSection">
