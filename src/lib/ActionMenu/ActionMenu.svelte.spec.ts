@@ -174,6 +174,48 @@ describe('ActionMenu', () => {
 		expect(document.activeElement).toBe(anchor());
 	});
 
+	it.each<[string, Record<string, unknown>]>([
+		['a link', { href: '#copied' }],
+		['a link without an href', {}],
+		['a link drawn as a button', { as: 'button', type: 'button' }]
+	])('clicks %s once with Enter and with Space, and closes', async (_name, own) => {
+		const onclick = vi.fn();
+		await draw({
+			items: [...items('Cut'), { text: 'Copy', link: true, own: { ...own, onclick } }]
+		});
+		const prevented: boolean[] = [];
+		const listen = (event: Event) => void prevented.push(event.defaultPrevented);
+		window.addEventListener('keypress', listen);
+		for (const key of ['Enter', ' ']) {
+			location.hash = '';
+			await openMenu();
+			await press('ArrowDown', key);
+			expect(onclick, key).toHaveBeenCalledOnce();
+			// The browser follows a link by itself with Enter, in a new tab with Control.
+			const isFollowed = key === 'Enter' && 'href' in own;
+			expect((onclick.mock.lastCall![0] as Event).isTrusted, key).toBe(isFollowed);
+			// Firefox alone has a keypress of that one.
+			if (!isFollowed) expect(prevented.pop(), key).toBe(true);
+			expect(open(), key).toEqual([]);
+			expect(document.activeElement, key).toBe(anchor());
+			expect(location.hash, key).toBe(own.href ?? '');
+			onclick.mockClear();
+		}
+		window.removeEventListener('keypress', listen);
+	});
+
+	it('chooses an item with a key without a click', async () => {
+		const [onSelect, onclick] = [vi.fn(), vi.fn()];
+		await draw({ items: [{ text: 'Cut', own: { onSelect, onclick } }] });
+		for (const key of ['Enter', ' ']) {
+			await openMenu();
+			await press(key);
+			expect((onSelect.mock.lastCall![0] as Event).type, key).toBe('keypress');
+		}
+		expect(onSelect).toHaveBeenCalledTimes(2);
+		expect(onclick).not.toHaveBeenCalled();
+	});
+
 	it('stays open where an item prevents the default of its event', async () => {
 		const onSelect = (event: Event) => event.preventDefault();
 		await draw({ items: [{ text: 'Cut', own: { onSelect } }] });

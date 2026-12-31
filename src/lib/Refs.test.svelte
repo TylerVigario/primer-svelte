@@ -35,7 +35,8 @@
 		TextInput,
 		Token,
 		Tooltip,
-		Truncate
+		Truncate,
+		UnderlineNav
 	} from './index.js';
 	import { SkeletonAvatar, SkeletonText } from './experimental/index.js';
 	import { AlertIcon, SearchIcon } from './octicons/index.js';
@@ -76,6 +77,8 @@
 	let navListItem = $state<HTMLElement>();
 	let navListSection = $state<HTMLElement>();
 	let navListSubNav = $state<HTMLUListElement>();
+	let underlineNav = $state<HTMLElement>();
+	let underlineNavItem = $state<HTMLAnchorElement>();
 	let pageHeader = $state<HTMLElement>();
 	let pane = $state<HTMLDivElement>();
 	let parentLink = $state<HTMLAnchorElement>();
@@ -141,6 +144,8 @@
 			navListItem,
 			navListSection,
 			'NavList.SubNav': navListSubNav,
+			underlineNav,
+			underlineNavItem,
 			pageHeader,
 			pane,
 			parentLink,
@@ -297,6 +302,11 @@
 		</ActionList.LinkItem>
 	</ActionList>
 	<ActionList as="ol" bind:ref={actionListAsOl} data-testid="actionListAsOl" />
+	<UnderlineNav aria-label="Views" bind:ref={underlineNav} data-testid="underlineNav">
+		<UnderlineNav.Item bind:ref={underlineNavItem} data-testid="underlineNavItem">
+			View
+		</UnderlineNav.Item>
+	</UnderlineNav>
 	<NavList bind:ref={navList} data-testid="navList">
 		<NavList.Item href="#a" bind:ref={navListItem} data-testid="navListItem">Item</NavList.Item>
 		<NavList.Item bind:ref={navListSection} data-testid="navListSection">
