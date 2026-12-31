@@ -144,6 +144,14 @@ export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';
 export type { RadioGroupProps } from './RadioGroup/types.js';
 export type { ResponsiveValue } from './internal/utils/getResponsiveAttributes.js';
+export { SegmentedControl } from './SegmentedControl/index.js';
+export type {
+	SegmentedControlActionProps,
+	SegmentedControlButtonProps,
+	SegmentedControlDividerProps,
+	SegmentedControlIconButtonProps,
+	SegmentedControlProps
+} from './SegmentedControl/types.js';
 export { Select } from './Select/index.js';
 export type { SelectOptGroupProps, SelectOptionProps, SelectProps } from './Select/types.js';
 export { default as SkeletonBox } from './Skeleton/SkeletonBox.svelte';
