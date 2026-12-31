@@ -156,6 +156,10 @@ export type ActionListItemBaseProps = ItemOwnProps &
 	Omit<HTMLAttributes<HTMLElement>, keyof ItemOwnProps> & {
 		/** The element of the link in it, for a LinkItem. */
 		link?: string;
+		/** The list of the items inside it, for a NavList's. */
+		subItem?: Snippet;
+		/** What a tooltip says of it, for a NavList's. */
+		tooltipText?: string;
 		ref?: HTMLElement | null;
 	};
 

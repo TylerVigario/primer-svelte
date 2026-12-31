@@ -19,6 +19,7 @@
 		Link,
 		IconButton,
 		LinkButton,
+		NavList,
 		PageHeader,
 		PageLayout,
 		Popover,
@@ -71,6 +72,10 @@
 	let labelButton = $state<HTMLButtonElement>();
 	let link = $state<HTMLAnchorElement>();
 	let linkButton = $state<HTMLButtonElement>();
+	let navList = $state<HTMLElement>();
+	let navListItem = $state<HTMLElement>();
+	let navListSection = $state<HTMLElement>();
+	let navListSubNav = $state<HTMLUListElement>();
 	let pageHeader = $state<HTMLElement>();
 	let pane = $state<HTMLDivElement>();
 	let parentLink = $state<HTMLAnchorElement>();
@@ -132,6 +137,10 @@
 			labelButton,
 			link,
 			linkButton,
+			navList,
+			navListItem,
+			navListSection,
+			'NavList.SubNav': navListSubNav,
 			pageHeader,
 			pane,
 			parentLink,
@@ -288,4 +297,15 @@
 		</ActionList.LinkItem>
 	</ActionList>
 	<ActionList as="ol" bind:ref={actionListAsOl} data-testid="actionListAsOl" />
+	<NavList bind:ref={navList} data-testid="navList">
+		<NavList.Item href="#a" bind:ref={navListItem} data-testid="navListItem">Item</NavList.Item>
+		<NavList.Item bind:ref={navListSection} data-testid="navListSection">
+			Section
+			{#snippet subNav()}
+				<NavList.SubNav bind:ref={navListSubNav}>
+					<NavList.Item href="#b">Item</NavList.Item>
+				</NavList.SubNav>
+			{/snippet}
+		</NavList.Item>
+	</NavList>
 {/if}

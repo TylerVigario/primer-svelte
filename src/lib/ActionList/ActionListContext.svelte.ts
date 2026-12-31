@@ -2,8 +2,7 @@
 // GroupContext.ts and the contexts in shared.ts, in packages/react/src/ActionList, in
 // github.com/primer/react.
 //
-// It leaves out showDividers, which nothing reads, and what NavList has for the items in its items,
-// which isn't ported.
+// It leaves out showDividers, which nothing reads.
 //
 // It departs from Primer in that:
 // - a part tells its list, group or item of an id of its own. Primer's list and group read it from the

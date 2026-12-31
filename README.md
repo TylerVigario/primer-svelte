@@ -75,7 +75,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | For                  | Components                                                                                                        |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                              |
-| Navigation           | `Link`, `Pagination`, `SubNav`                                                                                    |
+| Navigation           | `Link`, `NavList`, `Pagination`, `SubNav`                                                                         |
 | Actions              | `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                   |
 | Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`              |
 | Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`         |
@@ -86,9 +86,8 @@ On GitHub, this page describes `main`, which can have components that are not on
 | Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                       |
 | Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`   |
 
-Not ported yet: `ActionBar`, `Autocomplete`, `Breadcrumbs`, `NavList`, `RelativeTime`,
-`SegmentedControl`, `SelectPanel`, `Timeline`, `ToggleSwitch`, `TreeView` and
-`UnderlineNav`.
+Not ported yet: `ActionBar`, `Autocomplete`, `Breadcrumbs`, `RelativeTime`, `SegmentedControl`,
+`SelectPanel`, `Timeline`, `ToggleSwitch`, `TreeView` and `UnderlineNav`.
 
 ## Documentation
 

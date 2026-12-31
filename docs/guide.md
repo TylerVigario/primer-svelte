@@ -12,6 +12,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Buttons](#buttons)
 - [Action lists](#action-lists)
 - [Menus](#menus)
+- [Navigation lists](#navigation-lists)
 - [Text fields](#text-fields)
 - [Labels](#labels)
 - [Opening and closing](#opening-and-closing)
@@ -229,6 +230,67 @@ does an item that opens a submenu, in an `ActionMenu` among the items of another
 
 `bind:open` opens it from elsewhere, and an item whose `onSelect` prevents the default of its event leaves it
 open.
+
+## Navigation lists
+
+`NavList` is a site's menu down the side of a page. The item with `aria-current="page"` is marked as the page
+one is on, which the app says. An item with a `NavList.SubNav`, given as a snippet, is a button that shows and
+hides the items inside it:
+
+```svelte
+<script>
+	import { page } from '$app/state';
+	import { NavList } from '@tylervigario/primer-svelte';
+	import { HomeIcon } from '@tylervigario/primer-svelte/octicons';
+
+	const current = (path) => (page.url.pathname === path ? 'page' : undefined);
+</script>
+
+<NavList aria-label="Main">
+	<NavList.Item href="/" aria-current={current('/')}>
+		{#snippet leadingVisual()}
+			<NavList.LeadingVisual><HomeIcon /></NavList.LeadingVisual>
+		{/snippet}
+		Home
+	</NavList.Item>
+	<NavList.Item>
+		Reports
+		{#snippet subNav()}
+			<NavList.SubNav>
+				<NavList.Item href="/sales" aria-current={current('/sales')}>Sales</NavList.Item>
+				<NavList.Item href="/stock" aria-current={current('/stock')}>Stock</NavList.Item>
+			</NavList.SubNav>
+		{/snippet}
+	</NavList.Item>
+</NavList>
+```
+
+The items inside open by themselves as one of them comes to be the current one, on the server too, and with
+`defaultOpen` they start open. With `bind:open`, the app follows whether they are open and changes it, such as to
+remember it for the next visit.
+
+A `NavList.Heading`, given as the `heading` snippet, names the list in place of an `aria-label`. A
+`NavList.Group` has items under a `title`, and a `NavList.GroupExpand` in it holds back more of them for a "Show
+more" button, all at once or in so many `pages`:
+
+```svelte
+<script>
+	import { NavList } from '@tylervigario/primer-svelte';
+
+	let { projects } = $props();
+</script>
+
+<NavList>
+	{#snippet heading()}<NavList.Heading>Projects</NavList.Heading>{/snippet}
+	<NavList.Group title="Recent">
+		<NavList.Item href="/projects/1">Website</NavList.Item>
+		<NavList.GroupExpand
+			pages={2}
+			items={projects.map(({ id, name }) => ({ text: name, href: `/projects/${id}` }))}
+		/>
+	</NavList.Group>
+</NavList>
+```
 
 ## Text fields
 
