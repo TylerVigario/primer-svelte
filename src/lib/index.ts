@@ -187,5 +187,7 @@ export type {
 } from './Tooltip/types.js';
 export { default as Truncate } from './Truncate/Truncate.svelte';
 export type { TruncateProps } from './Truncate/types.js';
+export { UnderlineNav } from './UnderlineNav/index.js';
+export type { UnderlineNavItemProps, UnderlineNavProps } from './UnderlineNav/types.js';
 export { default as VisuallyHidden } from './VisuallyHidden/VisuallyHidden.svelte';
 export type { VisuallyHiddenProps } from './VisuallyHidden/types.js';

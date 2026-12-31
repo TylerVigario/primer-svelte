@@ -20,6 +20,8 @@
 	- an `onclick` runs with `onSelect`, before it, and preventing its default keeps the item from being
 	  selected. In Primer's it takes the place of `onSelect`, and runs for a disabled item too (issue 8980).
 	  An `onkeypress` likewise.
+	- in a menu, Space follows a link, and Enter and Space click a button drawn as a LinkItem. Primer's menu
+	  closes without either (issue 9567).
 	- it is described by an `aria-describedby` of its own and by its description, and named by an
 	  `aria-label` of its own, where Primer's has one description, and its text as its name (issue 9155).
 	- it isn't named by its trailing visual while a spinner is in its place. Primer's is then "Loading"
@@ -222,6 +224,14 @@
 	function handleKeypress(event: KeypressEvent) {
 		onkeypress?.(event);
 		if (isOff || event.defaultPrevented || (event.key !== ' ' && event.key !== 'Enter')) return;
+		// A menu closes before the browser makes a click of the key, as it only does of Enter on a link, and
+		// Chrome and Safari do without a keypress.
+		const isFollowed = event.key === 'Enter' && event.currentTarget.matches('a[href]');
+		if (isInMenu && link !== undefined && !isFollowed) {
+			event.preventDefault();
+			event.currentTarget.click();
+			return;
+		}
 		select(event);
 		// Keeps Space from scrolling. Last, as an onSelect that prevents the default keeps a menu open.
 		if (event.key === ' ') event.preventDefault();

@@ -13,6 +13,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Action lists](#action-lists)
 - [Menus](#menus)
 - [Navigation lists](#navigation-lists)
+- [Underlined navigation](#underlined-navigation)
 - [Text fields](#text-fields)
 - [Labels](#labels)
 - [Opening and closing](#opening-and-closing)
@@ -291,6 +292,39 @@ more" button, all at once or in so many `pages`:
 	</NavList.Group>
 </NavList>
 ```
+
+## Underlined navigation
+
+`UnderlineNav` is a row of links to the views of one thing. The items that its width has no room for are in a
+menu at its end, and come back as it gets wider. Its `aria-label` names it, and an item's icon is a snippet:
+
+```svelte
+<script>
+	import { page } from '$app/state';
+	import { UnderlineNav } from '@tylervigario/primer-svelte';
+	import { CodeIcon } from '@tylervigario/primer-svelte/octicons';
+
+	let { issues } = $props();
+
+	const current = (path) => (page.url.pathname === path ? 'page' : undefined);
+</script>
+
+<UnderlineNav aria-label="Repository">
+	<UnderlineNav.Item href="/code" aria-current={current('/code')}>
+		{#snippet leadingVisual()}<CodeIcon />{/snippet}
+		Code
+	</UnderlineNav.Item>
+	<UnderlineNav.Item href="/issues" aria-current={current('/issues')} counter={issues}>
+		Issues
+	</UnderlineNav.Item>
+</UnderlineNav>
+```
+
+An item's label is drawn more than once: a hidden copy keeps room for it in bold, and the menu draws it again. It is
+best kept to text, without an `id` in it.
+
+`loadingCounters` keeps the place of the counters until they are known. Icons are hidden where the row is
+narrower than `hideIconsBreakpoint`, which is `medium`, or 768 pixels, unless it is given.
 
 ## Text fields
 

@@ -75,7 +75,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | For                  | Components                                                                                                        |
 | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                              |
-| Navigation           | `Link`, `NavList`, `Pagination`, `SubNav`                                                                         |
+| Navigation           | `Link`, `NavList`, `Pagination`, `SubNav`, `UnderlineNav`                                                         |
 | Actions              | `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                   |
 | Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`              |
 | Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`         |
@@ -87,7 +87,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`   |
 
 Not ported yet: `ActionBar`, `Autocomplete`, `Breadcrumbs`, `RelativeTime`, `SegmentedControl`,
-`SelectPanel`, `Timeline`, `ToggleSwitch`, `TreeView` and `UnderlineNav`.
+`SelectPanel`, `Timeline`, `ToggleSwitch` and `TreeView`.
 
 ## Documentation
 

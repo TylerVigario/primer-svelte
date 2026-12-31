@@ -549,6 +549,21 @@ describe('ActionList.LinkItem', () => {
 		for (const [name, value] of Object.entries(own)) expect(first().getAttribute(name)).toBe(value);
 	});
 
+	it('leaves the keys to the browser outside of a menu', async () => {
+		const onclick = vi.fn();
+		await draw([
+			link('Home', { onclick }),
+			link('Log out', { as: 'button', href: undefined, onclick })
+		]);
+		(named('link', 'Home').element() as HTMLElement).focus();
+		await userEvent.keyboard(' ');
+		expect(onclick).not.toHaveBeenCalled();
+		(named('button', 'Log out').element() as HTMLElement).focus();
+		await userEvent.keyboard(' ');
+		await userEvent.keyboard('{Enter}');
+		expect(onclick).toHaveBeenCalledTimes(2);
+	});
+
 	it('draws the element `as` names, with its own attributes', async () => {
 		await draw([link('Docs', { as: 'button', href: undefined, disabled: true, inline: true })]);
 		expect(first().localName).toBe('button');
