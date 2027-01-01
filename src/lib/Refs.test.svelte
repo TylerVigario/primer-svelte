@@ -26,6 +26,7 @@
 		Popover,
 		ProgressBar,
 		Radio,
+		RelativeTime,
 		Select,
 		SkeletonBox,
 		SplitPageLayout,
@@ -90,6 +91,7 @@
 	let progressBar = $state<HTMLSpanElement>();
 	let progressBarItem = $state<HTMLSpanElement>();
 	let radio = $state<HTMLInputElement>();
+	let relativeTime = $state<HTMLTimeElement>();
 	let select = $state<HTMLSelectElement>();
 	let sidebar = $state<HTMLDivElement>();
 	let splitPane = $state<HTMLDivElement>();
@@ -166,6 +168,7 @@
 			progressBar,
 			progressBarItem,
 			radio,
+			relativeTime,
 			select,
 			sidebar,
 			splitPane,
@@ -217,6 +220,7 @@
 		<ProgressBar.Item bind:ref={progressBarItem} data-testid="progressBarItem" />
 	</ProgressBar>
 	<Radio bind:ref={radio} name="radio" value="one" data-testid="radio" />
+	<RelativeTime bind:ref={relativeTime} data-testid="relativeTime" />
 	<Select bind:ref={select} data-testid="select">
 		<Select.Option value="one">One</Select.Option>
 	</Select>

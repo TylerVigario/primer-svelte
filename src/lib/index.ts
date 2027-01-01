@@ -144,6 +144,9 @@ export type { RadioProps } from './Radio/types.js';
 export { RadioGroup } from './RadioGroup/index.js';
 export type { RadioGroupProps } from './RadioGroup/types.js';
 export type { ResponsiveValue } from './internal/utils/getResponsiveAttributes.js';
+export { default as RelativeTime } from './RelativeTime/RelativeTime.svelte';
+export { RelativeTimeUpdatedEvent } from './RelativeTime/RelativeTimeUpdatedEvent.js';
+export type { RelativeTimeProps } from './RelativeTime/types.js';
 export { SegmentedControl } from './SegmentedControl/index.js';
 export type {
 	SegmentedControlActionProps,

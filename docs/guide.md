@@ -19,6 +19,8 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Switches](#switches)
 - [Text fields](#text-fields)
 - [Labels](#labels)
+- [Timelines](#timelines)
+- [Relative times](#relative-times)
 - [Opening and closing](#opening-and-closing)
 - [Dialogs](#dialogs)
 - [Overlays](#overlays)
@@ -559,6 +561,56 @@ One with actions needs a width there, such as `flex: 1`, which its `style` or `c
 
 `Timeline.Avatar` is in the space before the line, 72 pixels for an `Avatar` of 40, which what the timeline is in has to
 leave.
+
+## Relative times
+
+`RelativeTime` says how long ago a time was, or how long it is until then, and keeps up with the clock. It takes a `Date`
+as its `date`, or an ISO 8601 string as its `datetime`:
+
+```svelte
+<script>
+	import { RelativeTime } from '@tylervigario/primer-svelte';
+
+	let { changedAt } = $props();
+</script>
+
+<p>Changed <RelativeTime date={changedAt} />.</p>
+```
+
+That is "Changed 3 hours ago.", and after 30 days "Changed on Mar 7.". It speaks the language of the closest `lang`
+attribute, and has the time zone of the closest `time-zone` attribute, or the browser's.
+
+A server knows neither, so it sends English words, and dates in UTC, which change once the page's scripts run. Tell it
+where it can know:
+
+```svelte
+<script>
+	import { RelativeTime } from '@tylervigario/primer-svelte';
+
+	let { changedAt } = $props();
+</script>
+
+<RelativeTime date={changedAt} lang="de" timeZone="Europe/Berlin" />
+```
+
+"5 minutes ago" is soon wrong in a page that is made once and kept, such as a prerendered one, until its scripts run.
+What a `RelativeTime` has inside it is sent in place of the words:
+
+```svelte
+<script>
+	import { RelativeTime } from '@tylervigario/primer-svelte';
+</script>
+
+<RelativeTime datetime="2026-03-07T12:22:00Z">March 7, 2026</RelativeTime>
+```
+
+A day without a time, such as `2026-03-07`, is midnight in UTC, which is still the day before in America. Say it as a
+date, with `format="datetime"` and `timeZone="UTC"`.
+
+The whole date and time are in the `title`, which shows when the mouse is over the words. A keyboard and a screen reader
+don't reach it, so give them another way to it, such as the page with the details. With
+`data-prefers-absolute-time="true"` on `<html>` or `<body>`, each `RelativeTime` says its date and time in place of how
+long ago it was, which can be a setting for those who want it.
 
 ## Opening and closing
 

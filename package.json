@@ -25,6 +25,7 @@
 		"!dist/**/*.test.*",
 		"!dist/**/*.spec.*",
 		"LICENSE-PRIMER",
+		"LICENSE-RELATIVE-TIME",
 		"LICENSE-OCTICONS"
 	],
 	"types": "./dist/index.d.ts",
@@ -104,6 +105,7 @@
 		"svelte": "^5.57.0"
 	},
 	"dependencies": {
+		"@github/relative-time-element": "^5.5.0",
 		"@primer/behaviors": "^1.12.0",
 		"@primer/live-region-element": "^0.8.3",
 		"@primer/primitives": "10.x || 11.x",

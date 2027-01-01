@@ -30,6 +30,7 @@ import {
 	Popover,
 	ProgressBar,
 	Radio,
+	RelativeTime,
 	Select,
 	SkeletonBox,
 	SplitPageLayout,
@@ -160,6 +161,7 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 	['ProgressBar', any(ProgressBar), {}, HTMLSpanElement, 'ProgressBar'],
 	['ProgressBar.Item', any(ProgressBar.Item), {}, HTMLSpanElement, 'ProgressBar.Item'],
 	['Radio', any(Radio), { name: 'radio', value: 'one' }, HTMLInputElement, 'Radio'],
+	['RelativeTime', any(RelativeTime), {}, HTMLTimeElement, 'RelativeTime'],
 	['Select', any(Select), {}, HTMLSelectElement, 'Select'],
 	['SkeletonAvatar', any(SkeletonAvatar), {}, HTMLDivElement, 'SkeletonAvatar'],
 	['SkeletonBox', any(SkeletonBox), {}, HTMLDivElement, 'SkeletonBox'],
@@ -209,7 +211,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(72);
+		expect(Object.keys(refs)).toHaveLength(73);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
