@@ -80,14 +80,14 @@ On GitHub, this page describes `main`, which can have components that are not on
 | Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`, `ToggleSwitch` |
 | Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`            |
 | Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons`    |
-| Events               | `Timeline`                                                                                                           |
+| Events               | `RelativeTime`, `Timeline`                                                                                           |
 | Messages             | `Banner`                                                                                                             |
 | Loading              | `ProgressBar`, `SkeletonBox`, `Spinner`                                                                              |
 | Overlays and details | `AnchoredOverlay`, `ConfirmationDialog`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`              |
 | Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                          |
 | Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`      |
 
-Not ported yet: `ActionBar`, `Autocomplete`, `RelativeTime`, `SelectPanel` and `TreeView`.
+Not ported yet: `ActionBar`, `Autocomplete`, `SelectPanel` and `TreeView`.
 
 ## Documentation
 
@@ -136,6 +136,8 @@ Free software under the [GNU Affero General Public License](LICENSE), version 3 
 later version. If you change it and serve it over a network, the licence asks you to share your changed
 source with the people you serve.
 
-The parts ported from Primer React are derived from GitHub's MIT-licensed work, and the icons are GitHub's
+The parts ported from Primer React are derived from GitHub's MIT-licensed work, as is how `RelativeTime` says a
+time, from [relative-time-element](https://github.com/github/relative-time-element). The icons are GitHub's
 MIT-licensed [Octicons](https://github.com/primer/octicons). Their notices ship in the package:
-[`LICENSE-PRIMER`](LICENSE-PRIMER) and [`LICENSE-OCTICONS`](LICENSE-OCTICONS).
+[`LICENSE-PRIMER`](LICENSE-PRIMER), [`LICENSE-RELATIVE-TIME`](LICENSE-RELATIVE-TIME) and
+[`LICENSE-OCTICONS`](LICENSE-OCTICONS).
