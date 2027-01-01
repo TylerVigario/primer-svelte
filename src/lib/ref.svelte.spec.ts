@@ -39,6 +39,7 @@ import {
 	Text,
 	Textarea,
 	TextInput,
+	Timeline,
 	Token,
 	Truncate
 } from './index.js';
@@ -187,6 +188,12 @@ const components: [string, AnyComponent, Record<string, unknown>, typeof Element
 		HTMLButtonElement,
 		'IconButton'
 	],
+	['Timeline', any(Timeline), { 'data-component': 'Part' }, HTMLOListElement, 'Part'],
+	['Timeline.Item', any(Timeline.Item), { 'data-component': 'Part' }, HTMLLIElement, 'Part'],
+	['Timeline.Avatar', any(Timeline.Avatar), { 'data-component': 'Part' }, HTMLDivElement, 'Part'],
+	['Timeline.Body', any(Timeline.Body), { 'data-component': 'Part' }, HTMLDivElement, 'Part'],
+	['Timeline.Break', any(Timeline.Break), { 'data-component': 'Part' }, HTMLLIElement, 'Part'],
+	['Timeline.Actions', any(Timeline.Actions), { 'data-component': 'Part' }, HTMLDivElement, 'Part'],
 	['Token', any(Token), { text: 'Token', 'data-component': 'Token' }, HTMLSpanElement, 'Token'],
 	[
 		'Truncate',
@@ -202,7 +209,7 @@ describe('ref', () => {
 		const told = vi.fn<(refs: Told) => void>();
 		const { container, rerender } = await render(Refs, { told });
 		const refs = told.mock.calls[0][0];
-		expect(Object.keys(refs)).toHaveLength(66);
+		expect(Object.keys(refs)).toHaveLength(72);
 		for (const [name, element] of Object.entries(refs)) {
 			const drawn = container.querySelector(
 				`[data-testid="${name}"], .${name}, [data-component="${name}"]`
