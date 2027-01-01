@@ -15,6 +15,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Navigation lists](#navigation-lists)
 - [Underlined navigation](#underlined-navigation)
 - [Breadcrumbs](#breadcrumbs)
+- [Segmented controls](#segmented-controls)
 - [Text fields](#text-fields)
 - [Labels](#labels)
 - [Opening and closing](#opening-and-closing)
@@ -354,6 +355,48 @@ crumb, which this one doesn't.
 
 It takes the width that what it is in has. In a box that is only as wide as its content, the crumbs that went in the
 menu stay there as there comes to be more room.
+
+## Segmented controls
+
+`SegmentedControl` picks one from a few choices, which takes effect at once. `bind:value` holds the `value` of the one
+that is selected:
+
+```svelte
+<script>
+	import { SegmentedControl } from '@tylervigario/primer-svelte';
+	import { CodeIcon, EyeIcon, PlusIcon } from '@tylervigario/primer-svelte/octicons';
+
+	let { onadd } = $props();
+
+	let view = $state('preview');
+</script>
+
+<SegmentedControl aria-label="File view" bind:value={view} variant={{ narrow: 'dropdown' }}>
+	<SegmentedControl.Button value="preview">
+		{#snippet leadingVisual()}<EyeIcon />{/snippet}
+		Preview
+	</SegmentedControl.Button>
+	<SegmentedControl.Button value="code">
+		{#snippet leadingVisual()}<CodeIcon />{/snippet}
+		Code
+	</SegmentedControl.Button>
+	{#snippet action()}
+		<SegmentedControl.Action label="Add a view" onclick={onadd}>
+			{#snippet icon()}<PlusIcon />{/snippet}
+		</SegmentedControl.Action>
+	{/snippet}
+</SegmentedControl>
+```
+
+Primer React's own way works too: `defaultSelected` on the segment that is selected at first, or `selected` on the one
+that is now, which the app changes in `onchange`. That is given the place of the segment, from 0.
+
+`variant` and `fullWidth` can differ by the width of the page. What they say for `regular` holds for a `wide` page too,
+unless they say something else for it. With `dropdown` the segments are in a menu, and with `hideLabels` only their
+icons are seen.
+
+A segment's label is drawn more than once, as a link's in an `UnderlineNav` is, and is best kept to text in the same
+way.
 
 ## Text fields
 
