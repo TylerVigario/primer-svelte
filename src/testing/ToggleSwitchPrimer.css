@@ -1,0 +1,274 @@
+/* @primer/react 38.50.0's stylesheets for ToggleSwitch, its spinner and what hides text, as built (MIT, see LICENSE-PRIMER), for the tests to compare the port with. */
+.prc-src-InternalVisuallyHidden-2YaI6 {
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	clip: rect(0, 0, 0, 0);
+	border-width: 0;
+	white-space: nowrap;
+}
+.prc-Spinner-Box-Y-ke- {
+	display: inline-flex;
+}
+@keyframes prc-Spinner-rotate-keyframes-LV51p {
+	to {
+		transform: rotate(1turn);
+	}
+}
+.prc-Spinner-SpinnerAnimation-tutJZ {
+	animation: prc-Spinner-rotate-keyframes-LV51p var(--base-duration-1000, [ object Object])
+		var(--base-easing-linear, 0, 0, 1, 1) infinite;
+}
+.prc-ToggleSwitch-ToggleSwitch-rQz-0 {
+	--toggleSwitch-transition-duration: 80ms;
+	--toggleSwitch-transition-easing: cubic-bezier(0.5, 1, 0.89, 1);
+	align-items: center;
+	display: inline-flex;
+}
+.prc-ToggleSwitch-ToggleSwitch-rQz-0:where([data-status-label-position='start']) {
+	flex-direction: row;
+}
+.prc-ToggleSwitch-ToggleSwitch-rQz-0:where([data-status-label-position='end']) {
+	flex-direction: row-reverse;
+}
+.prc-ToggleSwitch-LoadingSpinner--4KG4 {
+	display: inline-flex;
+}
+.prc-ToggleSwitch-LoadingSpinner--4KG4:where([data-status-label-position='end']) {
+	margin-left: var(--base-size-8, 0.5rem);
+	margin-right: 0;
+}
+.prc-ToggleSwitch-StatusText-7fNOA {
+	color: var(--fgColor-default, #1f2328);
+	cursor: pointer;
+	font-size: var(--text-body-size-medium, 0.875rem);
+	margin-left: var(--base-size-8, 0.5rem);
+	margin-right: var(--base-size-8, 0.5rem);
+	position: relative;
+}
+.prc-ToggleSwitch-StatusText-7fNOA:where([data-disabled='true']) {
+	color: var(--fgColor-muted, #59636e);
+	cursor: not-allowed;
+}
+.prc-ToggleSwitch-StatusText-7fNOA:where([data-size='small']) {
+	font-size: var(--text-body-size-small, 0.75rem);
+}
+.prc-ToggleSwitch-StatusText-7fNOA:where([data-size='medium']) {
+	font-size: var(--text-body-size-medium, 0.875rem);
+}
+.prc-ToggleSwitch-StatusTextItem-VE86e {
+	display: block;
+	text-align: right;
+}
+.prc-ToggleSwitch-StatusTextItem-VE86e:where([data-hidden='true']) {
+	height: 0;
+	visibility: hidden;
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6 {
+	appearance: none;
+	border-radius: var(--borderRadius-default, 0.375rem);
+	border-style: solid;
+	border-width: var(--borderWidth-thin, 0.0625rem);
+	cursor: pointer;
+	display: block;
+	height: 32px;
+	overflow: hidden;
+	padding: 0;
+	position: relative;
+	-webkit-text-decoration: none;
+	text-decoration: none;
+	transition-duration: var(--toggleSwitch-transition-duration);
+	transition-property: background-color, border-color;
+	transition-timing-function: var(--toggleSwitch-transition-easing);
+	-webkit-user-select: none;
+	user-select: none;
+	width: 64px;
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:focus-visible {
+	outline: var(--focus-outline, 2px solid #0969da);
+	outline-offset: 3px;
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:focus:not(:focus-visible) {
+	outline: 1px solid transparent;
+}
+@media (pointer: coarse) {
+	.prc-ToggleSwitch-SwitchButton-1CtM6:before {
+		content: '';
+		left: 0;
+		min-height: 44px;
+		position: absolute;
+		right: 0;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+}
+@media (prefers-reduced-motion) {
+	.prc-ToggleSwitch-SwitchButton-1CtM6,
+	.prc-ToggleSwitch-SwitchButton-1CtM6 * {
+		transition: none;
+	}
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where([data-size='small']) {
+	height: 24px;
+	width: 48px;
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where([data-disabled='true']) {
+	background-color: var(
+		--controlTrack-bgColor-disabled,
+		var(--color-switch-track-disabled-bg, #8c959f)
+	);
+	border-color: transparent;
+	cursor: not-allowed;
+	transition-property: none;
+}
+@media (forced-colors: active) {
+	.prc-ToggleSwitch-SwitchButton-1CtM6:where([data-disabled='true']) {
+		border-color: GrayText;
+	}
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where([data-checked='false']:not([data-disabled='true'])) {
+	background-color: var(--controlTrack-bgColor-rest, var(--color-switch-track-bg, #eaeef2));
+	border-color: var(--controlTrack-borderColor-rest, #d1d9e0);
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='false']:not([data-disabled='true']):focus-visible
+),
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='false']:not([data-disabled='true']):hover
+) {
+	background-color: var(--controlTrack-bgColor-hover, var(--color-switch-track-hover-bg, #dfe6ec));
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='false']:not([data-disabled='true']):active
+),
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='false']:not([data-disabled='true']):active:focus-visible
+) {
+	background-color: var(
+		--controlTrack-bgColor-active,
+		var(--color-switch-track-active-bg, #d9e0e8)
+	);
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where([data-checked='true']:not([data-disabled='true'])) {
+	background-color: var(
+		--control-checked-bgColor-rest,
+		var(--color-switch-track-checked-bg, #0969da)
+	);
+	border-color: var(--control-checked-borderColor-rest, transparent);
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='true']:not([data-disabled='true']):focus-visible
+),
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='true']:not([data-disabled='true']):hover
+) {
+	background-color: var(
+		--control-checked-bgColor-hover,
+		var(--color-switch-track-checked-hover-bg, #0860ca)
+	);
+}
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='true']:not([data-disabled='true']):active
+),
+.prc-ToggleSwitch-SwitchButton-1CtM6:where(
+	[data-checked='true']:not([data-disabled='true']):active:focus-visible
+) {
+	background-color: var(
+		--control-checked-bgColor-active,
+		var(--color-switch-track-checked-active-bg, #0757ba)
+	);
+}
+.prc-ToggleSwitch-SwitchButtonContent-u57jo {
+	align-items: center;
+	display: flex;
+	height: 100%;
+	overflow: hidden;
+	width: 100%;
+}
+.prc-ToggleSwitch-IconContainer-mUpUm {
+	flex-basis: 50%;
+	flex-grow: 1;
+	flex-shrink: 0;
+	line-height: 0;
+	transition-duration: var(--toggleSwitch-transition-duration);
+	transition-property: transform;
+	transition-timing-function: var(--toggleSwitch-transition-easing);
+}
+@media (prefers-reduced-motion) {
+	.prc-ToggleSwitch-IconContainer-mUpUm {
+		transition: none;
+	}
+}
+.prc-ToggleSwitch-LineIconContainer-cn8pC {
+	color: var(--control-checked-fgColor-rest, var(--color-switch-track-checked-fg, #fff));
+}
+.prc-ToggleSwitch-LineIconContainer-cn8pC:where([data-disabled='true']) {
+	color: var(
+		--control-checked-fgColor-disabled,
+		var(--color-switch-track-checked-disabled-fg, #fff)
+	);
+}
+.prc-ToggleSwitch-LineIconContainer-cn8pC:where([data-checked='true']) {
+	transform: translateX(0);
+}
+.prc-ToggleSwitch-LineIconContainer-cn8pC:where([data-checked='false']) {
+	transform: translateX(-100%);
+}
+.prc-ToggleSwitch-CircleIconContainer-XiMW5 {
+	color: var(--controlTrack-fgColor-rest, var(--color-switch-track-fg, #656d76));
+}
+.prc-ToggleSwitch-CircleIconContainer-XiMW5:where([data-disabled='true']) {
+	color: var(--controlTrack-fgColor-disabled, var(--color-switch-track-disabled-fg, #fff));
+}
+.prc-ToggleSwitch-CircleIconContainer-XiMW5:where([data-checked='true']) {
+	transform: translateX(100%);
+}
+.prc-ToggleSwitch-CircleIconContainer-XiMW5:where([data-checked='false']) {
+	transform: translateX(0);
+}
+.prc-ToggleSwitch-ToggleKnob-N9ops {
+	background-color: var(--controlKnob-bgColor-rest, var(--color-switch-knob-bg, #fff));
+	border-color: var(--controlKnob-borderColor-rest, var(--color-switch-knob-border, #858f99));
+	border-radius: calc(var(--borderRadius-default, 0.375rem) - var(--borderWidth-thick, 0.125rem));
+	border-style: solid;
+	border-width: var(--borderWidth-thin, 0.0625rem);
+	bottom: 1px;
+	left: 1px;
+	position: absolute;
+	top: 1px;
+	transition-duration: var(--toggleSwitch-transition-duration);
+	transition-property: transform;
+	transition-timing-function: var(--toggleSwitch-transition-easing);
+	width: 50%;
+	z-index: 1;
+}
+@media (prefers-reduced-motion) {
+	.prc-ToggleSwitch-ToggleKnob-N9ops {
+		transition: none;
+	}
+}
+.prc-ToggleSwitch-ToggleKnob-N9ops:where([data-checked='false']) {
+	transform: translateX(0);
+}
+.prc-ToggleSwitch-ToggleKnob-N9ops:where([data-checked='true']) {
+	border-color: var(
+		--controlKnob-borderColor-checked,
+		var(--color-switch-knob-checked-border, #0969da)
+	);
+	transform: translateX(calc(100% - 2px));
+}
+.prc-ToggleSwitch-ToggleKnob-N9ops:where([data-disabled='true']) {
+	background-color: var(--controlKnob-bgColor-disabled, #eff2f5);
+	border-color: var(
+		--controlTrack-bgColor-disabled,
+		var(--color-switch-track-disabled-bg, #8c959f)
+	);
+}
+@media (forced-colors: active) {
+	.prc-ToggleSwitch-ToggleKnob-N9ops:where([data-disabled='true']) {
+		color: GrayText;
+	}
+}

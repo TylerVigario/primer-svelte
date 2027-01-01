@@ -72,22 +72,22 @@ On GitHub, this page describes `main`, which can have components that are not on
 
 ## Components
 
-| For                  | Components                                                                                                        |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                              |
-| Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `UnderlineNav`                      |
-| Actions              | `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                   |
-| Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`              |
-| Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`         |
-| Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons` |
-| Messages             | `Banner`                                                                                                          |
-| Loading              | `ProgressBar`, `SkeletonBox`, `Spinner`                                                                           |
-| Overlays and details | `AnchoredOverlay`, `ConfirmationDialog`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`           |
-| Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                       |
-| Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`   |
+| For                  | Components                                                                                                           |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                                 |
+| Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `UnderlineNav`                         |
+| Actions              | `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                      |
+| Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`, `ToggleSwitch` |
+| Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`            |
+| Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons`    |
+| Messages             | `Banner`                                                                                                             |
+| Loading              | `ProgressBar`, `SkeletonBox`, `Spinner`                                                                              |
+| Overlays and details | `AnchoredOverlay`, `ConfirmationDialog`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`              |
+| Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                          |
+| Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`      |
 
-Not ported yet: `ActionBar`, `Autocomplete`, `RelativeTime`, `SelectPanel`, `Timeline`,
-`ToggleSwitch` and `TreeView`.
+Not ported yet: `ActionBar`, `Autocomplete`, `RelativeTime`, `SelectPanel`, `Timeline` and
+`TreeView`.
 
 ## Documentation
 
