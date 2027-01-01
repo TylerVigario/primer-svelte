@@ -179,6 +179,8 @@ export { Textarea } from './Textarea/index.js';
 export type { TextareaProps } from './Textarea/types.js';
 export { TextInput } from './TextInput/index.js';
 export type { TextInputActionProps, TextInputProps } from './TextInput/types.js';
+export { default as ToggleSwitch } from './ToggleSwitch/ToggleSwitch.svelte';
+export type { ToggleSwitchProps } from './ToggleSwitch/types.js';
 export { default as Token } from './Token/Token.svelte';
 export type { TokenProps } from './Token/types.js';
 export { Tooltip } from './Tooltip/index.js';

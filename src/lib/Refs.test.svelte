@@ -34,6 +34,7 @@
 		SubNav,
 		Text,
 		TextInput,
+		ToggleSwitch,
 		Token,
 		Tooltip,
 		Truncate,
@@ -101,6 +102,8 @@
 	let subNav = $state<HTMLElement>();
 	let subNavLink = $state<HTMLAnchorElement>();
 	let subNavLinks = $state<HTMLDivElement>();
+	// By its class, as its other attributes go to the element around it.
+	let SwitchButton = $state<HTMLButtonElement>();
 	let text = $state<HTMLSpanElement>();
 	let textInput = $state<HTMLInputElement>();
 	let textInputAction = $state<HTMLButtonElement>();
@@ -169,6 +172,7 @@
 			subNav,
 			subNavLink,
 			subNavLinks,
+			SwitchButton,
 			text,
 			textInput,
 			textInputAction,
@@ -236,6 +240,8 @@
 			</TextInput.Action>
 		{/snippet}
 	</TextInput>
+	<span id="switched">Switched</span>
+	<ToggleSwitch aria-labelledby="switched" bind:ref={SwitchButton} />
 	<Token text="Token" bind:ref={token} data-testid="token" />
 	<Token as="a" text="Token" onRemove={() => {}} bind:ref={tokenLink} data-testid="tokenLink" />
 	<Tooltip text="Text" bind:ref={tooltip}>

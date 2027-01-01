@@ -16,6 +16,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Underlined navigation](#underlined-navigation)
 - [Breadcrumbs](#breadcrumbs)
 - [Segmented controls](#segmented-controls)
+- [Switches](#switches)
 - [Text fields](#text-fields)
 - [Labels](#labels)
 - [Opening and closing](#opening-and-closing)
@@ -397,6 +398,59 @@ icons are seen.
 
 A segment's label is drawn more than once, as a link's in an `UnderlineNav` is, and is best kept to text in the same
 way.
+
+## Switches
+
+`ToggleSwitch` turns a setting on or off, which takes effect at once. `bind:checked` holds whether it is on:
+
+```svelte
+<script>
+	import { ToggleSwitch } from '@tylervigario/primer-svelte';
+
+	let hasImages = $state(true);
+</script>
+
+<span id="images">Images</span>
+<ToggleSwitch aria-labelledby="images" bind:checked={hasImages} />
+```
+
+`onchange` is given whether it is on now, and `defaultChecked` turns one on at first that keeps that itself.
+
+A Svelte component can't tell whether its prop is bound, so a click turns the switch on or off even if the app leaves
+`checked` as it is. Where the change has to be saved first, bind it with functions. The switch then stays as it is until
+the app changes what the first one returns:
+
+```svelte
+<script>
+	import { ToggleSwitch } from '@tylervigario/primer-svelte';
+
+	let { save } = $props();
+
+	let hasImages = $state(true);
+	let isSaving = $state(false);
+
+	async function change(next) {
+		isSaving = true;
+		try {
+			await save(next);
+			hasImages = next;
+		} finally {
+			isSaving = false;
+		}
+	}
+</script>
+
+<span id="images">Images</span>
+<ToggleSwitch
+	aria-labelledby="images"
+	bind:checked={() => hasImages, change}
+	loading={isSaving}
+	loadingLabel="Saving"
+/>
+```
+
+While it is `loading` it can't be turned on or off. Screen readers say the `loadingLabel` if that takes more than two
+seconds, or the `loadingLabelDelay`.
 
 ## Text fields
 
