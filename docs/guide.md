@@ -524,6 +524,42 @@ shows them all:
 They are shown in an overlay, where each label is drawn a second time, so an `id` in it would be there
 twice. With an `overflowStyle` of `inline`, the rest are shown after the others.
 
+## Timelines
+
+`Timeline` is a list of events in their order, joined by a line. Give it a name:
+
+```svelte
+<script>
+	import { Button, Timeline } from '@tylervigario/primer-svelte';
+	import { CheckIcon, GitCommitIcon } from '@tylervigario/primer-svelte/octicons';
+
+	let { onrevert } = $props();
+</script>
+
+<Timeline aria-label="Activity" clipSidebar>
+	<Timeline.Item>
+		<Timeline.Badge><GitCommitIcon /></Timeline.Badge>
+		<Timeline.Body>Changed the title</Timeline.Body>
+		<Timeline.Actions><Button size="small" onclick={onrevert}>Revert</Button></Timeline.Actions>
+	</Timeline.Item>
+	<Timeline.Break />
+	<Timeline.Item>
+		<Timeline.Badge variant="done"><CheckIcon /></Timeline.Badge>
+		<Timeline.Body>Closed the request</Timeline.Body>
+	</Timeline.Item>
+</Timeline>
+```
+
+`clipSidebar` has the line start at the first badge and end at the last. An icon that says something the words beside it
+don't needs an `aria-label`.
+
+A timeline is as wide as what it is in, and its `Timeline.Actions` go below the words where that is less than 480 pixels.
+In a flex row, or something else that is as wide as its contents, a timeline without actions is as wide as it has to be.
+One with actions needs a width there, such as `flex: 1`, which its `style` or `class` can give it.
+
+`Timeline.Avatar` is in the space before the line, 72 pixels for an `Avatar` of 40, which what the timeline is in has to
+leave.
+
 ## Opening and closing
 
 `Details` tells the app whether it is open with `bind:open`, and closes on a click outside of it with

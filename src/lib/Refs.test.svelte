@@ -34,6 +34,7 @@
 		SubNav,
 		Text,
 		TextInput,
+		Timeline,
 		ToggleSwitch,
 		Token,
 		Tooltip,
@@ -107,6 +108,12 @@
 	let text = $state<HTMLSpanElement>();
 	let textInput = $state<HTMLInputElement>();
 	let textInputAction = $state<HTMLButtonElement>();
+	let timeline = $state<HTMLOListElement>();
+	let timelineItem = $state<HTMLLIElement>();
+	let timelineAvatar = $state<HTMLDivElement>();
+	let timelineBody = $state<HTMLDivElement>();
+	let timelineBreak = $state<HTMLLIElement>();
+	let timelineActions = $state<HTMLDivElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
 	let token = $state<HTMLSpanElement>();
@@ -176,6 +183,12 @@
 			text,
 			textInput,
 			textInputAction,
+			timeline,
+			timelineItem,
+			timelineAvatar,
+			timelineBody,
+			timelineBreak,
+			timelineActions,
 			title,
 			titleArea,
 			token,
@@ -240,6 +253,16 @@
 			</TextInput.Action>
 		{/snippet}
 	</TextInput>
+	<Timeline bind:ref={timeline} data-testid="timeline">
+		<Timeline.Item bind:ref={timelineItem} data-testid="timelineItem">
+			<Timeline.Avatar bind:ref={timelineAvatar} data-testid="timelineAvatar">A</Timeline.Avatar>
+			<Timeline.Body bind:ref={timelineBody} data-testid="timelineBody">Event</Timeline.Body>
+			<Timeline.Actions bind:ref={timelineActions} data-testid="timelineActions">
+				Actions
+			</Timeline.Actions>
+		</Timeline.Item>
+		<Timeline.Break bind:ref={timelineBreak} data-testid="timelineBreak" />
+	</Timeline>
 	<span id="switched">Switched</span>
 	<ToggleSwitch aria-labelledby="switched" bind:ref={SwitchButton} />
 	<Token text="Token" bind:ref={token} data-testid="token" />
