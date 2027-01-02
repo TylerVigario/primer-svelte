@@ -1,0 +1,226 @@
+/* @primer/react 38.50.0's stylesheet for TreeView, as built (MIT, see LICENSE-PRIMER), for the tests to compare the port with. */
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItem-Ter5f {
+	outline: none;
+	overflow-clip-margin: var(--base-size-8, 0.5rem);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItem-Ter5f:focus-visible > div {
+	box-shadow: var(--boxShadow-thick, inset 0 0 0 0.125rem) var(--fgColor-accent, #0969da);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItem-Ter5f.focus-visible > div {
+	box-shadow: var(--boxShadow-thick, inset 0 0 0 0.125rem) var(--fgColor-accent, #0969da);
+}
+@media (forced-colors: active) {
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItem-Ter5f:focus-visible > div {
+		outline: 2px solid HighlightText;
+		outline-offset: -2px;
+	}
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItem-Ter5f.focus-visible > div {
+		outline: 2px solid HighlightText;
+		outline-offset: -2px;
+	}
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItem-Ter5f[data-has-leading-action] {
+	--has-leading-action: 1;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemContainer-z6qqQ {
+	--level: 1;
+	--toggle-width: 1rem;
+	--min-item-height: 2rem;
+	border-radius: var(--borderRadius-medium, 0.375rem);
+	color: var(--fgColor-default, #1f2328);
+	cursor: pointer;
+	display: grid;
+	font-size: var(--text-body-size-medium, 0.875rem);
+	grid-template-areas: 'spacer leadingAction toggle content trailingAction';
+	grid-template-columns:
+		var(--spacer-width) var(--leading-action-width) var(--toggle-width)
+		1fr auto;
+	overflow-clip-margin: var(--base-size-8, 0.5rem);
+	position: relative;
+	width: 100%;
+	--leading-action-width: calc(var(--has-leading-action, 0) * 1.5rem);
+	--spacer-width: calc((var(--level) - 1) * (var(--toggle-width)/2));
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemContainer-z6qqQ:hover {
+	background-color: var(--control-transparent-bgColor-hover, #818b981a);
+}
+@media (forced-colors: active) {
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemContainer-z6qqQ:hover {
+		outline: 2px solid transparent;
+		outline-offset: -2px;
+	}
+}
+@media (pointer: coarse) {
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemContainer-z6qqQ {
+		--toggle-width: 1.5rem;
+		--min-item-height: 2.75rem;
+	}
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj:where([data-omit-spacer='true'])
+	.prc-TreeView-TreeViewItemContainer-z6qqQ {
+	grid-template-columns: 0 0 0 1fr auto;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj
+	.prc-TreeView-TreeViewItem-Ter5f:where([data-loading])
+	> .prc-TreeView-TreeViewItemContainer-z6qqQ:hover {
+	background-color: transparent;
+	cursor: default;
+}
+@media (forced-colors: active) {
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj
+		.prc-TreeView-TreeViewItem-Ter5f:where([data-loading])
+		> .prc-TreeView-TreeViewItemContainer-z6qqQ:hover {
+		outline: none;
+	}
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj
+	.prc-TreeView-TreeViewItem-Ter5f[aria-current='true']
+	> .prc-TreeView-TreeViewItemContainer-z6qqQ {
+	background-color: var(--control-transparent-bgColor-selected, #818b9826);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj
+	.prc-TreeView-TreeViewItem-Ter5f[aria-current='true']
+	> .prc-TreeView-TreeViewItemContainer-z6qqQ:after {
+	background-color: var(--fgColor-accent, #0969da);
+	border-radius: var(--borderRadius-medium, 0.375rem);
+	content: '';
+	height: 1.5rem;
+	left: calc(var(--base-size-8, 0.5rem) * -1);
+	position: absolute;
+	top: calc(50% - var(--base-size-12, 0.75rem));
+	width: 0.25rem;
+}
+@media (forced-colors: active) {
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj
+		.prc-TreeView-TreeViewItem-Ter5f[aria-current='true']
+		> .prc-TreeView-TreeViewItemContainer-z6qqQ:after {
+		background-color: HighlightText;
+	}
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemToggle-hq3Xq {
+	align-items: flex-start;
+	color: var(--fgColor-muted, #59636e);
+	display: flex;
+	grid-area: toggle;
+	height: 100%;
+	justify-content: center;
+	padding-top: calc(var(--min-item-height) / 2 - var(--base-size-12, 0.75rem) / 2);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemToggleHover-H9tbt:hover {
+	background-color: var(--control-transparent-bgColor-hover, #818b981a);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemToggleEnd-nWt9I {
+	border-bottom-left-radius: var(--borderRadius-medium, 0.375rem);
+	border-top-left-radius: var(--borderRadius-medium, 0.375rem);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemContent-RKsCI {
+	display: flex;
+	gap: var(--stack-gap-condensed, 0.5rem);
+	grid-area: content;
+	height: 100%;
+	line-height: var(--custom-line-height, var(--text-body-lineHeight-medium, 1.4285));
+	padding: 0 var(--base-size-8, 0.5rem);
+	padding-bottom: calc((var(--min-item-height) - var(--custom-line-height, 1.3rem)) / 2);
+	padding-top: calc((var(--min-item-height) - var(--custom-line-height, 1.3rem)) / 2);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemContentText-FFaKp {
+	flex: 1 1 auto;
+	width: 0;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj:where([data-truncate-text='true'])
+	.prc-TreeView-TreeViewItemContentText-FFaKp {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj:where([data-truncate-text='false'])
+	.prc-TreeView-TreeViewItemContentText-FFaKp {
+	word-break: break-word;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemVisual-naWzj {
+	align-items: center;
+	color: var(--fgColor-muted, #59636e);
+	display: flex;
+	height: var(--custom-line-height, 1.3rem);
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemLeadingAction-vmOIV {
+	color: var(--fgColor-muted, #59636e);
+	display: flex;
+	grid-area: leadingAction;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemLeadingAction-vmOIV > button {
+	flex-shrink: 1;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemTrailingAction-h9M5g {
+	color: var(--fgColor-muted, #59636e);
+	display: flex;
+	grid-area: trailingAction;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemTrailingActionButton-pCTdP {
+	flex-shrink: 1;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewItemLevelLine-F-0-2 {
+	border-right: var(--borderWidth-thin, 0.0625rem) solid;
+	border-color: var(--tree-line-color, var(--borderColor-muted, #d1d9e0b3));
+	height: 100%;
+	width: 100%;
+}
+@media (hover: hover) {
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj {
+		--tree-line-color: transparent;
+	}
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj:focus-within,
+	.prc-TreeView-TreeViewRootUlStyles-Mzrmj:hover {
+		--tree-line-color: var(--borderColor-muted, #d1d9e0b3);
+	}
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewDirectoryIcon-yP1oY {
+	color: var(--treeViewItem-leadingVisual-iconColor-rest, #54aeff);
+	display: grid;
+}
+.prc-TreeView-TreeViewRootUlStyles-Mzrmj .prc-TreeView-TreeViewVisuallyHidden-1N8xK {
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	clip: rect(0, 0, 0, 0);
+	border-width: 0;
+	white-space: nowrap;
+}
+.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd {
+	align-items: center;
+	column-gap: 0.5rem;
+	display: flex;
+	height: 2rem;
+}
+@media (pointer: coarse) {
+	.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd {
+		height: 2.75rem;
+	}
+}
+.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd:nth-of-type(5n + 1) {
+	--tree-item-loading-width: 67%;
+}
+.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd:nth-of-type(5n + 2) {
+	--tree-item-loading-width: 47%;
+}
+.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd:nth-of-type(5n + 3) {
+	--tree-item-loading-width: 73%;
+}
+.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd:nth-of-type(5n + 4) {
+	--tree-item-loading-width: 64%;
+}
+.prc-TreeView-TreeViewSkeletonItemContainerStyle-lKqwd:nth-of-type(5n + 5) {
+	--tree-item-loading-width: 50%;
+}
+.prc-TreeView-TreeItemSkeletonTextStyles-8VJ-g {
+	width: var(--tree-item-loading-width, 67%);
+}
+/*# sourceMappingURL=TreeView-1bf45a33.css.map */

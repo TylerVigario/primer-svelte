@@ -14,6 +14,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Menus](#menus)
 - [Action bars](#action-bars)
 - [Navigation lists](#navigation-lists)
+- [Trees](#trees)
 - [Underlined navigation](#underlined-navigation)
 - [Breadcrumbs](#breadcrumbs)
 - [Segmented controls](#segmented-controls)
@@ -339,6 +340,108 @@ more" button, all at once or in so many `pages`:
 	</NavList.Group>
 </NavList>
 ```
+
+## Trees
+
+`TreeView` is a list of items with items inside them, such as the files in folders. What is inside an item is its
+`subTree`, which is off the page while the item is collapsed. With data, a snippet draws the items of one level,
+and itself for the next:
+
+```svelte
+<script>
+	import { TreeView } from '@tylervigario/primer-svelte';
+	import { FileIcon } from '@tylervigario/primer-svelte/octicons';
+
+	// Such as [{ path: 'src', name: 'src', files: [{ path: 'src/app.js', name: 'app.js' }] }]
+	let { files, current = $bindable() } = $props();
+</script>
+
+{#snippet folder()}
+	<TreeView.LeadingVisual label="Folder">
+		{#snippet children()}<TreeView.DirectoryIcon />{/snippet}
+	</TreeView.LeadingVisual>
+{/snippet}
+
+{#snippet file()}
+	<TreeView.LeadingVisual>
+		{#snippet children()}<FileIcon />{/snippet}
+	</TreeView.LeadingVisual>
+{/snippet}
+
+{#snippet items(files)}
+	{#each files as { path, name, files: inside } (path)}
+		{#snippet subTree()}
+			<TreeView.SubTree>{@render items(inside)}</TreeView.SubTree>
+		{/snippet}
+		<TreeView.Item
+			id={path}
+			current={path === current}
+			defaultExpanded={current?.startsWith(`${path}/`)}
+			onSelect={inside ? undefined : () => (current = path)}
+			leadingVisual={inside ? folder : file}
+			subTree={inside && subTree}
+		>
+			{name}
+		</TreeView.Item>
+	{/each}
+{/snippet}
+
+<TreeView aria-label="Files">{@render items(files)}</TreeView>
+```
+
+An item expands and collapses as it is pressed, unless it has an `onSelect`, which is called in place of that. Its
+chevron still expands it. The items that the current one is inside of don't expand by themselves: `defaultExpanded`
+has them start that way. With `bind:expanded`, the app follows whether an item is expanded and changes it.
+
+Each `id` is used once on the page, as it is the item's `id` there. The tree remembers by it which items were
+expanded, for when the one around them is expanded again.
+
+With `as="a"` and an `href`, an item is a link, which its chevron doesn't follow.
+
+The `state` of a `TreeView.SubTree` says how far items are that load as they are asked for. Screen readers say when
+they are loading and when they are loaded:
+
+```svelte
+<script>
+	import { TreeView } from '@tylervigario/primer-svelte';
+
+	let { id, load } = $props();
+
+	let names = $state([]);
+	let state = $state('initial');
+
+	async function open() {
+		if (state === 'loading' || state === 'done') return;
+		state = 'loading';
+		try {
+			names = await load(id);
+			state = 'done';
+		} catch {
+			state = 'error';
+		}
+	}
+</script>
+
+<TreeView.Item {id} onExpandedChange={(isExpanded) => isExpanded && open()}>
+	{id}
+	{#snippet subTree()}
+		<TreeView.SubTree {state}>
+			{#if state === 'error'}
+				<TreeView.ErrorDialog onRetry={open} onDismiss={() => (state = 'initial')}>
+					The files couldn't be loaded.
+				</TreeView.ErrorDialog>
+			{/if}
+			{#each names as name (name)}
+				<TreeView.Item id={`${id}/${name}`}>{name}</TreeView.Item>
+			{/each}
+		</TreeView.SubTree>
+	{/snippet}
+</TreeView.Item>
+```
+
+An item's `secondaryActions` are buttons at its end, for the mouse. The keyboard has them with Ctrl+Shift+U, or
+Command+Shift+U on a Mac, which screen readers read out with the item. Other controls in an item are out of the tab
+order, so what they do is best given another way as well.
 
 ## Underlined navigation
 
