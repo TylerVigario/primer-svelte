@@ -63,7 +63,8 @@ locally, `--browser.trace=retain-on-failure` adds the trace.
 - **A pull request title is a Conventional Commit.** It is checked, and with
   squash merging it becomes the commit on `main`, the changelog line and the
   version step. `feat` and `fix` carry meaning; `!` marks a breaking change on
-  any type.
+  any type. What git writes itself, such as `fixup!` or `Merge branch`, passes on a
+  branch and not as a title.
 - **A component comes with its tests.** A behaviour with no test can be broken
   later without anything noticing.
 - **A test fails if it writes a console error or warning.** Svelte reports a
