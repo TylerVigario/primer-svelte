@@ -91,6 +91,11 @@ locally, `--browser.trace=retain-on-failure` adds the trace.
   Dependabot proposes nothing younger (a major waits two weeks). Security
   updates are not held. A version needed sooner is named in
   `--min-release-age-exclude` for that one install.
+- **The lockfiles move as a whole, once a week.** Dependabot reaches the packages
+  `package.json` names. The Lockfile refresh workflow moves every other one too, in a
+  pull request each Thursday, and leaves a version younger than the week where it is. To
+  update a package by hand, name it: `npm update <package>`. A bare `npm update` takes
+  anything younger than the week back to an older version, a security fix included.
 - **No dependency runs an install script unless `package.json` allows it.**
   `.npmrc` sets `strict-allow-scripts`, and `allowScripts` names each package
   with one, `true` to run it and `false` to skip it. `npm approve-scripts` and

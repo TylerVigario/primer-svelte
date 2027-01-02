@@ -81,6 +81,11 @@ on `version-tag-protection`, and nowhere else. A bypass naming an actor GitHub
 cannot resolve fails the whole payload, so an App is listed only once it is
 installed.
 
+A second App, `primer-svelte-lockfile`, opens the weekly pull request that moves the
+lockfiles (`../workflows/lockfile.yml`), and is on neither list. What it opens passes the
+same checks as anyone's, and a person merges it. Its key is a secret of the `lockfile`
+environment, which admits `main` alone.
+
 ## `main-history.json`, `main-history-protection`
 
 What no change may do to `main`, in a ruleset of its own because a bypass
