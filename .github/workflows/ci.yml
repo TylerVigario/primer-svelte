@@ -17,9 +17,9 @@ name: CI
 #                         with today's Vite and plugin, installs the packed
 #                         package, then type-checks, builds and renders it
 #                         (fixtures/oldest-svelte).
-#   Dependencies audit    every known vulnerability in the lockfile, whatever
-#                         its severity, unless audit-ci.jsonc sets it aside with
-#                         a reason and a date.
+#   Dependencies audit    every known vulnerability in the two package-lock.json
+#                         files, whatever its severity, unless audit-ci.jsonc
+#                         sets it aside with a reason and a date.
 #   Lockfile verifies     every workflow is recorded in actions.lock, and each
 #                         locked commit still verifies upstream.
 #
@@ -215,10 +215,16 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
-      # audit-ci reads the lockfile alone, so nothing is installed and no
-      # dependency's install script runs ahead of the audit. It comes through
-      # npx at an exact version for the same reason.
-      - run: npx --yes audit-ci@7.1.1 --config ./audit-ci.jsonc
+          cache: npm
+      # audit-ci is a devDependency, so the lockfile fixes it and everything it
+      # brings, and Dependabot proposes its updates. --no-install fails the job if it
+      # ever leaves package.json, where npx would fetch whatever is newest.
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install audit-ci --config ./audit-ci.jsonc
+      # audit-ci reads the lockfile of the folder it runs in.
+      - name: Audit the oldest-Svelte fixture's
+        working-directory: fixtures/oldest-svelte
+        run: ../../node_modules/.bin/audit-ci --config ../../audit-ci.jsonc
 
   lockfile:
     name: Lockfile verifies
