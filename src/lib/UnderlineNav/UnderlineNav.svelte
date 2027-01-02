@@ -17,6 +17,7 @@
 	  color of the line below a current item. Primer's has that of the background (issue 9573).
 	- an item whose `aria-current` is "false" isn't marked as the current one in the menu (issue 9571).
 	- while counters are loading, the items in the menu that have none show none (issue 9570).
+	- the menu has its items in their order in the row after they have changed places too (issue 9655).
 	- an item in the menu doesn't repeat the id that it has in the row (issue 9574).
 	- in Safari, the menu's button goes as items are removed and the others have room. Primer's can
 	  stay there, with nothing in its menu, until something else on the page is drawn again
@@ -43,13 +44,12 @@
 	```
 -->
 <script lang="ts">
-	import { iterateFocusableElements } from '@primer/behaviors/utils';
-	import { tick, untrack } from 'svelte';
 	import VisuallyHidden from '../_VisuallyHidden.svelte';
 	import { ActionList } from '../ActionList/index.js';
 	import { ActionMenu } from '../ActionMenu/index.js';
 	import CounterLabel from '../CounterLabel/CounterLabel.svelte';
 	import { useClippedItems } from '../internal/hooks/useClippedItems.svelte.js';
+	import { useOverflowFocus } from '../internal/hooks/useOverflowFocus.svelte.js';
 	import { invariant } from '../internal/utils/invariant.js';
 	import type { UnderlineNavProps } from './types.js';
 	import { setUnderlineNavContext, type UnderlineNavEntry } from './UnderlineNavContext.js';
@@ -84,28 +84,21 @@
 		items
 	});
 
-	/** Keeps the focus as what has it is about to go: an item of the row or the menu, or the menu's button. */
-	$effect.pre(() => {
-		const { activeElement } = document;
-		const isIn = (element: Element | null | undefined) => element?.contains(activeElement);
-
-		// To avoid an empty menu, as the window is resized or items are removed.
-		if (!isOverflowing) isMenuOpen = false;
-
-		if (items.clipped.some(([item]) => isIn(item))) {
-			void tick().then(() => moreButton?.focus());
-		} else if (untrack(() => isIn(moreButton) || isIn(menu))) {
-			void tick().then(() => {
-				if (!isOverflowing) focusEnd(list, 'last');
-				else if (!menu?.contains(document.activeElement)) focusEnd(menu, 'first');
-			});
-		}
+	useOverflowFocus({
+		get clipped() {
+			return items.clipped.map(([element]) => element);
+		},
+		get row() {
+			return list;
+		},
+		get moreButton() {
+			return moreButton;
+		},
+		get menu() {
+			return menu;
+		},
+		close: () => (isMenuOpen = false)
 	});
-
-	function focusEnd(container: HTMLElement | null | undefined, end: 'first' | 'last') {
-		const links = container ? [...iterateFocusableElements(container)] : [];
-		links.at(end === 'first' ? 0 : -1)?.focus();
-	}
 
 	$effect(() => {
 		const current = [...items.all.values()].filter((item) => item.isCurrent);

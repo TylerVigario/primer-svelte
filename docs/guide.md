@@ -12,6 +12,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Buttons](#buttons)
 - [Action lists](#action-lists)
 - [Menus](#menus)
+- [Action bars](#action-bars)
 - [Navigation lists](#navigation-lists)
 - [Underlined navigation](#underlined-navigation)
 - [Breadcrumbs](#breadcrumbs)
@@ -236,6 +237,46 @@ does an item that opens a submenu, in an `ActionMenu` among the items of another
 
 `bind:open` opens it from elsewhere, and an item whose `onSelect` prevents the default of its event leaves it
 open.
+
+## Action bars
+
+`ActionBar` is a row of buttons for what is beside it, such as a text field. The ones that its width has no room
+for are in a menu at its end, and come back as it gets wider. Its `aria-label` names it:
+
+```svelte
+<script>
+	import { ActionBar, ActionList } from '@tylervigario/primer-svelte';
+	import { BoldIcon, HeadingIcon, ItalicIcon } from '@tylervigario/primer-svelte/octicons';
+</script>
+
+<ActionBar aria-label="Formatting">
+	<ActionBar.Group>
+		<ActionBar.IconButton aria-label="Bold" onclick={bold}>
+			{#snippet icon()}<BoldIcon />{/snippet}
+		</ActionBar.IconButton>
+		<ActionBar.IconButton aria-label="Italic" onclick={italic}>
+			{#snippet icon()}<ItalicIcon />{/snippet}
+		</ActionBar.IconButton>
+	</ActionBar.Group>
+	<ActionBar.Divider />
+	<ActionBar.Menu aria-label="Headings">
+		{#snippet icon()}<HeadingIcon />{/snippet}
+		<ActionList.Item onSelect={() => heading(1)}>Heading 1</ActionList.Item>
+		<ActionList.Item onSelect={() => heading(2)}>Heading 2</ActionList.Item>
+	</ActionBar.Menu>
+	<ActionBar.Button onclick={preview}>Preview</ActionBar.Button>
+</ActionBar>
+```
+
+An `ActionBar.Menu` takes its items as an `ActionMenu` does, where React's takes a list in `items`. While there is
+no room for its button, they are in a submenu. They can be drawn there while the button's own menu is not, so
+what an item has to remember is best kept outside it.
+
+In the menu, a button has its icon and its name. A click on it there is one on the button, whose `onclick` has the
+same event and can prevent its default to leave the menu open. The text of an `ActionBar.Button` is drawn in both
+places, so it is best kept without an `id` in it. A group goes into the menu all at once.
+
+`size` and `gap` are for the whole bar. A `disabled` button keeps the focus, and does nothing.
 
 ## Navigation lists
 

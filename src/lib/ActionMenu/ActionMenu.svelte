@@ -65,12 +65,20 @@
 
 	let drawnAnchor = $state.raw<HTMLElement | null>(null);
 	let startsAtEnd = $state(false);
+	let submenuReturnFocusRef = $state.raw<HTMLElement | null>();
 
 	setActionMenuContext({
 		get isOpen() {
 			return isOpen;
 		},
 		isSubmenu: parent !== undefined,
+		parent,
+		get submenuReturnFocusRef() {
+			return submenuReturnFocusRef;
+		},
+		set submenuReturnFocusRef(next) {
+			submenuReturnFocusRef = next;
+		},
 		anchorId,
 		get anchor() {
 			return drawnAnchor ?? anchorRef;

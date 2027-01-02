@@ -5,6 +5,7 @@
 -->
 <script lang="ts">
 	import {
+		ActionBar,
 		ActionList,
 		Avatar,
 		BranchName,
@@ -52,6 +53,12 @@
 	}: { show?: boolean; told: (refs: Record<string, Element | null | undefined>) => void } =
 		$props();
 
+	let actionBar = $state<HTMLDivElement>();
+	let actionBarButton = $state<HTMLButtonElement>();
+	let actionBarGroup = $state<HTMLDivElement>();
+	let actionBarIconButton = $state<HTMLButtonElement>();
+	let actionBarLink = $state<HTMLAnchorElement>();
+	let actionBarMenu = $state<HTMLButtonElement>();
 	let actionItem = $state<HTMLElement>();
 	let actionLinkItem = $state<HTMLAnchorElement>();
 	let actionList = $state<HTMLUListElement>();
@@ -129,6 +136,12 @@
 
 	$effect(() =>
 		told({
+			actionBar,
+			actionBarButton,
+			actionBarGroup,
+			actionBarIconButton,
+			actionBarLink,
+			actionBarMenu,
 			actionItem,
 			actionLinkItem,
 			actionList,
@@ -338,6 +351,27 @@
 		</ActionList.LinkItem>
 	</ActionList>
 	<ActionList as="ol" bind:ref={actionListAsOl} data-testid="actionListAsOl" />
+	<ActionBar aria-label="Bar" bind:ref={actionBar} data-testid="actionBar">
+		<ActionBar.Group bind:ref={actionBarGroup} data-testid="actionBarGroup">
+			<ActionBar.IconButton
+				aria-label="Bold"
+				bind:ref={actionBarIconButton}
+				data-testid="actionBarIconButton"
+			>
+				{#snippet icon()}<SearchIcon />{/snippet}
+			</ActionBar.IconButton>
+		</ActionBar.Group>
+		<ActionBar.Button bind:ref={actionBarButton} data-testid="actionBarButton">
+			Save
+		</ActionBar.Button>
+		<ActionBar.Button as="a" href="#a" bind:ref={actionBarLink} data-testid="actionBarLink">
+			Link
+		</ActionBar.Button>
+		<ActionBar.Menu aria-label="Menu" bind:ref={actionBarMenu} data-testid="actionBarMenu">
+			{#snippet icon()}<SearchIcon />{/snippet}
+			<ActionList.Item>Item</ActionList.Item>
+		</ActionBar.Menu>
+	</ActionBar>
 	<UnderlineNav aria-label="Views" bind:ref={underlineNav} data-testid="underlineNav">
 		<UnderlineNav.Item bind:ref={underlineNavItem} data-testid="underlineNavItem">
 			View

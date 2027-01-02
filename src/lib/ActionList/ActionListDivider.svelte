@@ -7,7 +7,8 @@
 	their children.
 
 	It departs from Primer only in that:
-	- it takes any attribute. Primer's drops all but its class and style (primer/react issue 8953).
+	- it can be seen in forced colors, such as a Windows contrast theme (primer/react issue 9663).
+	- it takes any attribute. Primer's drops all but its class and style (issue 8953).
 	- its class is Divider, where Primer's CSS modules give it a hashed name, and Svelte adds its scoping
 	  class, which makes its rule one class more specific.
 -->
@@ -38,5 +39,9 @@
 		list-style: none;
 		background: var(--borderColor-muted);
 		border: 0;
+
+		@media (forced-colors: active) {
+			background: CanvasText;
+		}
 	}
 </style>
