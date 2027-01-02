@@ -1,6 +1,8 @@
 name: Commit convention
 
-# Both ends of the convention, against one config (.commitlintrc.mjs).
+# Both ends of the convention, against one config (commitlint.title.mjs). It is the
+# commit hook's, without the exceptions for what git writes on a branch: neither a
+# title nor main has any of that.
 #
 #   Validate PR title   pull_request.  A gate: it can block the merge.
 #   Lint main           push.          A report: the commit already exists.
@@ -49,7 +51,7 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         # printf, not echo: a title starting with -n or -e is taken by echo as
         # a flag, and commitlint would judge a shortened string.
-        run: printf '%s\n' "$TITLE" | npx --no-install commitlint --verbose
+        run: printf '%s\n' "$TITLE" | npx --no-install commitlint --config commitlint.title.mjs --verbose
 
   main:
     name: Lint main
@@ -81,7 +83,7 @@ jobs:
              || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
              || ! git merge-base --is-ancestor "$BEFORE" "$AFTER" 2>/dev/null; then
             echo "no reachable range; linting the head commit only"
-            npx --no-install commitlint --last --verbose
+            npx --no-install commitlint --config commitlint.title.mjs --last --verbose
           else
-            npx --no-install commitlint --from "$BEFORE" --to "$AFTER" --verbose
+            npx --no-install commitlint --config commitlint.title.mjs --from "$BEFORE" --to "$AFTER" --verbose
           fi

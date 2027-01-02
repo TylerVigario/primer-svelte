@@ -16,6 +16,7 @@
 		"vitest-setup-browser.ts",
 		"prettier.config.js",
 		"eslint.config.js",
-		".commitlintrc.mjs"
+		".commitlintrc.mjs",
+		"commitlint.title.mjs"
 	]
 }
