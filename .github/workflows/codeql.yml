@@ -29,8 +29,11 @@ on:
     - cron: '41 6 * * 2'
   workflow_dispatch:
 
+# A new push to a pull request replaces its older run. Every other run has a group to
+# itself, since in a shared one a newer run cancels it, and a commit on main would go
+# without its analysis.
 concurrency:
-  group: codeql-${{ github.ref }}
+  group: codeql-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 permissions:
