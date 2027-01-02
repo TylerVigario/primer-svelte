@@ -228,6 +228,18 @@ export type {
 	TooltipTriggerRenderProps,
 	TooltipTriggerState
 } from './Tooltip/types.js';
+export { TreeView } from './TreeView/index.js';
+export type {
+	TreeViewErrorDialogProps,
+	TreeViewItemProps,
+	TreeViewItemState,
+	TreeViewLeadingActionProps,
+	TreeViewProps,
+	TreeViewSecondaryAction,
+	TreeViewSubTreeProps,
+	TreeViewSubTreeState,
+	TreeViewVisualProps
+} from './TreeView/types.js';
 export { default as Truncate } from './Truncate/Truncate.svelte';
 export type { TruncateProps } from './Truncate/types.js';
 export { UnderlineNav } from './UnderlineNav/index.js';

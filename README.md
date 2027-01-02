@@ -75,7 +75,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | For                  | Components                                                                                                                           |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                                                 |
-| Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `UnderlineNav`                                         |
+| Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `TreeView`, `UnderlineNav`                             |
 | Actions              | `ActionBar`, `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                         |
 | Forms                | `Autocomplete`, `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`, `ToggleSwitch` |
 | Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`                            |
@@ -87,7 +87,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                                          |
 | Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`                      |
 
-Not ported yet: `SelectPanel` and `TreeView`.
+Not ported yet: `SelectPanel`.
 
 ## Documentation
 

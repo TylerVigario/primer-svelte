@@ -41,6 +41,7 @@
 		ToggleSwitch,
 		Token,
 		Tooltip,
+		TreeView,
 		Truncate,
 		UnderlineNav
 	} from './index.js';
@@ -125,6 +126,9 @@
 	let timelineBody = $state<HTMLDivElement>();
 	let timelineBreak = $state<HTMLLIElement>();
 	let timelineActions = $state<HTMLDivElement>();
+	let treeView = $state<HTMLUListElement>();
+	let treeViewItem = $state<HTMLLIElement>();
+	let treeViewLink = $state<HTMLAnchorElement>();
 	let title = $state<HTMLHeadingElement>();
 	let titleArea = $state<HTMLDivElement>();
 	let token = $state<HTMLSpanElement>();
@@ -208,6 +212,9 @@
 			timelineBody,
 			timelineBreak,
 			timelineActions,
+			treeView,
+			treeViewItem,
+			treeViewLink,
 			title,
 			titleArea,
 			token,
@@ -286,6 +293,12 @@
 		</Timeline.Item>
 		<Timeline.Break bind:ref={timelineBreak} data-testid="timelineBreak" />
 	</Timeline>
+	<TreeView bind:ref={treeView} data-testid="treeView">
+		<TreeView.Item id="one" bind:ref={treeViewItem} data-testid="treeViewItem">one</TreeView.Item>
+		<TreeView.Item as="a" id="two" bind:ref={treeViewLink} data-testid="treeViewLink">
+			two
+		</TreeView.Item>
+	</TreeView>
 	<span id="switched">Switched</span>
 	<ToggleSwitch aria-labelledby="switched" bind:ref={SwitchButton} />
 	<Token text="Token" bind:ref={token} data-testid="token" />
