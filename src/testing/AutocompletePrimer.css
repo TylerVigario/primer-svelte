@@ -1,0 +1,14 @@
+/* @primer/react 38.50.0's stylesheets for Autocomplete, as built (MIT, see LICENSE-PRIMER), for the tests to compare the port with. */
+.prc-Autocomplete-SpinnerWrapper-DJN3d {
+	display: flex;
+	justify-content: center;
+}
+.prc-Autocomplete-EmptyStateWrapper-OoIjW,
+.prc-Autocomplete-SpinnerWrapper-DJN3d {
+	padding: var(--base-size-16, 1rem);
+}
+/*# sourceMappingURL=AutocompleteMenu-7f135c03.css.map */
+.prc-Autocomplete-Overlay-bwNcB {
+	overflow: auto;
+}
+/*# sourceMappingURL=AutocompleteOverlay-d99d778c.css.map */

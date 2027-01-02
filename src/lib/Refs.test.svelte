@@ -7,6 +7,7 @@
 	import {
 		ActionBar,
 		ActionList,
+		Autocomplete,
 		Avatar,
 		BranchName,
 		Button,
@@ -65,6 +66,7 @@
 	let actionListAsOl = $state<HTMLOListElement>();
 	let actionListHeading = $state<HTMLHeadingElement>();
 	let actionListTrailing = $state<HTMLButtonElement | HTMLAnchorElement>();
+	let autocompleteInput = $state<HTMLInputElement>();
 	let avatar = $state<HTMLImageElement>();
 	let branchName = $state<HTMLAnchorElement>();
 	let branchNameButton = $state<HTMLButtonElement>();
@@ -148,6 +150,7 @@
 			actionListAsOl,
 			actionListHeading,
 			actionListTrailing,
+			autocompleteInput,
 			avatar,
 			branchName,
 			branchNameButton,
@@ -220,6 +223,9 @@
 </script>
 
 {#if show}
+	<Autocomplete>
+		<Autocomplete.Input bind:ref={autocompleteInput} data-testid="autocompleteInput" />
+	</Autocomplete>
 	<Avatar src="data:," bind:ref={avatar} data-testid="avatar" />
 	<BranchName href="#branch" bind:ref={branchName} data-testid="branchName">main</BranchName>
 	<BranchName as="button" bind:ref={branchNameButton} data-testid="branchNameButton">

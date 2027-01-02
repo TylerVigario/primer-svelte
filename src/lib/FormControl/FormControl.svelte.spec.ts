@@ -2,10 +2,10 @@
 // FormControl.Validation.test.tsx and useFormControlForwardedProps.test.tsx), case by case, and
 // tests of the markup, the warnings and the stylesheet, which Primer checks by screenshot.
 //
-// Primer's tests draw a TextInput where these draw a Select: the port has no TextInput yet. They
-// leave out Primer's tests of inputs the port doesn't have (TextInputWithTokens, Autocomplete,
-// Textarea and SelectPanel), and of parts wrapped in another component with Primer's `__SLOT__`
-// marker, as the port takes its parts as snippets.
+// Primer's tests draw a TextInput where these draw a Select. They leave out Primer's tests of inputs the
+// port doesn't have (TextInputWithTokens and SelectPanel), and of parts wrapped in another component with
+// Primer's `__SLOT__` marker, as the port takes its parts as snippets. The one of an Autocomplete is with
+// Autocomplete's own.
 import '@primer/primitives/dist/css/primitives.css';
 import '@primer/primitives/dist/css/functional/themes/light.css';
 import { page } from 'vitest/browser';

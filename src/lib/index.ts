@@ -32,6 +32,15 @@ export type { AnchorAttributes, AnchoredOverlayProps } from './AnchoredOverlay/t
 export { default as AriaAlert } from './live-region/AriaAlert.svelte';
 export { default as AriaStatus } from './live-region/AriaStatus.svelte';
 export type { AriaAlertProps, AriaStatusProps } from './live-region/types.js';
+export { Autocomplete } from './Autocomplete/index.js';
+export type {
+	AutocompleteInputProps,
+	AutocompleteMenuItem,
+	AutocompleteMenuProps,
+	AutocompleteNewItem,
+	AutocompleteOverlayProps,
+	AutocompleteProps
+} from './Autocomplete/types.js';
 export { default as Avatar } from './Avatar/Avatar.svelte';
 export type { AvatarProps } from './Avatar/types.js';
 export { default as AvatarStack } from './AvatarStack/AvatarStack.svelte';
