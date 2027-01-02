@@ -76,7 +76,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | -------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                                 |
 | Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `UnderlineNav`                         |
-| Actions              | `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                      |
+| Actions              | `ActionBar`, `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                         |
 | Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`, `ToggleSwitch` |
 | Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`            |
 | Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons`    |
@@ -87,7 +87,7 @@ On GitHub, this page describes `main`, which can have components that are not on
 | Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                          |
 | Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`      |
 
-Not ported yet: `ActionBar`, `Autocomplete`, `SelectPanel` and `TreeView`.
+Not ported yet: `Autocomplete`, `SelectPanel` and `TreeView`.
 
 ## Documentation
 

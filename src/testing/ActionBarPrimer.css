@@ -1,0 +1,79 @@
+/* @primer/react 38.50.0's stylesheet for ActionBar, as built (MIT, see LICENSE-PRIMER), for the tests to compare the port with. */
+.prc-ActionBar-List-9uz46 {
+	align-items: flex-start;
+	animation: prc-ActionBar-detect-overflow-mAuJu linear;
+	display: flex;
+	gap: var(--actionbar-gap, var(--stack-gap-condensed, 0.5rem));
+	height: var(--actionbar-height, var(--control-small-size, 1.75rem));
+	list-style: none;
+	margin-bottom: -1px;
+	min-width: 0;
+	overflow: hidden;
+	position: relative;
+	animation-timeline: scroll(self block);
+	contain: layout;
+}
+.prc-ActionBar-List-9uz46[data-has-overflow='true'] {
+	--morebutton-display: flex;
+}
+.prc-ActionBar-List-9uz46:where([data-size='small']) {
+	--actionbar-height: var(--control-small-size, 1.75rem);
+}
+.prc-ActionBar-List-9uz46:where([data-size='medium']) {
+	--actionbar-height: var(--control-medium-size, 2rem);
+}
+.prc-ActionBar-List-9uz46:where([data-size='large']) {
+	--actionbar-height: var(--control-large-size, 2.5rem);
+}
+.prc-ActionBar-List-9uz46:where([data-gap='none']) {
+	--actionbar-gap: 0;
+}
+.prc-ActionBar-List-9uz46:where([data-gap='none']) .prc-ActionBar-Divider-6V8yH {
+	padding: 0 var(--base-size-8, 0.5rem);
+}
+.prc-ActionBar-List-9uz46:where([data-gap='condensed']) {
+	--actionbar-gap: var(--stack-gap-condensed, 0.5rem);
+}
+.prc-ActionBar-List-9uz46 [data-overflowing] {
+	visibility: hidden !important;
+}
+@keyframes prc-ActionBar-detect-overflow-mAuJu {
+	0%,
+	to {
+		--morebutton-display: flex;
+	}
+}
+.prc-ActionBar-Nav-9spON {
+	align-items: center;
+	display: flex;
+	justify-content: flex-end;
+	padding-inline: var(--base-size-16, 1rem);
+}
+.prc-ActionBar-Nav-9spON:where([data-flush='true']) {
+	padding-inline: 0;
+}
+.prc-ActionBar-Divider-6V8yH:before {
+	background: var(--borderColor-muted, #d1d9e0b3);
+	content: '';
+	display: block;
+	height: var(--base-size-20, 1.25rem);
+	margin-top: calc((var(--actionbar-height) - var(--base-size-20, 1.25rem)) / 2);
+	width: var(--borderWidth-thin, 0.0625rem);
+}
+.prc-ActionBar-Group-peNCk,
+.prc-ActionBar-OverflowContainer-AkYZs {
+	display: flex;
+	gap: inherit;
+}
+.prc-ActionBar-OverflowContainer-AkYZs {
+	contain: layout;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	overflow: hidden;
+}
+.prc-ActionBar-OverflowContainer-AkYZs .prc-ActionBar-OverflowSpacer-tbHkV {
+	height: var(--actionbar-height);
+}
+.prc-ActionBar-MoreButton-RHqpx {
+	display: var(--morebutton-display, none);
+}

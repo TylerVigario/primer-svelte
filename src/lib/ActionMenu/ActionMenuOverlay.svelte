@@ -13,6 +13,8 @@
 	- the focus starts at its first item where it covers a narrow screen too, and at its last one only where
 	  the up arrow has just opened it. In Primer's a click has it start at the close button there (issue
 	  9384), and it goes to the last item each time the app opens it once the up arrow has (issue 9378).
+	- a submenu that closes on its own gives the focus back to its item where it has a returnFocusRef too.
+	  Primer's goes to the first item of the menu around it (issue 9664).
 	- its ref is a bindable prop. Primer's has none, and will with its pull request 9140.
 	- its class is ActionMenuContainer, where Primer's CSS modules give it a hashed name, and Svelte adds its
 	  scoping class, which makes each rule one class more specific.
@@ -40,6 +42,7 @@
 		width,
 		height,
 		'aria-labelledby': labelledBy,
+		returnFocusRef: givenReturnFocusRef,
 		children,
 		ref = $bindable(),
 		...rest
@@ -94,7 +97,18 @@
 					focusOutBehavior: 'wrap' as const
 				}
 	);
-	const overlayProps = $derived({ ...rest, 'data-component': 'ActionMenu.Overlay' });
+	// That of a submenu is for when the menus around it close along with it. They do so after it, and would
+	// have the focus last. Otherwise it goes back to the item it opens from.
+	const returnFocusRef = $derived(menu.submenuReturnFocusRef ?? givenReturnFocusRef);
+	$effect(() => {
+		if (menu.parent) menu.parent.submenuReturnFocusRef = menu.isOpen ? returnFocusRef : undefined;
+	});
+
+	const overlayProps = $derived({
+		...rest,
+		returnFocusRef: menu.isSubmenu ? undefined : returnFocusRef,
+		'data-component': 'ActionMenu.Overlay'
+	});
 </script>
 
 <AnchoredOverlay

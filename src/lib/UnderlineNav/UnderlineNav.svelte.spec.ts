@@ -436,6 +436,15 @@ describe("UnderlineNav, beyond Primer's tests", () => {
 			expect(menuItems().map((element) => element.textContent)).toEqual(['X', 'C', 'Y']);
 		});
 
+		it('has them in the order they have come to be in', async () => {
+			const { rerender } = await drawNarrow();
+			await openMenu();
+			await userEvent.keyboard('{Escape}');
+			await rerender({ first: ['A', 'B', 'E', 'D', 'C'] });
+			await openMenu();
+			expect(menuItems().map((element) => element.textContent)).toEqual(['E', 'D', 'C']);
+		});
+
 		it('takes its items out of the reach of the keyboard and of screen readers in the row', async () => {
 			await drawNarrow({ itemProps: { tabindex: 0 } });
 			const [a, , c] = items();

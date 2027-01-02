@@ -126,7 +126,7 @@ export type LinkButtonProps<As extends keyof SvelteHTMLElements = 'a'> = ButtonP
 	as?: As;
 };
 
-type IconButtonName =
+export type IconButtonName =
 	| {
 			/** Names the button by what it does. It is shown in its tooltip, unless it has a `description`. */
 			'aria-label': string;

@@ -566,6 +566,32 @@ describe('A submenu', () => {
 		expect(open().length).toBe(1);
 	});
 
+	it('hands the focus to a returnFocusRef once all are closed, and to its item on its own', async () => {
+		const target = document.body.appendChild(document.createElement('button'));
+		added.push(target);
+		const overlay = { returnFocusRef: target };
+		const deep = { text: 'Deep', sub: three, overlay };
+		await draw({
+			items: [...three, { text: 'More', sub: [...three, deep] }, { ...deep, text: 'Own' }]
+		});
+		await openMenu();
+		await click('Own');
+		await userEvent.keyboard('{Escape}');
+		await frames();
+		expect(document.activeElement).toBe(item('Own'));
+		await click('More');
+		await click('Deep');
+		expect(open().length).toBe(3);
+		await userEvent.keyboard('{Enter}');
+		await expect.poll(() => open().length).toBe(0);
+		expect(document.activeElement).toBe(target);
+		// It is for the submenu that was open, and not for another one or the menu itself.
+		await openMenu();
+		await userEvent.keyboard('{Enter}');
+		await expect.poll(() => open().length).toBe(0);
+		expect(document.activeElement).toBe(anchor());
+	});
+
 	it.each(['Enter', ' '])('opens with %s', async (key) => {
 		await draw({ items: nested });
 		await openMenu();

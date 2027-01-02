@@ -27,16 +27,11 @@ export function useClippedItems<Item>(): ClippedItems<Item> {
 	const clipped = new SvelteSet<Element>();
 	let observer: IntersectionObserver | undefined;
 
-	const inOrder = $derived(
-		[...clipped].sort((one, other) =>
-			one.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
-		)
-	);
-
 	return {
 		all,
 		get clipped() {
-			return inOrder.map((element): [Element, Item] => [element, all.get(element)!]);
+			// Asked each time, as the page can put them in another order without any coming or going.
+			return inPageOrder(clipped).map((element): [Element, Item] => [element, all.get(element)!]);
 		},
 		has: (element) => Boolean(element && clipped.has(element)),
 		add(element, item) {
@@ -71,6 +66,12 @@ export function useClippedItems<Item>(): ClippedItems<Item> {
 		}
 	};
 }
+
+/** These elements, in the order they are on the page. */
+export const inPageOrder = (elements: Iterable<Element>) =>
+	[...elements].sort((one, other) =>
+		one.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+	);
 
 /**
  * Items are fully visible or not at all, but in some scenarios the layout isn't perfectly accurate (ie, in

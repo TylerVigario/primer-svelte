@@ -1,3 +1,11 @@
+export { ActionBar } from './ActionBar/index.js';
+export type {
+	ActionBarButtonProps,
+	ActionBarGroupProps,
+	ActionBarIconButtonProps,
+	ActionBarMenuProps,
+	ActionBarProps
+} from './ActionBar/types.js';
 export { ActionList } from './ActionList/index.js';
 export type {
 	ActionListDescriptionProps,

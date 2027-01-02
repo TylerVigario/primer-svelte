@@ -15,6 +15,10 @@ export interface ActionMenuContext {
 	readonly isOpen: boolean;
 	/** Whether it opens from an item of another menu. */
 	readonly isSubmenu: boolean;
+	/** The menu that has the item it opens from. */
+	readonly parent: ActionMenuContext | undefined;
+	/** Where an open submenu has the focus go, which is for the menus that close along with it too. */
+	submenuReturnFocusRef: HTMLElement | null | undefined;
 	readonly anchorId: string;
 	/** The element that opens it, or that it is placed beside. */
 	readonly anchor: HTMLElement | null | undefined;
