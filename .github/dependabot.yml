@@ -1,5 +1,6 @@
 # Dependency updates, for the npm packages the library builds and tests with,
-# and the actions the workflows pin.
+# and the actions the workflows pin. For npm it reaches the packages package.json
+# names. lockfile.yml moves the rest.
 #
 # A new version waits a week before it is proposed, and a major two: most
 # compromised releases are found and pulled within days, and a major is the

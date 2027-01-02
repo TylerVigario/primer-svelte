@@ -33,7 +33,9 @@ particular:
   network, storage, or the page outside it
 - the packaging (`exports`, the `svelte` condition, the peer range) resolving to
   something other than this package
-- the workflows here, which run holding this repository's token
+- the workflows here, which run holding this repository's token, and for the
+  release and the weekly lockfile update the key of a GitHub App that can write
+  to it
 
 ## What is not
 

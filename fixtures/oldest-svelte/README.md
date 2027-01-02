@@ -19,9 +19,9 @@ Svelte with advisories against it.
 It is a Vite app rather than a SvelteKit one because SvelteKit's current major
 needs a newer Svelte than the package's lowest.
 
-Dependabot keeps the tooling current. A major of the plugin that no longer
-accepts the range's lowest Svelte fails here; that is the time to decide whether
-the range rises.
+Dependabot and the weekly lockfile refresh keep the tooling current. A major of
+the plugin that no longer accepts the range's lowest Svelte fails here; that is
+the time to decide whether the range rises.
 
 To run it as CI does, from the repository's root:
 
