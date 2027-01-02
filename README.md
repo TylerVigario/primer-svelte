@@ -105,7 +105,8 @@ or deleted.
 
 Every version is published to npm by this repository's
 [Release workflow](.github/workflows/release.yml), with provenance. In a project that uses it,
-`npm audit signatures` checks the signatures and provenance of everything installed.
+`npm audit signatures` checks the signatures and provenance of everything installed. A pass prints how
+many packages have verified registry signatures, and how many have verified attestations.
 
 The [GitHub release](https://github.com/TylerVigario/primer-svelte/releases) carries the same tarball.
 To check a copy you downloaded from there:
@@ -119,8 +120,18 @@ gh attestation verify tylervigario-primer-svelte-<version>.tgz \
 gh release verify v<version> --repo TylerVigario/primer-svelte
 ```
 
-The first checks that the tarball was built by that workflow on `main`. The second checks the release
-itself, its tag, its commit and its files.
+The first checks that the tarball was built by that workflow on `main`. In a terminal, a pass prints
+`✓ Verification succeeded!`. In a script it prints nothing and exits 0. The second checks the release
+itself, its tag, its commit and its files, and a pass prints `✓ Release v<version> verified!`.
+
+You can also build it again. From the version's tag, with the Node in [`.nvmrc`](.nvmrc) as
+[nodejs.org](https://nodejs.org) ships it, this writes the same file, byte for byte:
+
+```bash
+npm ci && npm run prepack && npm pack --ignore-scripts
+```
+
+A Linux distribution's own Node can compress the same files differently.
 
 ## Contributing
 
