@@ -53,6 +53,18 @@ describe("ValidationAnimationContainer, beyond Primer's tests", () => {
 		return { ...drawn, outer, animation };
 	}
 
+	/** Puts a stylesheet in the page for one test. */
+	function addStyle(text: string) {
+		const style = document.createElement('style');
+		style.id = 'page-style';
+		style.textContent = text;
+		document.head.append(style);
+	}
+
+	// It takes 170 ms, which a busy browser can need for one step of a test. Its end would then put away what
+	// the test expects to see.
+	const neverEnds = () => addStyle('[data-show] { animation-duration: 1000s !important; }');
+
 	it('slides and fades in what it holds, clipped by a box of its full height', async () => {
 		const { outer, animation } = await shown({ show: true });
 		expect(getComputedStyle(outer()!).overflow).toBe('hidden');
@@ -72,6 +84,7 @@ describe("ValidationAnimationContainer, beyond Primer's tests", () => {
 	});
 
 	it('keeps what it held, in a box of no height, after show turns false, until it has finished', async () => {
+		neverEnds();
 		const { container, outer, animation, rerender } = await shown({ show: true });
 		await rerender({ show: false });
 		expect(container).toHaveTextContent('content');
@@ -85,6 +98,7 @@ describe("ValidationAnimationContainer, beyond Primer's tests", () => {
 	});
 
 	it('keeps what it held after show turns false, having started hidden', async () => {
+		neverEnds();
 		const { container, animation, rerender } = await shown({ show: false });
 		await rerender({ show: true });
 		await rerender({ show: false });
@@ -95,6 +109,7 @@ describe("ValidationAnimationContainer, beyond Primer's tests", () => {
 	});
 
 	it('keeps what it holds when its animation finishes while it is shown, and after', async () => {
+		neverEnds();
 		const { container, animation, rerender } = await shown({ show: true });
 		animation()!.dispatchEvent(new AnimationEvent('animationend', { bubbles: true }));
 		flushSync();
@@ -105,10 +120,7 @@ describe("ValidationAnimationContainer, beyond Primer's tests", () => {
 	});
 
 	it("isn't outranked by one class of the app's own", async () => {
-		const style = document.createElement('style');
-		style.id = 'page-style';
-		style.textContent = '.mine { overflow: visible; height: 40px; }';
-		document.head.append(style);
+		addStyle('.mine { overflow: visible; height: 40px; }');
 		const drawn = await render(Shown, { show: true, class: 'mine' });
 		const outer = drawn.container.firstElementChild!;
 		expect(getComputedStyle(outer).overflow).toBe('hidden');
