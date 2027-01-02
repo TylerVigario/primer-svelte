@@ -46,7 +46,7 @@ request title never sees them.
 | `Component tests`     | `ci.yml`                | every part of vitest's client project passes, in Chromium and WebKit             |
 | `Package builds`      | `ci.yml`                | the showcase builds, svelte-package writes `dist`, and publint passes            |
 | `Oldest Svelte works` | `ci.yml`                | on the range's lowest Svelte, the packed package type-checks, builds and renders |
-| `Dependencies audit`  | `ci.yml`                | no known vulnerability in the lockfile that `audit-ci.jsonc` does not set aside  |
+| `Dependencies audit`  | `ci.yml`                | no known vulnerability in either lockfile, unless `audit-ci.jsonc` sets it aside |
 | `Lockfile verifies`   | `ci.yml`                | every workflow is in `actions.lock`, and each locked commit verifies             |
 
 These are job names, from each job's `name:`. A context that never reports does

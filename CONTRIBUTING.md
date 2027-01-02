@@ -92,6 +92,10 @@ locally, `--browser.trace=retain-on-failure` adds the trace.
   Dependabot proposes nothing younger (a major waits two weeks). Security
   updates are not held. A version needed sooner is named in
   `--min-release-age-exclude` for that one install.
+- **A known vulnerability stops every pull request**, whatever its severity and
+  whoever brought it in. The `Dependencies audit` check names it. Update that package,
+  or set the advisory aside in [`audit-ci.jsonc`](audit-ci.jsonc) with the reason it is
+  not reached here and a date at most three months out.
 - **The lockfiles move as a whole, once a week.** Dependabot reaches the packages
   `package.json` names. The Lockfile refresh workflow moves every other one too, in a
   pull request each Thursday, and leaves a version younger than the week where it is. To
