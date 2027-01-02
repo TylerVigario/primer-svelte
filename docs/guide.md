@@ -19,6 +19,7 @@ This guide shows how they are written in Svelte, and where that differs.
 - [Segmented controls](#segmented-controls)
 - [Switches](#switches)
 - [Text fields](#text-fields)
+- [Fields that suggest](#fields-that-suggest)
 - [Labels](#labels)
 - [Timelines](#timelines)
 - [Relative times](#relative-times)
@@ -543,6 +544,90 @@ lines and characters as its `rows` and `cols` say, and `block` makes it as wide 
 
 `required` tells screen readers only, as in Primer React. The browser still sends the form, so that the
 app can show what is missing in a `FormControl.Validation`.
+
+## Fields that suggest
+
+An `Autocomplete` completes what is typed in its field, and lists what there is to choose from below it. What was
+typed is bound to the field, and the ids of what was chosen to the menu:
+
+```svelte
+<script>
+	import { Autocomplete, FormControl } from '@tylervigario/primer-svelte';
+
+	const labels = [
+		{ id: 'bug', text: 'bug', color: 'crimson' },
+		{ id: 'docs', text: 'documentation', color: 'royalblue' }
+	];
+	let typed = $state('');
+	let chosen = $state([]);
+</script>
+
+<FormControl>
+	{#snippet label()}<FormControl.Label id="labels">Labels</FormControl.Label>{/snippet}
+	<Autocomplete>
+		<Autocomplete.Input bind:value={typed} />
+		<Autocomplete.Overlay>
+			<Autocomplete.Menu
+				items={labels}
+				bind:selectedItemIds={chosen}
+				selectionVariant="multiple"
+				aria-labelledby="labels"
+			>
+				{#snippet leadingVisual(label)}
+					<span class="dot" style:background-color={label.color}></span>
+				{/snippet}
+			</Autocomplete.Menu>
+		</Autocomplete.Overlay>
+	</Autocomplete>
+</FormControl>
+
+<style>
+	.dot {
+		width: 14px;
+		height: 14px;
+		border-radius: 50%;
+	}
+</style>
+```
+
+An item has an `id`, a `text`, and whatever else the app has of it. The menu's snippets draw a part of an item and
+are given the item: `leadingVisual`, `trailingVisual`, `description`, and `children` in place of its text. In React,
+what draws an item is in the item itself. `onSelectedChange` is called with the chosen items, after
+`selectedItemIds` has changed.
+
+With a single choice, which is the default, the chosen item's text goes in the field and the menu closes. Choosing
+it again takes it back. With several, the field is emptied for the next one.
+
+The menu lists the items whose text starts with what was typed. A `filterFn` decides otherwise, and an app that
+finds the items elsewhere passes what it found, with `filterFn={() => true}` and `loading` while it waits.
+`addNewItem` is a last item that makes one of what was typed:
+
+```svelte
+<script>
+	import { Autocomplete } from '@tylervigario/primer-svelte';
+
+	let items = $state([]);
+	let typed = $state('');
+
+	const newItem = $derived({
+		id: 'new',
+		text: `Add “${typed}”`,
+		handleAddItem: () => items.push({ id: typed, text: typed })
+	});
+</script>
+
+<label for="tag" id="tag-label">Tag</label>
+<Autocomplete id="tag">
+	<Autocomplete.Input bind:value={typed} />
+	<Autocomplete.Overlay>
+		<Autocomplete.Menu
+			{items}
+			aria-labelledby="tag-label"
+			addNewItem={typed ? newItem : undefined}
+		/>
+	</Autocomplete.Overlay>
+</Autocomplete>
+```
 
 ## Labels
 

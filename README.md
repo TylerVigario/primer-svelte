@@ -72,22 +72,22 @@ On GitHub, this page describes `main`, which can have components that are not on
 
 ## Components
 
-| For                  | Components                                                                                                           |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                                 |
-| Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `UnderlineNav`                         |
-| Actions              | `ActionBar`, `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                         |
-| Forms                | `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`, `ToggleSwitch` |
-| Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`            |
-| Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons`    |
-| Events               | `RelativeTime`, `Timeline`                                                                                           |
-| Messages             | `Banner`                                                                                                             |
-| Loading              | `ProgressBar`, `SkeletonBox`, `Spinner`                                                                              |
-| Overlays and details | `AnchoredOverlay`, `ConfirmationDialog`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`              |
-| Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                          |
-| Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`      |
+| For                  | Components                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Pages                | `BaseStyles`, `PageHeader`, `PageLayout`, `SplitPageLayout`, `Stack`                                                                 |
+| Navigation           | `Breadcrumbs`, `Link`, `NavList`, `Pagination`, `SegmentedControl`, `SubNav`, `UnderlineNav`                                         |
+| Actions              | `ActionBar`, `ActionList`, `ActionMenu`, `Button`, `ButtonGroup`, `IconButton`, `LinkButton`                                         |
+| Forms                | `Autocomplete`, `Checkbox`, `CheckboxGroup`, `FormControl`, `Radio`, `RadioGroup`, `Select`, `Textarea`, `TextInput`, `ToggleSwitch` |
+| Text and labels      | `BranchName`, `CounterLabel`, `Heading`, `Label`, `LabelGroup`, `StateLabel`, `Text`, `Token`, `Truncate`                            |
+| Images               | `Avatar`, `AvatarStack`, and [GitHub's icons](docs/guide.md#octicons) from `@tylervigario/primer-svelte/octicons`                    |
+| Events               | `RelativeTime`, `Timeline`                                                                                                           |
+| Messages             | `Banner`                                                                                                                             |
+| Loading              | `ProgressBar`, `SkeletonBox`, `Spinner`                                                                                              |
+| Overlays and details | `AnchoredOverlay`, `ConfirmationDialog`, `Details`, `Dialog`, `Overlay`, `Popover`, `Portal`, `Tooltip`                              |
+| Screen readers       | `AriaAlert`, `AriaStatus`, `VisuallyHidden`                                                                                          |
+| Experimental         | `Announce`, `KeybindingHint`, `SkeletonAvatar`, `SkeletonText`, from `@tylervigario/primer-svelte/experimental`                      |
 
-Not ported yet: `Autocomplete`, `SelectPanel` and `TreeView`.
+Not ported yet: `SelectPanel` and `TreeView`.
 
 ## Documentation
 
